@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 1 – Hiểu căng thẳng học tập của chính mình</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1f2933; --muted:#5b6774; --line:#dde3ea;
+  --pri:#2563a8; --pri-soft:#e9f0f9; --st:#2563a8; --st-soft:#e9f0f9;
+  --c1:#4a6fa5; --c2:#b45a1e; --c3:#9b2c2c; --c4:#2f7d55; --c5:#6b46c1;
+  --warn:#fff6e0; --warn-line:#f0d58c; --ok:#2f7d55; --ok-soft:#e6f4ec; --no:#9b2c2c; --no-soft:#fbeaea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.hero{background:var(--st);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:600}
+.hero h1{margin:8px 0 6px;font-size:1.5rem;line-height:1.3}
+.hero ul{margin:6px 0 0;padding-left:20px}
+.timeline{display:grid;grid-template-columns:minmax(118px,5fr) 15fr 20fr minmax(118px,5fr);gap:4px;margin-top:14px}
+.timeline a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:.78rem;line-height:1.25;overflow:hidden}
+.timeline a b{display:block;font-size:.85rem}
+.part-h{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.part-h .pn{flex:0 0 auto;background:var(--st);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.part-h h2{margin:0;font-size:1.25rem;line-height:1.3}
+.part-h .min{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap}
+h3{margin:0 0 10px;font-size:1.08rem}
+p{margin:0 0 10px}
+.lead{font-size:1.02rem}
+.def{border-left:5px solid var(--st);background:var(--st-soft);border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:1.02rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.compare div{border-radius:10px;padding:10px 12px;font-size:.94rem}
+.compare .a{background:var(--no-soft);border:1px solid #f0c6c6}
+.compare .b{background:var(--ok-soft);border:1px solid #b9dfc6}
+.compare b{display:block}
+.fld{display:block;margin:0 0 12px}
+.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:.85rem;margin:-2px 0 6px}
+input[type=text],input[type=time],select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.btn{font:inherit;font-size:.92rem;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--pri)}
+.btn.sm{padding:5px 11px;font-size:.85rem}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+.agree b{display:block}
+.agree small{color:var(--muted)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.quiz .q p{margin:0 0 8px}
+.quiz .opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.quiz .fb.ok{background:var(--ok-soft);color:#1d4d33}
+.quiz .fb.no{background:var(--no-soft);color:#7a2121}
+.quiz .score{font-weight:700;color:var(--pri)}
+.feel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.feel span{background:#f1f3f5;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.diagram{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.diagram g.node{cursor:pointer;transition:opacity .25s}
+.diagram.focus g.node{opacity:.28}
+.diagram.focus g.node.on{opacity:1}
+.flow{display:none;list-style:none;margin:0;padding:0}
+.flow li{color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;transition:opacity .25s}
+.flow li.arr{background:none;color:var(--muted);text-align:center;padding:1px 0;cursor:default}
+.flow.focus li.node{opacity:.35}
+.flow.focus li.node.on{opacity:1}
+.stepper{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.stepper .sh{font-weight:700;margin-bottom:4px}
+.stepper .nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.story{background:#fbfaf7;border:1px solid #ece6d8;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.story p:last-child{margin-bottom:0}
+.reveal{margin:0 0 10px}
+.reveal .ans{display:none;background:var(--pri-soft);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.93rem}
+.reveal.open .ans{display:block}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.types b{display:block}
+.types small{display:block;color:var(--pri);font-weight:600;margin-top:4px}
+fieldset.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;margin:0 0 14px}
+fieldset.item legend{font-weight:700;font-size:.92rem;color:var(--st);padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{font:inherit;font-size:.88rem;border:1px solid #c9d2dc;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--st);border-color:var(--st);color:#fff}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer;font-size:.95rem}
+.checks input{width:17px;height:17px;margin-top:4px;flex:0 0 auto}
+.summary{background:var(--st-soft);border-radius:12px;padding:14px 16px}
+.summary p:last-child{margin-bottom:0}
+.pair{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px}
+.pair ol{margin:6px 0 0;padding-left:20px}
+.keys{display:grid;gap:8px;margin-bottom:12px}
+.keys div{border-left:4px solid var(--st);background:var(--st-soft);border-radius:8px;padding:8px 12px}
+.diary{border:1px dashed #b7c3cf;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.93rem}
+.diary table{width:100%;border-collapse:collapse;margin-top:6px}
+.diary td{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top}
+.diary td:first-child{color:var(--muted);width:55%}
+.hw ul{margin:0 0 10px;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.off{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .note{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.exportbox textarea{min-height:220px;font-size:.85rem;margin-top:10px}
+.gv{background:#fffbe8;border:1px solid #e9d27a;border-left:6px solid #d4a514;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:.93rem}
+.gv .gh{font-weight:700;color:#7a5b00;margin-bottom:4px}
+.gv ul{margin:4px 0 0;padding-left:20px}
+.gv q{font-style:italic}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:8px 0 20px}
+@media (max-width:640px){
+  .wrap{padding:10px}
+  .card{padding:14px}
+  .hero{padding:16px}
+  .hero h1{font-size:1.3rem}
+  .timeline{grid-template-columns:1fr 1fr}
+  .compare,.types{grid-template-columns:1fr}
+  .diagram{display:none}
+  .flow{display:block}
+  .part-h h2{font-size:1.1rem}
+}
+@media print{
+  .toolbar,.links,.stepper .nav,.timeline,.chips button:not(.on){display:none!important}
+  body{background:#fff}
+  .card{break-inside:avoid}
+}
+.breath{text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 10px;background:#f8fafb}
+.breath .ball{width:120px;height:120px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd3c7,#2f7d55);transform:scale(.55)}
+.breath .bt{font-weight:700;margin-bottom:8px;min-height:1.6em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ======================= CẤU HÌNH – CHỈ CẦN SỬA PHẦN NÀY ======================= */
+var CONFIG = {
+  NHAT_KY_URL: "",          // liên kết Google Biểu mẫu "Nhật ký học tập"
+  DANH_GIA_URL: "",         // liên kết Google Biểu mẫu "Phiếu đánh giá cuối buổi"
+  TRANG_CHU_URL: "./",        // liên kết trang chủ Google Sites (để hiện nút quay về)
+  CACH_MO_LIEN_KET: "_self"  // nếu nút quay về trang chủ không hoạt động, đổi thành "_blank"
+};
+/* ================================================================================ */
+
+var GV = null;
+
+var STEPS = [
+  {h:"Yêu cầu của việc học", sh:"Yêu cầu", sub:"bài vở, hạn nộp", c:"var(--c1)", p:"Mọi thứ bắt đầu từ những yêu cầu của việc học: tiểu luận, bài kiểm tra trên LMS, lịch thi, bài nhóm. Bản thân các yêu cầu này là bình thường, sinh viên nào cũng có."},
+  {h:"Đánh giá: “Mình không kham nổi”", sh:"Đánh giá", sub:"“không kham nổi”", c:"var(--c2)", p:"Điều quyết định ta có căng thẳng hay không là cách ta đánh giá: nếu thấy yêu cầu lớn hơn khả năng xoay xở của mình (“nhiều quá, không kịp đâu, mình không làm được”), căng thẳng sẽ xuất hiện."},
+  {h:"Phản ứng căng thẳng", sh:"Phản ứng", sub:"cơ thể, cảm xúc", c:"var(--c3)", p:"Cơ thể và cảm xúc phản ứng: tim đập nhanh, đau đầu, khó ngủ, lo lắng, bực bội, khó tập trung. Lúc này đầu óc khó suy nghĩ sáng suốt."},
+  {h:"Ứng phó chưa hiệu quả", sh:"Ứng phó", sub:"né, thức khuya…", c:"var(--c4)", p:"Để bớt khó chịu, ta dễ chọn cách giúp nhẹ người ngay: đóng LMS lại, lướt điện thoại, để đó mai tính, hoặc thức trắng làm gấp. Cảm giác nhẹ đi một chút, nhưng vấn đề vẫn còn nguyên."},
+  {h:"Việc dồn thêm, càng quá tải", sh:"Quá tải", sub:"việc dồn thêm", c:"var(--c5)", p:"Bài vở dồn lại, thời gian ít đi, cơ thể mệt hơn. Lần sau nhìn vào việc học, ta càng thấy “không kham nổi”, và vòng xoáy tiếp tục."}
+];
+var QUIZ = [
+  {s:"Tuần tới An có 3 bài thi. Một tuần nay An mất ngủ, ăn uống thất thường, mở sách ra là tim đập nhanh và đọc không vào chữ nào.", a:true, fb:"Đúng, An đang quá tải. Căng thẳng kéo dài và ảnh hưởng đến cả ngủ, ăn lẫn khả năng học."},
+  {s:"Mai Bình thuyết trình trước lớp. Bình thấy hơi hồi hộp, tối tập lại hai lần rồi đi ngủ đúng giờ.", a:false, fb:"Đây là căng thẳng vừa phải, vẫn trong tầm kiểm soát. Chút hồi hộp còn giúp Bình chuẩn bị kỹ hơn."},
+  {s:"Tiểu luận của Chi còn 5 ngày nữa là hạn nộp. Chi thấy áp lực nên chia ra mỗi ngày làm một phần.", a:false, fb:"Vẫn trong tầm kiểm soát. Chi có áp lực nhưng đã biến nó thành kế hoạch cụ thể."},
+  {s:"Sau khi bị cảnh báo học vụ, Dũng cứ nghĩ “chắc mình không theo nổi nữa”, ngại mở LMS và đã bỏ 2 bài kiểm tra trực tuyến.", a:true, fb:"Đúng, Dũng đang quá tải. Suy nghĩ “mình không theo nổi” khiến Dũng né tránh, và việc né tránh làm tình hình nặng thêm."}
+];
+var TYPES = [
+  {h:"Khối lượng bài vở, thi cử", p:"Nhiều môn, nhiều bài, lịch thi dày đặc.", b:"Buổi 2: chia nhỏ nhiệm vụ"},
+  {h:"Áp lực thời gian", p:"Hạn nộp chồng lên nhau, vừa học vừa đi làm thêm.", b:"Buổi 3 và 5: kế hoạch, quản lý thời gian"},
+  {h:"Áp lực thành tích", p:"Sợ điểm kém, sợ rớt môn, sợ gia đình thất vọng.", b:"Buổi 6: nhìn lại suy nghĩ"},
+  {h:"Nghi ngờ khả năng của mình", p:"“Mình không giỏi môn này”, “người khác học giỏi hơn mình”.", b:"Buổi 4: niềm tin vào khả năng"},
+  {h:"Học trực tuyến thiếu người nhắc", p:"Bài giảng, bài kiểm tra trên LMS dễ bị dồn đến phút chót.", b:"Buổi 3 và 5: kế hoạch, quản lý thời gian"},
+  {h:"Tự trách khi chưa làm được", p:"Mỗi lần trễ hạn lại tự trách, càng thấy nặng nề.", b:"Buổi 7: đối xử tử tế với bản thân"}
+];
+var SIGNS = {
+  "Cơ thể": ["Đau đầu","Khó ngủ","Mệt mỏi","Tim đập nhanh","Ăn uống thất thường","Căng vai gáy"],
+  "Cảm xúc": ["Lo lắng","Bực bội","Chán nản","Dễ xúc động","Thấy bất lực"],
+  "Suy nghĩ": ["“Không kịp đâu”","“Rớt là hỏng hết”","Khó tập trung","Hay quên"],
+  "Hành vi": ["Né tránh việc học","Thức khuya làm gấp","Lướt điện thoại nhiều","Bỏ bữa","Ít gặp bạn bè"]
+};
+var SIGN_ALL = [].concat(SIGNS["Cơ thể"], SIGNS["Cảm xúc"], SIGNS["Suy nghĩ"], SIGNS["Hành vi"]);
+var FEELS = ["Lo lắng","Hồi hộp","Mệt mỏi","Bực bội","Chán nản","Thấy quá nhiều","Sợ làm không tốt"];
+var COPE = ["Lướt điện thoại, xem video","Để đó, mai tính","Thức khuya làm gấp","Tâm sự với bạn bè, gia đình","Hỏi thầy cô, bạn học","Lập lại kế hoạch","Nghỉ ngơi, vận động"];
+var LEVEL = ["— Chọn —","0","1","2","3","4","5","6","7","8","9","10"];
+
+/* ---------- lưu trên máy người học ---------- */
+var KEY = "tdc-ct-buoi1-v1", st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { st = {}; }
+var tmr; function save(){ clearTimeout(tmr); tmr = setTimeout(function(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }, 250); }
+function g(k, d){ return st[k] === undefined ? (d === undefined ? "" : d) : st[k]; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------- khối giao diện ---------- */
+function gvBox(key, title){
+  if (typeof GV === "undefined" || !GV || !GV[key]) return "";
+  var x = GV[key]; return '<div class="gv"><div class="gh">Ghi chú cho người hướng dẫn · '+title+' · '+x.time+'</div><ul>'+x.items.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>';
+}
+function partH(n, title, min, id){ return '<div class="part-h" id="'+id+'"><span class="pn">Phần '+n+'</span><h2>'+title+'</h2><span class="min">'+min+' phút</span></div>'; }
+function text(k, label, ph, hint){ return '<label class="fld"><span class="lbl">'+label+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<input type="text" data-k="'+k+'" value="'+esc(g(k))+'" placeholder="'+esc(ph||"")+'"></label>'; }
+function area(k, label, ph){ return '<label class="fld"><span class="lbl">'+label+'</span><textarea data-k="'+k+'" placeholder="'+esc(ph||"")+'">'+esc(g(k))+'</textarea></label>'; }
+function chips(k, opts){ var sel = g(k, []); return '<div class="chips" data-chips="'+k+'">'+opts.map(function(o){ return '<button type="button" class="'+(sel.indexOf(o)>=0?"on":"")+'" aria-pressed="'+(sel.indexOf(o)>=0)+'">'+esc(o)+'</button>'; }).join("")+'</div>'; }
+function sel(k, label, opts, hint){ return '<label class="fld"><span class="lbl">'+label+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<select data-k="'+k+'" style="max-width:220px">'+opts.map(function(o){ return '<option value="'+(o.charAt(0)==="—"?"":o)+'"'+(g(k)===o?" selected":"")+'>'+o+'</option>'; }).join("")+'</select></label>'; }
+
+function cycleSVG(){
+  var cx=320, cy=215, r=165, w=168, h=56, n=STEPS.length, pts=[], s="";
+  var col=["#4a6fa5","#b45a1e","#9b2c2c","#6b46c1","#2d3748"];
+  for (var i=0;i<n;i++){ var a=(-90+i*360/n)*Math.PI/180; pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); }
+  function edge(c,dx,dy,hw,hh){ var t=Math.min(hw/Math.max(Math.abs(dx),1e-6), hh/Math.max(Math.abs(dy),1e-6)); return [c[0]+dx*t, c[1]+dy*t]; }
+  s += '<svg class="diagram" id="dg" viewBox="0 0 640 430" role="img" aria-label="Vòng xoáy căng thẳng gồm 5 bước"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a8794"/></marker></defs>';
+  for (var j=0;j<n;j++){ var p=pts[j], q=pts[(j+1)%n], dx=q[0]-p[0], dy=q[1]-p[1], L=Math.sqrt(dx*dx+dy*dy); dx/=L; dy/=L;
+    var a1=edge(p,dx,dy,w/2+6,h/2+6), a2=edge(q,-dx,-dy,w/2+8,h/2+8);
+    s += '<line x1="'+a1[0].toFixed(1)+'" y1="'+a1[1].toFixed(1)+'" x2="'+a2[0].toFixed(1)+'" y2="'+a2[1].toFixed(1)+'" stroke="#7a8794" stroke-width="2" marker-end="url(#ah)"/>'; }
+  for (var k=0;k<n;k++){ var c=pts[k];
+    s += '<g class="node" data-step="'+k+'" tabindex="0" role="button" aria-label="Bước '+(k+1)+': '+esc(STEPS[k].h)+'"><rect x="'+(c[0]-w/2).toFixed(1)+'" y="'+(c[1]-h/2).toFixed(1)+'" width="'+w+'" height="'+h+'" rx="12" fill="'+col[k]+'"/>'
+      + '<text x="'+c[0].toFixed(1)+'" y="'+(c[1]-3).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="system-ui,Segoe UI,Arial,sans-serif">'+(k+1)+'. '+esc(STEPS[k].sh)+'</text>'
+      + '<text x="'+c[0].toFixed(1)+'" y="'+(c[1]+16).toFixed(1)+'" text-anchor="middle" font-size="12.5" fill="#fff" font-family="system-ui,Segoe UI,Arial,sans-serif">'+esc(STEPS[k].sub)+'</text></g>'; }
+  s += '</svg><ol class="flow" id="fl">';
+  for (var z=0; z<n; z++){ s += '<li class="node" data-step="'+z+'" style="background:'+col[z]+'"><b>'+(z+1)+'. '+esc(STEPS[z].h)+'</b></li>'+(z<n-1?'<li class="arr">↓</li>':'<li class="arr">↺ quay lại bước 1</li>'); }
+  return s + '</ol>';
+}
+
+function render(){
+  var h = '';
+  /* ===== Đầu trang ===== */
+  h += '<div class="hero"><span class="badge">Buổi 1 / 8 · Giai đoạn 1 · Khái niệm hóa · Học trực tiếp</span><h1>Hiểu căng thẳng học tập của chính mình</h1>'
+    + '<div>Sau buổi này, bạn sẽ:</div><ul><li>Hiểu căng thẳng học tập là gì, khi nào nó có ích và khi nào nó gây hại.</li><li>Nhận ra nguồn căng thẳng và dấu hiệu căng thẳng của chính mình.</li><li>Học kỹ năng đầu tiên: thở chậm để lấy lại bình tĩnh, và bắt đầu ghi nhật ký mỗi tối.</li></ul>'
+    + '<div class="timeline"><a href="#p1"><b>Phần 1</b>Khởi động · 5′</a><a href="#p2"><b>Phần 2</b>Hiểu về căng thẳng · 15′</a><a href="#p3"><b>Phần 3</b>Thực hành · 20′</a><a href="#p4"><b>Phần 4</b>Tổng kết · 5′</a></div></div>';
+  if (typeof GV !== "undefined" && GV) h += '<div class="gv"><div class="gh">Bản dành cho người hướng dẫn · Chuẩn bị trước buổi học</div><ul>'+GV.prep.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>';
+
+  /* ===== Phần 1 ===== */
+  h += partH(1, "Khởi động", 5, "p1") + gvBox("p1","Phần 1");
+  h += '<div class="card"><h3>Chào mừng bạn!</h3><p class="lead">Đây không phải một môn học. Không có điểm số, không có câu trả lời đúng hay sai. Trong 8 buổi, chúng ta cùng tìm cách để việc học bớt nặng nề hơn với chính bạn.</p>'
+    + text("warm", "Một việc học đang làm bạn căng thẳng", "Ví dụ: 2 bài tiểu luận cùng hạn nộp vào thứ Sáu")
+    + sel("warmlv", "Mức căng thẳng của bạn lúc này (0 = hoàn toàn thoải mái, 10 = căng thẳng nhất)", LEVEL) + '</div>';
+  h += '<div class="card agree"><h3>Thỏa thuận chung của nhóm</h3>'
+    + [["Tôn trọng","Lắng nghe khi bạn khác chia sẻ, không ngắt lời, không phán xét."],["Bảo mật","Điều bạn bè chia sẻ trong nhóm được giữ lại trong nhóm."],["Tự nguyện","Chỉ chia sẻ điều mình thấy thoải mái. Có thể nói “mình xin bỏ qua”."],["Tham gia đều","Cố gắng dự ít nhất 6 trên 8 buổi."],["Giữ tài liệu trong nhóm","Chưa chia sẻ tài liệu ra ngoài cho đến khi chương trình kết thúc."]].map(function(r,i){ return '<label><input type="checkbox" data-k="agree'+i+'"'+(g("agree"+i)===true?" checked":"")+'><span><b>'+r[0]+'</b><small>'+r[1]+'</small></span></label>'; }).join("")
+    + '</div>';
+
+  /* ===== Phần 2 ===== */
+  h += partH(2, "Hiểu về căng thẳng học tập", 15, "p2") + gvBox("p2","Phần 2");
+  h += '<div class="card"><h3>2.1. Căng thẳng học tập là gì?</h3><div class="def"><b>Căng thẳng học tập</b> xuất hiện khi bạn <b>đánh giá</b> rằng <b>yêu cầu của việc học lớn hơn khả năng xoay xở</b> của mình.</div>'
+    + '<p>Hãy hình dung một cái cân: một bên là <b>yêu cầu</b> (bài vở, hạn nộp, thi cử), bên kia là <b>khả năng xoay xở</b> (thời gian, kỹ năng, sự hỗ trợ, niềm tin vào bản thân). Khi bên yêu cầu nặng hơn, ta thấy căng thẳng.</p>'
+    + '<div class="compare"><div class="b"><b>Căng thẳng vừa phải</b>Ngắn, có lúc kết thúc. Giúp bạn tỉnh táo, tập trung và chuẩn bị kỹ hơn.</div><div class="a"><b>Căng thẳng quá mức</b>Kéo dài nhiều ngày. Gây mất ngủ, khó tập trung, né tránh việc học, dễ bỏ cuộc.</div></div></div>';
+  h += '<div class="card quiz"><h3>Thử tài: Quá tải hay vẫn trong tầm kiểm soát?</h3>'
+    + QUIZ.map(function(q,i){ var ans = g("quiz"+i); var fb = ans==="" ? "" : '<div class="fb '+((ans===String(q.a))?"ok":"no")+'">'+((ans===String(q.a))?"✓ ":"✗ Chưa đúng. ")+q.fb+'</div>';
+      return '<div class="q" data-q="'+i+'"><p><b>Tình huống '+(i+1)+'.</b> '+q.s+'</p><div class="opts"><button type="button" class="btn sm '+(ans==="true"?"":"ghost")+'" data-qa="true">Đang quá tải</button><button type="button" class="btn sm '+(ans==="false"?"":"ghost")+'" data-qa="false">Vẫn trong tầm kiểm soát</button></div>'+fb+'</div>'; }).join("")
+    + '<p class="score" id="qscore"></p></div>';
+  h += '<div class="card"><h3>2.2. Cơ thể và tâm trí báo hiệu căng thẳng thế nào?</h3><p>Căng thẳng hiện ra ở bốn nơi. Nhiều bạn chỉ nhận ra khi đã quá mệt. Nhận ra dấu hiệu sớm giúp bạn xử lý sớm.</p><div class="types">'
+    + Object.keys(SIGNS).map(function(k){ return '<div><b>'+k+'</b>'+SIGNS[k].join(", ")+'</div>'; }).join("")
+    + '</div><p style="margin-top:10px">Khi thấy những dấu hiệu này, thay vì tự trách “sao mình yếu thế”, hãy hỏi: <b>“Điều gì trong việc học đang làm mình thấy quá sức?”</b></p></div>';
+  h += '<div class="card"><h3>2.3. Vòng xoáy căng thẳng</h3><p class="hint" style="margin:0 0 8px">Bấm vào từng ô hoặc dùng nút bên dưới để xem từng bước.</p>'+cycleSVG()
+    + '<div class="stepper" id="stp"><div class="sh" id="sth"></div><div id="stp-p"></div><div class="nav"><button type="button" class="btn ghost sm" data-sn="-1">← Bước trước</button><button type="button" class="btn ghost sm" data-sn="all">Xem cả vòng</button><button type="button" class="btn sm" data-sn="1">Bước sau →</button></div></div>'
+    + '<p style="margin-top:12px"><b>Tin tốt:</b> không thể làm bài vở ít đi, nhưng có thể cắt vòng xoáy ở nhiều điểm: nhìn lại cách đánh giá (bước 2), làm dịu phản ứng của cơ thể (bước 3), và chọn cách ứng phó hiệu quả hơn (bước 4). Các buổi sau sẽ giúp bạn luyện từng cách.</p></div>';
+  h += '<div class="card"><h3>2.4. Chuyện của Minh</h3><div class="story"><p>Minh là sinh viên năm hai, buổi tối đi làm thêm đến 8 giờ. Tuần này Minh có một bài tiểu luận và hai bài kiểm tra trực tuyến trên LMS, cùng hạn vào thứ Sáu.</p><p>Tối thứ Hai về nhà, Minh mở LMS, nhìn danh sách bài và nghĩ: “Không thể nào kịp được.” Đầu Minh bắt đầu đau, Minh đóng máy, lướt điện thoại cho đỡ nặng đầu. Đêm đó Minh trằn trọc mãi không ngủ được.</p><p>Các tối sau cũng vậy. Đến tối thứ Năm, Minh thức trắng để làm cả ba bài. Thứ Sáu nộp xong, Minh kiệt sức và tự nhủ: “Chắc mình không hợp với việc học.”</p></div>'
+    + [["Nguồn căng thẳng của Minh là gì?","Khối lượng bài vở (3 bài cùng hạn), áp lực thời gian vì vừa học vừa làm thêm, và việc học trên LMS không có ai nhắc."],["Minh có những dấu hiệu căng thẳng nào?","Cơ thể: đau đầu, mất ngủ, kiệt sức. Suy nghĩ: “Không thể nào kịp”, “Mình không hợp với việc học”. Hành vi: đóng máy, lướt điện thoại, thức trắng làm gấp."],["Vòng xoáy tiếp diễn thế nào?","Mỗi tối né tránh làm việc dồn thêm. Lần sau gặp nhiều bài cùng lúc, Minh dễ đánh giá ngay là “không kham nổi”, nên căng thẳng còn đến sớm và mạnh hơn."]].map(function(x){ return '<div class="reveal"><b>'+x[0]+'</b> <button type="button" class="btn ghost sm" data-rv>Xem gợi ý</button><div class="ans">'+x[1]+'</div></div>'; }).join("")
+    + '</div>';
+  h += '<div class="card"><h3>2.5. Những nguồn căng thẳng học tập thường gặp</h3><div class="types">'+TYPES.map(function(t){ return '<div><b>'+t.h+'</b>'+t.p+'<small>→ '+t.b+'</small></div>'; }).join("")+'</div></div>';
+  h += '<div class="card"><h3>2.6. Kỹ năng đầu tiên: thở chậm</h3><p>Khi căng thẳng, hơi thở thường nhanh và nông. Thở chậm, thở ra dài hơn hít vào, giúp cơ thể dịu lại để đầu óc suy nghĩ sáng suốt hơn. Đây là kỹ năng bạn có thể dùng bất cứ lúc nào: trước giờ thi, trước khi mở một bài khó, hay khi nằm mãi không ngủ được.</p>'
+    + '<ol style="margin:0 0 10px;padding-left:22px"><li>Ngồi thẳng lưng, thả lỏng vai, đặt một tay lên bụng.</li><li>Hít vào bằng mũi, chậm, đếm 4 nhịp.</li><li>Thở ra bằng miệng, thật chậm, đếm 6 nhịp.</li><li>Lặp lại khoảng 2 phút.</li></ol>'
+    + '<div class="breath"><div class="ball" id="bball"></div><div class="bt" id="btext">Bấm “Bắt đầu” và thở theo vòng tròn</div><div class="toolbar" style="justify-content:center"><button type="button" class="btn" data-br="go">Bắt đầu 2 phút</button><button type="button" class="btn ghost" data-br="stop">Dừng</button></div></div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:0 16px">'+sel("brbefore", "Mức căng thẳng trước khi thở (0–10)", LEVEL)+sel("brafter", "Mức căng thẳng sau khi thở (0–10)", LEVEL)+'</div></div>';
+
+  /* ===== Phần 3 ===== */
+  h += partH(3, "Thực hành: Bản đồ căng thẳng của tôi", 20, "p3") + gvBox("p3","Phần 3");
+  h += '<div class="card"><p>Hãy nghĩ về <b>những tình huống học tập thật</b> trong tuần này hoặc tuần trước đã làm bạn căng thẳng. Càng cụ thể càng tốt: “2 bài kiểm tra trên LMS cùng hạn tối thứ Sáu” rõ hơn nhiều so với “học nhiều quá”.</p>';
+  for (var i=0;i<3;i++){
+    h += '<fieldset class="item"><legend>Tình huống '+(i+1)+(i===0?'':' (nếu có)')+'</legend>'
+      + text("m"+i+"task", "Tình huống học tập làm tôi căng thẳng", "Ví dụ: tuần thi giữa kỳ có 3 môn liền nhau")
+      + sel("m"+i+"lv", "Mức căng thẳng lúc đó (0–10)", LEVEL)
+      + '<div class="fld"><span class="lbl">Dấu hiệu tôi nhận thấy ở mình</span><span class="hint">Chọn một hoặc nhiều, hoặc tự ghi thêm.</span>'+chips("m"+i+"sign", SIGN_ALL)+'<input type="text" data-k="m'+i+'signx" value="'+esc(g("m"+i+"signx"))+'" placeholder="Dấu hiệu khác (nếu có)"></div>'
+      + '<div class="fld"><span class="lbl">Cảm xúc chính của tôi</span>'+chips("m"+i+"feel", FEELS)+'</div>'
+      + '<div class="fld"><span class="lbl">Tôi đã ứng phó thế nào</span>'+chips("m"+i+"cope", COPE)+'<input type="text" data-k="m'+i+'copex" value="'+esc(g("m"+i+"copex"))+'" placeholder="Cách khác (nếu có)"></div>'
+      + text("m"+i+"res", "Kết quả sau đó", "Ví dụ: nộp kịp nhưng bài chưa tốt, mệt cả tuần")
+      + '</fieldset>';
+  }
+  h += '<div class="fld checks"><span class="lbl">Nguồn căng thẳng chính của tôi</span>'+TYPES.map(function(t,j){ return '<label><input type="checkbox" data-k="type'+j+'"'+(g("type"+j)===true?" checked":"")+'><span>'+t.h+'</span></label>'; }).join("")+'</div>';
+  h += '<div class="summary" id="sum"></div></div>';
+  h += '<div class="card pair"><h3 style="margin-bottom:4px">Chia sẻ theo cặp (mỗi người khoảng 3 phút)</h3><ol><li>Tình huống học tập nào làm bạn căng thẳng nhất, và cơ thể bạn báo hiệu thế nào?</li><li>Cách ứng phó nào giúp bạn dễ chịu ngay lúc đó nhưng làm mọi việc khó hơn về sau?</li></ol><p style="margin:8px 0 0"><b>Người nghe:</b> chỉ hỏi thêm để hiểu, không đưa lời khuyên.</p></div>';
+
+  /* ===== Phần 4 ===== */
+  h += partH(4, "Tổng kết và bài tập về nhà", 5, "p4") + gvBox("p4","Phần 4");
+  h += '<div class="card"><h3>Ba điều cần nhớ</h3><div class="keys"><div>Căng thẳng học tập xuất hiện khi ta thấy yêu cầu của việc học lớn hơn khả năng xoay xở của mình. Căng thẳng vừa phải có ích; căng thẳng quá mức và kéo dài mới gây hại.</div><div>Cơ thể, cảm xúc, suy nghĩ và hành vi đều báo hiệu căng thẳng. Nhận ra dấu hiệu sớm giúp bạn xử lý sớm.</div><div>Không thể làm bài vở ít đi, nhưng có thể làm khả năng xoay xở của mình lớn lên. Đó là mục tiêu của 8 buổi học.</div></div>'
+    + area("learn", "Một điều tôi rút ra từ buổi hôm nay", "Ví dụ: mình hay đau đầu trước khi né việc học, đó là dấu hiệu mình đang thấy quá sức") + '</div>';
+  h += '<div class="card hw"><h3>Bài tập về nhà: Nhật ký học tập và thở chậm</h3><p>Mỗi tối, dành khoảng <b>1 phút</b> trả lời vài câu hỏi ngắn về việc học và mức căng thẳng trong ngày. Nhật ký giúp bạn thấy rõ điều gì hay làm mình căng thẳng, và sau này thấy được thay đổi của chính mình.</p>'
+    + '<div class="diary"><b>Ví dụ một lần ghi:</b><table><tr><td>Hôm nay tôi định làm mấy việc học?</td><td>3</td></tr><tr><td>Hoàn thành mấy việc?</td><td>2</td></tr><tr><td>Mức căng thẳng hôm nay (0–10)</td><td>6</td></tr><tr><td>Điều làm tôi căng thẳng nhất</td><td>Hai bài cùng hạn nộp</td></tr><tr><td>Tôi đã làm gì để bớt căng thẳng</td><td>Thở chậm 2 phút, chia lại việc</td></tr></table></div>'
+    + '<label class="fld"><span class="lbl">Tôi sẽ ghi nhật ký vào lúc mấy giờ mỗi tối?</span><span class="hint">Chọn một giờ cố định rồi đặt báo thức trên điện thoại để nhắc.</span><input type="time" data-k="dtime" value="'+esc(g("dtime"))+'" style="max-width:180px"></label>'
+    + '<ul><li>Ghi nhật ký mỗi tối trong 3–4 ngày tới, trước buổi học thứ 2.</li><li>Mỗi ngày thở chậm 2 phút ít nhất một lần, nhất là trước khi bắt đầu một việc học khó.</li><li>Để ý: khi bắt đầu căng thẳng, dấu hiệu nào xuất hiện ở bạn đầu tiên?</li></ul>'
+    + '<p class="hint" style="margin:8px 0 0">Nếu căng thẳng kéo dài nhiều tuần, ảnh hưởng đến ăn ngủ hay sinh hoạt, bạn hãy trao đổi riêng với người hướng dẫn hoặc phòng tư vấn tâm lý của Trường.</p>'
+    + '<div class="links">'+(CONFIG.NHAT_KY_URL?'<a class="btn" href="'+esc(CONFIG.NHAT_KY_URL)+'" target="_blank" rel="noopener">Mở nhật ký học tập ↗</a>':'<span class="off">(Người hướng dẫn chưa gắn liên kết nhật ký)</span>')
+    + (CONFIG.DANH_GIA_URL?'<a class="btn ghost" href="'+esc(CONFIG.DANH_GIA_URL)+'" target="_blank" rel="noopener">Phiếu đánh giá buổi 1 ↗</a>':'')
+    + (CONFIG.TRANG_CHU_URL?'<a class="btn ghost" href="'+esc(CONFIG.TRANG_CHU_URL)+'" target="'+esc(CONFIG.CACH_MO_LIEN_KET)+'">← Về trang chủ</a>':'')+'</div></div>';
+
+  /* ===== Lưu bài ===== */
+  h += '<div class="card"><h3>Lưu bài của bạn</h3><div class="toolbar"><button class="btn" data-act="copy">Sao chép bài của tôi</button><button class="btn ghost" data-act="clear">Xóa bài buổi này</button><span class="note" id="tnote">Bài của bạn được lưu tự động trên trình duyệt của máy này. Bạn có thể bấm “Sao chép bài của tôi” rồi dán vào Zalo, ghi chú hoặc email để giữ lại lâu dài.</span></div><div class="exportbox" hidden><textarea readonly aria-label="Nội dung bài làm"></textarea></div></div>';
+  h += '<footer>Buổi 1 / 8 · Chương trình huấn luyện khả năng ứng phó với căng thẳng, xây dựng theo mô hình của Meichenbaum (1985, 2007), dùng cho mục đích nghiên cứu.</footer>';
+  document.getElementById("app").innerHTML = h;
+  step(g("step", -1)); updSum(); updScore();
+}
+
+/* ---------- vòng xoáy: xem từng bước ---------- */
+var cur = -1;
+function step(i){
+  cur = i; var dg = document.getElementById("dg"), fl = document.getElementById("fl"), th = document.getElementById("sth"), tp = document.getElementById("stp-p"), box = document.getElementById("stp");
+  [dg, fl].forEach(function(el){ if (!el) return; el.classList.toggle("focus", i>=0); el.querySelectorAll(".node").forEach(function(nd){ nd.classList.toggle("on", parseInt(nd.getAttribute("data-step"),10)===i); }); });
+  if (i<0){ th.textContent = "Vòng xoáy gồm 5 bước nối tiếp nhau"; tp.textContent = "Bấm “Bước sau” để đi qua từng bước, hoặc bấm trực tiếp vào một ô trong sơ đồ."; box.style.borderColor = "var(--line)"; }
+  else { th.textContent = "Bước " + (i+1) + ": " + STEPS[i].h; tp.textContent = STEPS[i].p; box.style.borderColor = STEPS[i].c; }
+}
+
+/* ---------- thở chậm: 4 nhịp hít vào, 6 nhịp thở ra, 12 vòng (khoảng 2 phút) ---------- */
+var brT = null;
+function brStop(msg){ if (brT){ clearTimeout(brT); brT = null; } var b = document.getElementById("bball"), t = document.getElementById("btext"); if (b){ b.style.transition = "transform .6s ease"; b.style.transform = "scale(.55)"; } if (t) t.textContent = msg || "Bấm “Bắt đầu” và thở theo vòng tròn"; }
+function brGo(){
+  brStop(); var n = 0, b = document.getElementById("bball"), t = document.getElementById("btext");
+  (function cycle(){
+    if (n >= 12){ brStop("Xong rồi. Bạn thấy cơ thể mình thế nào?"); st.brdone = true; save(); return; }
+    n++; b.style.transition = "transform 4s ease-in-out"; b.style.transform = "scale(1)"; t.textContent = "Hít vào… (vòng "+n+"/12)";
+    brT = setTimeout(function(){ b.style.transition = "transform 6s ease-in-out"; b.style.transform = "scale(.55)"; t.textContent = "Thở ra… thật chậm";
+      brT = setTimeout(cycle, 6000); }, 4000);
+  })();
+}
+
+/* ---------- tóm tắt tự động ---------- */
+function updSum(){
+  var el = document.getElementById("sum"); if (!el) return;
+  var sc = {}, cc = {}, tasks = 0, lv = [];
+  for (var i=0;i<3;i++){ if (String(g("m"+i+"task")).trim()) tasks++; if (g("m"+i+"lv")!=="") lv.push(+g("m"+i+"lv"));
+    g("m"+i+"sign",[]).forEach(function(f){ sc[f]=(sc[f]||0)+1; }); g("m"+i+"cope",[]).forEach(function(f){ cc[f]=(cc[f]||0)+1; }); }
+  function top(o){ var a = Object.keys(o).sort(function(x,y){ return o[y]-o[x]; }); return a.slice(0,2); }
+  var ts = top(sc), tc = top(cc), ty = TYPES.filter(function(t,j){ return g("type"+j)===true; });
+  if (!tasks && !ts.length){ el.innerHTML = '<b>Bức tranh căng thẳng của bạn</b><p style="margin:4px 0 0;color:var(--muted)">Điền bản đồ ở trên, phần tóm tắt sẽ tự hiện ở đây.</p>'; return; }
+  var s = '<b>Bức tranh căng thẳng của bạn</b><p style="margin:6px 0 0">Bạn đã ghi lại <b>'+tasks+'</b> tình huống học tập gây căng thẳng';
+  if (lv.length) s += ', mức căng thẳng trung bình <b>'+(lv.reduce(function(a,b){ return a+b; },0)/lv.length).toFixed(1)+'/10</b>';
+  s += '.';
+  if (ts.length) s += ' Dấu hiệu bạn hay gặp nhất là <b>'+ts.map(function(x){ return x.toLowerCase(); }).join("</b> và <b>")+'</b>.';
+  if (tc.length) s += ' Khi căng thẳng, bạn thường <b>'+tc.map(function(x){ return x.toLowerCase(); }).join("</b> hoặc <b>")+'</b>.';
+  s += '</p>';
+  if (ty.length) s += '<p style="margin:6px 0 0">Các buổi đặc biệt hữu ích cho bạn: '+ty.map(function(t){ return t.b.split(":")[0]; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(", ")+'.</p>';
+  s += '<p style="margin:6px 0 0;color:var(--muted)">Nhận ra điều này đã là một bước tiến. Trong tuần, hãy để ý xem dấu hiệu ấy xuất hiện vào lúc nào.</p>';
+  el.innerHTML = s;
+}
+function updScore(){
+  var el = document.getElementById("qscore"), done = 0, right = 0;
+  QUIZ.forEach(function(q,i){ var a = g("quiz"+i); if (a!==""){ done++; if (a===String(q.a)) right++; } });
+  el.textContent = done===QUIZ.length ? ("Bạn trả lời đúng " + right + "/" + QUIZ.length + " tình huống.") : "";
+}
+
+/* ---------- sự kiện ---------- */
+function onEdit(e){
+  var el = e.target, k = el.getAttribute && el.getAttribute("data-k"); if (!k) return;
+  st[k] = el.type==="checkbox" ? el.checked : el.value; save();
+  if (/^m\d|^type/.test(k)) updSum();
+}
+document.addEventListener("input", onEdit);
+document.addEventListener("change", onEdit);
+document.addEventListener("keydown", function(e){
+  var nd = e.target.closest && e.target.closest("g.node"); if (nd && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); var i = parseInt(nd.getAttribute("data-step"),10); st.step=i; save(); step(i); }
+});
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var br = t.closest("[data-br]"); if (br){ if (br.getAttribute("data-br")==="go") brGo(); else brStop(); return; }
+  var nd = t.closest(".node[data-step]"); if (nd){ var i = parseInt(nd.getAttribute("data-step"),10); st.step = i; save(); step(i); return; }
+  var sn = t.closest("[data-sn]"); if (sn){ var v = sn.getAttribute("data-sn"); var ni = v==="all" ? -1 : (cur<0 ? (v==="1"?0:STEPS.length-1) : (cur + parseInt(v,10) + STEPS.length) % STEPS.length); st.step = ni; save(); step(ni); return; }
+  var qa = t.closest("[data-qa]"); if (qa){ var q = qa.closest("[data-q]"), qi = parseInt(q.getAttribute("data-q"),10), ans = qa.getAttribute("data-qa"); st["quiz"+qi] = ans; save();
+    var ok = ans===String(QUIZ[qi].a); q.querySelectorAll("[data-qa]").forEach(function(b){ b.classList.toggle("ghost", b!==qa); });
+    var fb = q.querySelector(".fb"); if (!fb){ fb = document.createElement("div"); q.appendChild(fb); }
+    fb.className = "fb " + (ok?"ok":"no"); fb.textContent = (ok?"✓ ":"✗ Chưa đúng. ") + QUIZ[qi].fb; updScore(); return; }
+  var rv = t.closest("[data-rv]"); if (rv){ var r = rv.closest(".reveal"); r.classList.toggle("open"); rv.textContent = r.classList.contains("open") ? "Ẩn gợi ý" : "Xem gợi ý"; return; }
+  var cb = t.closest(".chips button"); if (cb){ var wrap = cb.parentNode, k = wrap.getAttribute("data-chips"), arr = g(k, []).slice(), val = cb.textContent, idx = arr.indexOf(val);
+    if (idx>=0) arr.splice(idx,1); else arr.push(val); st[k] = arr; save(); cb.classList.toggle("on", idx<0); cb.setAttribute("aria-pressed", String(idx<0)); updSum(); return; }
+  var a = t.closest("[data-act]"); if (!a) return; var act = a.getAttribute("data-act");
+  if (act==="copy"){ var tx = exportText();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(function(){ note("Đã sao chép. Bạn có thể dán vào Zalo, ghi chú hoặc email để giữ lại."); }, function(){ showBox(tx, "Trình duyệt không cho sao chép tự động. Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); });
+    else showBox(tx, "Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }
+  else if (act==="download"){ var t2 = exportText(); try { var b = new Blob(["﻿"+t2], {type:"text/plain;charset=utf-8"}), l = document.createElement("a"); l.href = URL.createObjectURL(b); l.download = "Buoi-1-Ban-do-cang-thang.txt"; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(l.href); l.remove(); }, 500); showBox(t2, "Nếu tệp không tự tải về, hãy sao chép nội dung trong ô dưới đây."); } catch(err){ showBox(t2, "Không tải được tệp. Hãy sao chép nội dung trong ô dưới đây."); } }
+  else if (act==="print"){ try { window.print(); } catch(err){} }
+  else if (act==="clear"){ if (a.getAttribute("data-armed")!=="1"){ a.setAttribute("data-armed","1"); a.textContent = "Bấm lần nữa để xóa"; setTimeout(function(){ a.removeAttribute("data-armed"); a.textContent = "Xóa bài buổi này"; }, 4000); return; } st = {}; save(); brStop(); render(); }
+});
+function note(s){ document.getElementById("tnote").textContent = s; }
+function showBox(tx, msg){ var bx = document.querySelector(".exportbox"), ta = bx.querySelector("textarea"); ta.value = tx; bx.hidden = false; try{ ta.focus(); ta.select(); }catch(e){} note(msg); }
+
+/* ---------- xuất bài ---------- */
+function exportText(){
+  var L = ["CHƯƠNG TRÌNH HUẤN LUYỆN KHẢ NĂNG ỨNG PHÓ VỚI CĂNG THẲNG", "Buổi 1: Hiểu căng thẳng học tập của chính mình", "Ngày lưu: " + new Date().toLocaleDateString("vi-VN"), ""];
+  L.push("KHỞI ĐỘNG"); L.push("• Việc học đang làm tôi căng thẳng: " + (g("warm")||"…")); L.push("• Mức căng thẳng đầu buổi (0–10): " + (g("warmlv")||"…"));
+  L.push("• Thở chậm – mức căng thẳng trước: " + (g("brbefore")||"…") + " / sau: " + (g("brafter")||"…")); L.push("");
+  L.push("BẢN ĐỒ CĂNG THẲNG CỦA TÔI");
+  for (var i=0;i<3;i++){ if (!String(g("m"+i+"task")).trim() && !g("m"+i+"sign",[]).length) continue;
+    var sg = g("m"+i+"sign",[]).slice(); if (g("m"+i+"signx")) sg.push(g("m"+i+"signx"));
+    var cp = g("m"+i+"cope",[]).slice(); if (g("m"+i+"copex")) cp.push(g("m"+i+"copex"));
+    L.push(""); L.push("Tình huống " + (i+1) + ": " + (g("m"+i+"task")||"…"));
+    L.push("• Mức căng thẳng (0–10): " + (g("m"+i+"lv")||"…"));
+    L.push("• Dấu hiệu: " + (sg.join(", ")||"…"));
+    L.push("• Cảm xúc: " + (g("m"+i+"feel",[]).join(", ")||"…"));
+    L.push("• Cách ứng phó: " + (cp.join(", ")||"…"));
+    L.push("• Kết quả: " + (g("m"+i+"res")||"…")); }
+  var ty = TYPES.filter(function(t,j){ return g("type"+j)===true; }).map(function(t){ return t.h; });
+  L.push(""); L.push("Nguồn căng thẳng chính của tôi: " + (ty.join("; ")||"…"));
+  L.push(""); L.push("TỔNG KẾT"); L.push("• Điều tôi rút ra: " + (g("learn")||"…")); L.push("• Giờ ghi nhật ký mỗi tối: " + (g("dtime")||"…"));
+  return L.join("\n");
+}
+window.addEventListener("pagehide", function(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} });
+render();
+</script>
+
+
+
+
+<script>
+/*NAV_NOP_START*/
+(function(){
+/* ============ CẤU HÌNH LIÊN KẾT VÀ NỘP BÀI – CHỈ CẦN SỬA PHẦN NÀY ============ */
+var NAV = {
+  TRANG_CHU: "./",
+  BUOI: [
+    "buoi-1.html",
+    "buoi-2.html",
+    "buoi-3.html",
+    "buoi-4.html",
+    "buoi-5.html",
+    "buoi-6.html",
+    "buoi-7.html",
+    "buoi-8.html"
+  ],
+  NOP_BAI_URL: "https://script.google.com/macros/s/AKfycbx_b2xEuECCW3kcvFviHIjyxI1foodsaVOG5ziRQC6rBFyFkkWP1xgotNVFN7Mvz7rQ/exec"   // dán địa chỉ Web App của Google Apps Script (xem tệp hướng dẫn thu thập dữ liệu)
+};
+/* ============================================================================ */
+var BUOI = 1;
+var TEN = ["Hiểu căng thẳng học tập của chính mình","Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức","Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ","Niềm tin vào khả năng của bản thân","Quản lý thời gian và góc học","Nhìn lại suy nghĩ và làm dịu cơ thể","Luyện tập từ dễ đến khó","Chuẩn bị cho mùa thi và phòng tái diễn"];
+var NK = "tdc-nopbai-b"+BUOI, ns = {};
+try{ ns = JSON.parse(localStorage.getItem(NK)||"{}")||{}; }catch(e){ ns = {}; }
+function nsave(){ try{ localStorage.setItem(NK, JSON.stringify(ns)); }catch(e){} }
+function esc2(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---- điểm tự động cho các câu có đáp án ---- */
+function diemTuDong(){
+  try{
+    var G = function(k){ return (typeof g==="function") ? g(k) : ""; };
+    var d=0, m=0, ct=[];
+    if(BUOI===1 && typeof QUIZ!=="undefined"){ var a=0; QUIZ.forEach(function(q,i){ if(G("quiz"+i)===String(q.a)) a++; }); d+=a; m+=QUIZ.length; ct.push("Câu đố mức căng thẳng: "+a+"/"+QUIZ.length); }
+    if(BUOI===2 && typeof FIX!=="undefined"){ var b=0; FIX.forEach(function(f,i){ if(G("fix"+i)!=="" && +G("fix"+i)===f.a) b++; }); d+=b; m+=FIX.length; ct.push("Chọn cách viết mục tiêu: "+b+"/"+FIX.length); }
+    if(BUOI===3 && typeof VS!=="undefined"){ var c=0; VS.forEach(function(v,i){ if(G("vs"+i)===v.c) c++; }); d+=c; m+=VS.length; ct.push("Kế hoạch mạnh hơn: "+c+"/"+VS.length);
+      if(typeof SORT!=="undefined"){ var s=0; SORT.forEach(function(x,i){ if(G("so"+i)===x.a) s++; }); d+=s; m+=SORT.length; ct.push("Phân loại trở ngại: "+s+"/"+SORT.length); } }
+    if(BUOI===4 && typeof TALK!=="undefined"){ var t=0; TALK.forEach(function(x,i){ if(G("tk"+i)===x.c) t++; }); d+=t; m+=TALK.length; ct.push("Chọn lời tự nhủ: "+t+"/"+TALK.length); }
+    return m ? {diem:d, toi_da:m, chi_tiet:ct.join("; ")} : {diem:"", toi_da:"", chi_tiet:"Buổi này không có câu trắc nghiệm, người hướng dẫn chấm theo thang chấm"};
+  }catch(e){ return {diem:"", toi_da:"", chi_tiet:""}; }
+}
+function baiLam(){ try{ return exportText(BUOI); }catch(e){ return ""; } }
+function duLieu(){ try{ if(typeof st!=="undefined") return st; if(typeof state!=="undefined") return state["s"+BUOI]||{}; }catch(e){} return {}; }
+
+/* ---- chuyển trang (thử mở trong cùng tab, không được thì mở tab mới) ---- */
+function moTrang(url){
+  try{ window.top.location.href = url; return; }catch(e){}
+  try{ var w = window.open(url, "_blank", "noopener"); if(w) return; }catch(e){}
+  try{ window.location.href = url; }catch(e){}
+}
+
+
+/* ---- thanh điều hướng ---- */
+function navHTML(id){
+  var h = '<nav class="buoinav" id="'+id+'" aria-label="Chuyển trang">';
+  h += BUOI>1 ? '<a class="btn ghost" href="'+NAV.BUOI[BUOI-2]+'">← Buổi '+(BUOI-1)+'</a>' : '<span></span>';
+  h += '<a class="btn ghost" href="'+NAV.TRANG_CHU+'">⌂ Trang chủ</a>';
+  h += BUOI<8 ? '<a class="btn" href="'+NAV.BUOI[BUOI]+'">Buổi '+(BUOI+1)+' →</a>' : '<a class="btn" href="'+NAV.TRANG_CHU+'">Hoàn thành ✓</a>';
+  return h + '</nav>';
+}
+
+/* ---- khung nộp bài ---- */
+function nopHTML(){
+  var cfg = !!NAV.NOP_BAI_URL;
+  return '<div class="card nopbai" id="nopBai"><h3>Nộp bài cho người hướng dẫn</h3>'
+    + '<p>Sau khi làm xong phần thực hành, bạn bấm “Nộp bài” để gửi bài làm cho người hướng dẫn. Bài nộp chỉ ghi <b>mã số tham gia</b> của bạn, không ghi họ tên, và chỉ dùng cho mục đích nghiên cứu. Bạn có thể nộp lại nếu muốn sửa, bài nộp sau cùng sẽ được dùng.</p>'
+    + '<label class="fld"><span class="lbl">Mã số tham gia của bạn</span><span class="hint">Người hướng dẫn đã phát cho bạn ở buổi đầu, ví dụ: TN07</span><input type="text" id="nopMa" maxlength="12" value="'+esc2(ns.ma||"")+'" placeholder="Ví dụ: TN07" autocomplete="off" style="max-width:220px;text-transform:uppercase"></label>'
+    + '<label class="agreeNop"><input type="checkbox" id="nopDy"'+(ns.dy?" checked":"")+'> <span>Tôi đồng ý gửi bài làm buổi này (kèm mã số tham gia) cho người hướng dẫn để phục vụ nghiên cứu.</span></label>'
+    + '<div class="toolbar" style="margin-top:10px"><button type="button" class="btn" id="nopBtn"'+(cfg?"":" disabled")+'>Nộp bài buổi '+BUOI+'</button><span class="note" id="nopMsg">'+(cfg ? (ns.last ? "Bạn đã nộp lúc "+esc2(ns.last)+"." : "") : "Người hướng dẫn chưa gắn địa chỉ nộp bài.")+'</span></div></div>';
+}
+function injectStyle(){
+  if(document.getElementById("navNopCss")) return;
+  var s = document.createElement("style"); s.id = "navNopCss";
+  s.textContent = ".buoinav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 14px}.buoinav span:empty{flex:0 0 1px}.buoinav .btn{text-decoration:none;background:#2d3748!important;border:1px solid #2d3748!important;color:#fff!important;font-weight:700;letter-spacing:.2px}.buoinav .btn:hover{background:#1a202c!important;border-color:#1a202c!important}"
+    + ".nopbai{border:2px solid var(--pri)}.agreeNop{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;cursor:pointer}.agreeNop input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}#nopMsg.ok{color:#1d5c3c;font-weight:600}#nopMsg.err{color:#9b2c2c;font-weight:600}"
+    + "@media (max-width:640px){.buoinav .btn{padding:7px 10px;font-size:.86rem}}"
+    + "@media print{.buoinav,.nopbai{display:none!important}}";
+  document.head.appendChild(s);
+}
+function inject(){
+  injectStyle();
+  var top = document.querySelector(".hero, header.top"), foot = document.querySelector("#app footer");
+  if(top && !document.getElementById("navTop")) top.insertAdjacentHTML("afterend", navHTML("navTop"));
+  if(foot && !document.getElementById("nopBai")) foot.insertAdjacentHTML("beforebegin", nopHTML() + navHTML("navBottom"));
+}
+document.addEventListener("input", function(e){ if(e.target.id==="nopMa"){ ns.ma = e.target.value.trim().toUpperCase(); nsave(); } });
+document.addEventListener("change", function(e){ if(e.target.id==="nopDy"){ ns.dy = e.target.checked; nsave(); } });
+document.addEventListener("click", function(e){
+  if(!(e.target.closest && e.target.closest("#nopBtn"))) return;
+  var msg = document.getElementById("nopMsg"), btn = document.getElementById("nopBtn");
+  var ma = (document.getElementById("nopMa").value||"").trim().toUpperCase();
+  msg.className = "note";
+  if(!/^[A-Z]{1,4}\d{1,4}$/.test(ma)){ msg.className="note err"; msg.textContent = "Mã số tham gia chưa đúng dạng (ví dụ: TN07). Bạn kiểm tra lại nhé."; return; }
+  if(!document.getElementById("nopDy").checked){ msg.className="note err"; msg.textContent = "Bạn cần đánh dấu đồng ý trước khi nộp bài."; return; }
+  var sc = diemTuDong();
+  var payload = { ma: ma, buoi: BUOI, ten_buoi: TEN[BUOI-1], diem: sc.diem, toi_da: sc.toi_da, chi_tiet: sc.chi_tiet, bai_lam: baiLam(), du_lieu: duLieu(), gui_luc: new Date().toISOString() };
+  btn.disabled = true; msg.textContent = "Đang gửi…";
+  fetch(NAV.NOP_BAI_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
+    .then(function(){ ns.last = new Date().toLocaleString("vi-VN"); nsave(); msg.className="note ok"; msg.textContent = "Đã nộp bài lúc "+ns.last+"."+(sc.toi_da? " Phần trắc nghiệm: "+sc.diem+"/"+sc.toi_da+" câu đúng." : "")+" Cảm ơn bạn!"; })
+    .catch(function(){ msg.className="note err"; msg.textContent = "Chưa gửi được, có thể do mất mạng. Bạn thử lại sau ít phút, hoặc dùng nút “Sao chép bài của tôi” rồi gửi cho người hướng dẫn qua Zalo."; })
+    .then(function(){ btn.disabled = false; });
+});
+function start(){
+  inject();
+  var app = document.getElementById("app");
+  if(app && window.MutationObserver) new MutationObserver(function(){ if(!document.getElementById("navTop") || !document.getElementById("nopBai")) inject(); }).observe(app, {childList:true});
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+/*NAV_NOP_END*/
+</script>
+</body>
+</html>

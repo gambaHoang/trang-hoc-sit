@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 6 – Nhìn lại suy nghĩ và làm dịu cơ thể</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1f2933; --muted:#5b6774; --line:#dde3ea;
+  --pri:#be185d; --pri-soft:#fbe8f1; --st:#be185d; --st-soft:#fbe8f1;
+  --c1:#4a6fa5; --c2:#b45a1e; --c3:#9b2c2c; --c4:#2f7d55; --c5:#6b46c1;
+  --warn:#fff6e0; --warn-line:#f0d58c; --ok:#2f7d55; --ok-soft:#e6f4ec; --no:#9b2c2c; --no-soft:#fbeaea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.hero{background:var(--st);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:600}
+.hero h1{margin:8px 0 6px;font-size:1.5rem;line-height:1.3}
+.hero ul{margin:6px 0 0;padding-left:20px}
+.timeline{display:grid;grid-template-columns:minmax(118px,5fr) 15fr 20fr minmax(118px,5fr);gap:4px;margin-top:14px}
+.timeline a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:.78rem;line-height:1.25;overflow:hidden}
+.timeline a b{display:block;font-size:.85rem}
+.part-h{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.part-h .pn{flex:0 0 auto;background:var(--st);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.part-h h2{margin:0;font-size:1.25rem;line-height:1.3}
+.part-h .min{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap}
+h3{margin:0 0 10px;font-size:1.08rem}
+p{margin:0 0 10px}
+.lead{font-size:1.02rem}
+.def{border-left:5px solid var(--st);background:var(--st-soft);border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:1.02rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.compare div{border-radius:10px;padding:10px 12px;font-size:.94rem}
+.compare .a{background:var(--no-soft);border:1px solid #f0c6c6}
+.compare .b{background:var(--ok-soft);border:1px solid #b9dfc6}
+.compare b{display:block}
+.fld{display:block;margin:0 0 12px}
+.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:.85rem;margin:-2px 0 6px}
+input[type=text],input[type=time],select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.btn{font:inherit;font-size:.92rem;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--pri)}
+.btn.sm{padding:5px 11px;font-size:.85rem}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+.agree b{display:block}
+.agree small{color:var(--muted)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.quiz .q p{margin:0 0 8px}
+.quiz .opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.quiz .fb.ok{background:var(--ok-soft);color:#1d4d33}
+.quiz .fb.no{background:var(--no-soft);color:#7a2121}
+.quiz .score{font-weight:700;color:var(--pri)}
+.feel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.feel span{background:#f1f3f5;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.diagram{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.diagram g.node{cursor:pointer;transition:opacity .25s}
+.diagram.focus g.node{opacity:.28}
+.diagram.focus g.node.on{opacity:1}
+.flow{display:none;list-style:none;margin:0;padding:0}
+.flow li{color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;transition:opacity .25s}
+.flow li.arr{background:none;color:var(--muted);text-align:center;padding:1px 0;cursor:default}
+.flow.focus li.node{opacity:.35}
+.flow.focus li.node.on{opacity:1}
+.stepper{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.stepper .sh{font-weight:700;margin-bottom:4px}
+.stepper .nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.story{background:#fbfaf7;border:1px solid #ece6d8;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.story p:last-child{margin-bottom:0}
+.reveal{margin:0 0 10px}
+.reveal .ans{display:none;background:var(--pri-soft);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.93rem}
+.reveal.open .ans{display:block}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.types b{display:block}
+.types small{display:block;color:var(--pri);font-weight:600;margin-top:4px}
+fieldset.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;margin:0 0 14px}
+fieldset.item legend{font-weight:700;font-size:.92rem;color:var(--st);padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{font:inherit;font-size:.88rem;border:1px solid #c9d2dc;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--st);border-color:var(--st);color:#fff}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer;font-size:.95rem}
+.checks input{width:17px;height:17px;margin-top:4px;flex:0 0 auto}
+.summary{background:var(--st-soft);border-radius:12px;padding:14px 16px}
+.summary p:last-child{margin-bottom:0}
+.pair{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px}
+.pair ol{margin:6px 0 0;padding-left:20px}
+.keys{display:grid;gap:8px;margin-bottom:12px}
+.keys div{border-left:4px solid var(--st);background:var(--st-soft);border-radius:8px;padding:8px 12px}
+.diary{border:1px dashed #b7c3cf;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.93rem}
+.diary table{width:100%;border-collapse:collapse;margin-top:6px}
+.diary td{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top}
+.diary td:first-child{color:var(--muted);width:55%}
+.hw ul{margin:0 0 10px;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.off{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .note{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.exportbox textarea{min-height:220px;font-size:.85rem;margin-top:10px}
+.gv{background:#fffbe8;border:1px solid #e9d27a;border-left:6px solid #d4a514;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:.93rem}
+.gv .gh{font-weight:700;color:#7a5b00;margin-bottom:4px}
+.gv ul{margin:4px 0 0;padding-left:20px}
+.gv q{font-style:italic}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:8px 0 20px}
+@media (max-width:640px){
+  .wrap{padding:10px}
+  .card{padding:14px}
+  .hero{padding:16px}
+  .hero h1{font-size:1.3rem}
+  .timeline{grid-template-columns:1fr 1fr}
+  .compare,.types{grid-template-columns:1fr}
+  .diagram{display:none}
+  .flow{display:block}
+  .part-h h2{font-size:1.1rem}
+}
+@media print{
+  .toolbar,.links,.stepper .nav,.timeline,.chips button:not(.on){display:none!important}
+  body{background:#fff}
+  .card{break-inside:avoid}
+}
+.qa4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa4 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qa4 b{display:block;color:var(--st)}
+.crit{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.crit div{background:var(--st-soft);border-radius:12px;padding:10px;text-align:center}
+.crit .L{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;background:var(--st);color:#fff;font-weight:700}
+.crit b{display:block;font-size:.95rem}
+.crit small{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:2px}
+.pairs{display:grid;gap:8px}
+.pairs .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs .row div{border-radius:10px;padding:8px 12px;font-size:.94rem}
+.pairs .x{background:var(--no-soft);border:1px solid #f0c6c6}
+.pairs .v{background:var(--ok-soft);border:1px solid #b9dfc6}
+.pairs small{display:block;font-weight:700;font-size:.78rem;opacity:.8}
+.fix .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.93rem;border:1px solid #c9d2dc;background:#fff;border-radius:10px;padding:8px 12px;margin:0 0 6px;cursor:pointer;color:var(--ink)}
+.fix .opt.sel{border-color:var(--st);background:var(--st-soft)}
+.ex-steps{counter-reset:e;list-style:none;margin:0;padding:0}
+.ex-steps li{counter-increment:e;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;font-size:.94rem}
+.ex-steps li::before{content:counter(e);display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--st-soft);color:var(--st);font-weight:700;font-size:.85rem}
+.ex-steps li span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.meter{display:flex;align-items:center;gap:10px;margin:4px 0 4px}
+.meter .bar{flex:1;height:12px;background:#eef1f4;border-radius:99px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--st);width:0;transition:width .3s}
+.meter b{min-width:44px;text-align:right}
+.miss{font-size:.88rem;color:#7a5b00;background:var(--warn);border-radius:8px;padding:6px 10px;margin:4px 0 10px}
+.srow{display:grid;grid-template-columns:28px 1fr 84px 150px 70px 34px;gap:6px;align-items:center;margin-bottom:8px}
+.srow .no{font-weight:700;color:var(--st);text-align:center}
+.srow.head{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.srow input[type=number],.srow input[type=date]{width:100%;font:inherit;font-size:.92rem;border:1px solid #c9d2dc;border-radius:8px;padding:7px 8px}
+.srow input.big{border-color:#e0a84a;background:#fffaf0}
+.sdone{display:flex;align-items:center;gap:4px;font-size:.85rem;cursor:pointer}
+.sdone input{width:18px;height:18px}
+.xbtn{border:none;background:#f1f3f5;border-radius:8px;height:34px;cursor:pointer;color:var(--muted);font-size:1rem}
+.calc{background:var(--st-soft);border-radius:10px;padding:10px 12px;font-size:.93rem;margin:6px 0 12px}
+.calc p{margin:0 0 4px}.calc p:last-child{margin:0}
+.goalcard{border:2px solid var(--st);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,var(--st-soft),#fff 60%)}
+.goalcard .gt{font-size:.8rem;font-weight:700;color:var(--st);letter-spacing:.3px;text-transform:uppercase}
+.goalcard .gg{font-size:1.15rem;font-weight:700;margin:4px 0 10px;line-height:1.4}
+.goalcard .first{background:var(--st);color:#fff;border-radius:10px;padding:8px 12px;margin:8px 0}
+.goalcard ol{margin:6px 0 0;padding-left:22px;font-size:.94rem}
+.goalcard .done{text-decoration:line-through;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+input[type=date]{width:100%;font:inherit;font-size:.95rem;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+@media (max-width:640px){
+  .qa4,.pairs .row,.row2,.row3{grid-template-columns:1fr}
+  .crit{grid-template-columns:1fr 1fr}
+  .srow{grid-template-columns:28px 1fr 1fr;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .srow .stext{grid-column:2 / span 2}
+  .srow .smin{grid-column:2}
+  .srow .sdate{grid-column:3}
+  .srow .sdone{grid-column:2}
+  .srow .xbtn{grid-column:3;justify-self:end;width:44px}
+  .srow.head{display:none}
+}
+.fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.fb.ok{background:var(--ok-soft);color:#1d4d33}
+.fb.no{background:var(--no-soft);color:#7a2121}
+.fld input[type=number]{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+.breath{text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 10px;background:#f8fafb}
+.breath .ball{width:110px;height:110px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd3c7,#2f7d55);transform:scale(.55)}
+.breath .bt{font-weight:700;margin-bottom:8px;min-height:1.6em}
+.tcalc{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.tc{display:flex;flex-direction:column;font-size:.92rem;font-weight:600}
+.tc .tv{display:flex;align-items:center;gap:6px;font-weight:400;color:var(--muted);font-size:.88rem}
+.tc input{width:90px!important;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:6px 8px}
+.hbar{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:4px 0 8px;background:#eef1f4}
+.hbar i{display:block;height:100%}
+.hleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.hleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.mat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mat div{border:2px solid;border-radius:12px;padding:10px 12px;background:#fff}
+.mat b{display:block}.mat small{color:var(--muted)}
+.blk{display:flex;align-items:stretch;gap:8px}
+.blk div{flex:1;background:var(--st-soft);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.blk b{display:block;color:var(--st)}.blk span{align-self:center;color:var(--muted);font-weight:700}
+.trow{display:grid;grid-template-columns:1fr 64px 76px 34px;gap:6px;align-items:center;margin-bottom:6px}
+.trow.head{font-size:.8rem;font-weight:700;color:var(--muted)}
+.trow input,.trow select{width:100%;font:inherit;font-size:.92rem;border:1px solid #c9d2dc;border-radius:8px;padding:7px 8px;background:#fff}
+.wk .wrow{display:grid;grid-template-columns:78px 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.wk .wrow.head{font-size:.8rem;font-weight:700;color:var(--muted)}
+.wk .wrow b{font-size:.88rem}
+.pick1{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pick1 button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer}
+.pick1 button.on{background:var(--st);border-color:var(--st);color:#fff}
+.timer{border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8fafb;margin:6px 0 10px}
+.timer .clock{font-size:2.6rem;font-weight:700;text-align:center;color:var(--st);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.goalcard .ln{border-top:1px dashed var(--line);padding:8px 0 4px;font-size:.93rem}
+.goalcard .ln small{display:block;font-size:.76rem;font-weight:700;color:var(--st);text-transform:uppercase;letter-spacing:.3px}
+@media (max-width:640px){.tcalc,.mat{grid-template-columns:1fr}.blk{flex-direction:column}.blk span{transform:rotate(90deg)}.wk .wrow{grid-template-columns:1fr}.wk .wrow.head{display:none}.wk .wrow b{margin-top:6px}}
+.ifrow2{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.ifrow2 b{width:34px;flex:0 0 34px;color:var(--st)}
+.mcount{font-size:1.6rem;font-weight:700;color:var(--st);margin:2px 0 8px;min-height:1.4em}
+#mbox{transition:background .4s}
+#mbox.tense{background:var(--st-soft)}
+.quiz .pick1{margin:2px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ======================= CẤU HÌNH – CHỈ CẦN SỬA PHẦN NÀY ======================= */
+var CONFIG = {
+  NHAT_KY_URL: "",          // liên kết Google Biểu mẫu "Nhật ký học tập"
+  DANH_GIA_URL: "",         // liên kết Google Biểu mẫu "Phiếu đánh giá cuối buổi"
+  TRANG_CHU_URL: "./",        // liên kết trang chủ Google Sites
+  CACH_MO_LIEN_KET: "_self"  // nếu nút quay về trang chủ không hoạt động, đổi thành "_blank"
+};
+/* ================================================================================ */
+
+var GV = null;
+
+var LEVEL = ["— Chọn —","0","1","2","3","4","5","6","7","8","9","10"];
+var TRAPS = [
+  {h:"Thảm họa hóa", p:"Phóng một chuyện thành thảm họa.", e:"“Rớt bài này là hỏng cả tương lai.”"},
+  {h:"Trắng hoặc đen", p:"Chỉ có hoàn hảo hoặc thất bại, không có ở giữa.", e:"“Không được 8 điểm là thất bại.”"},
+  {h:"Đoán trước tương lai", p:"Chắc chắn điều xấu sẽ xảy ra.", e:"“Chắc chắn mình không kịp.”"},
+  {h:"Đọc suy nghĩ người khác", p:"Cho rằng mình biết người khác nghĩ xấu về mình.", e:"“Cả lớp chắc nghĩ mình dở.”"},
+  {h:"Phải thế này, phải thế kia", p:"Đặt ra yêu cầu cứng nhắc cho bản thân.", e:"“Mình phải làm hoàn hảo mới được.”"},
+  {h:"Dán nhãn bản thân", p:"Từ một lần chưa tốt, kết luận về cả con người mình.", e:"“Mình là đứa vô dụng.”"}
+];
+var TQ = [
+  {t:"“Thuyết trình mà vấp một câu là cả lớp sẽ cười mình.”", a:3},
+  {t:"“Điểm giữa kỳ thấp thế này thì chắc chắn rớt môn, coi như mất cả năm.”", a:0},
+  {t:"“Mình không giỏi như bạn A thì đúng là đồ kém cỏi.”", a:5},
+  {t:"“Bài tiểu luận phải thật xuất sắc, không thì nộp làm gì.”", a:4},
+  {t:"“Còn 3 bài, chắc chắn tối nay không làm kịp đâu.”", a:2},
+  {t:"“Hoặc được học bổng, hoặc là mình thất bại.”", a:1}
+];
+var FEELS = ["Lo lắng","Sợ hãi","Buồn","Bực bội","Xấu hổ","Thất vọng","Bất lực"];
+var CALM = ["Thở chậm","Giãn cơ","Neo vào hiện tại 5-4-3-2-1","Đi bộ ngắn, vận động nhẹ","Nói chuyện với người mình tin"];
+var MUSCLE = [
+  ["Nắm chặt hai bàn tay… giữ, cảm nhận sự căng",5],["Thả lỏng… để hai bàn tay mềm ra, cảm nhận sự nhẹ nhõm",10],
+  ["So hai vai lên sát tai… giữ",5],["Thả vai xuống… thả lỏng cổ và vai",10],
+  ["Nhíu mặt, nhắm chặt mắt… giữ",5],["Thả lỏng khuôn mặt… thở ra thật chậm",10]
+];
+
+/* ---------- lưu trên máy người học ---------- */
+var KEY = "tdc-ct-buoi6-v1", st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { st = {}; }
+var tmr; function save(){ clearTimeout(tmr); tmr = setTimeout(function(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }, 250); }
+function g(k, d){ return st[k] === undefined ? (d === undefined ? "" : d) : st[k]; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------- khối giao diện ---------- */
+function gvBox(key, title){ if (typeof GV==="undefined" || !GV || !GV[key]) return ""; var x=GV[key]; return '<div class="gv"><div class="gh">Ghi chú cho người hướng dẫn · '+title+' · '+x.time+'</div><ul>'+x.items.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>'; }
+function partH(n,t,m,id){ return '<div class="part-h" id="'+id+'"><span class="pn">Phần '+n+'</span><h2>'+t+'</h2><span class="min">'+m+' phút</span></div>'; }
+function text(k,l,ph,hint){ return '<label class="fld"><span class="lbl">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<input type="text" data-k="'+k+'" value="'+esc(g(k))+'" placeholder="'+esc(ph||"")+'"></label>'; }
+function area(k,l,ph,hint){ return '<label class="fld"><span class="lbl">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<textarea data-k="'+k+'" placeholder="'+esc(ph||"")+'">'+esc(g(k))+'</textarea></label>'; }
+function chips(k,opts){ var s=g(k,[]); return '<div class="chips" data-chips="'+k+'">'+opts.map(function(o){ var on=s.indexOf(o)>=0; return '<button type="button" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+esc(o)+'</button>'; }).join("")+'</div>'; }
+function sel(k,opts,style){ return '<select data-k="'+k+'"'+(style?' style="'+style+'"':'')+'>'+opts.map(function(o){ var v=o.charAt(0)==="—"?"":o; return '<option value="'+esc(v)+'"'+(g(k)===v&&v!==""?" selected":"")+'>'+o+'</option>'; }).join("")+'</select>'; }
+function selF(k,label,opts){ return '<label class="fld"><span class="lbl">'+label+'</span>'+sel(k,opts,"max-width:220px")+'</label>'; }
+function pick1(k,opts){ return '<div class="pick1" data-pick="'+k+'">'+opts.map(function(x){ return '<button type="button" class="'+(g(k)===x?"on":"")+'">'+esc(x)+'</button>'; }).join("")+'</div>'; }
+
+/* ---------- phiếu suy nghĩ ---------- */
+function sheetHTML(i){
+  var p="s"+i;
+  return '<fieldset class="item"><legend>Phiếu '+(i+1)+(i===0?' (làm tại lớp)':' (dùng ở nhà khi căng thẳng từ 6/10 trở lên)')+'</legend>'
+    +text(p+"sit","1. Tình huống","Ví dụ: thầy trả bài giữa kỳ, mình được 4 điểm","Chuyện gì đã xảy ra? Ở đâu, khi nào?")
+    +text(p+"auto","2. Suy nghĩ tự động","Ví dụ: chắc mình rớt môn này rồi, mình dốt quá","Câu đầu tiên bật ra trong đầu bạn lúc đó.")
+    +'<div class="fld"><span class="lbl">3. Cảm xúc</span>'+chips(p+"feel",FEELS)+'</div>'
+    +'<div class="row2">'+selF(p+"lv1","Mức cảm xúc lúc đó (0–10)",LEVEL)+'<div></div></div>'
+    +'<div class="fld"><span class="lbl">4. Bẫy suy nghĩ tôi đang mắc</span>'+chips(p+"trap",TRAPS.map(function(t){ return t.h; }))+'</div>'
+    +'<div class="row2">'+area(p+"for","5a. Bằng chứng ủng hộ suy nghĩ này","Ví dụ: bài giữa kỳ đúng là thấp")+area(p+"against","5b. Bằng chứng không ủng hộ","Ví dụ: giữa kỳ chỉ chiếm 30%; các bài trên lớp mình vẫn làm được")+'</div>'
+    +text(p+"friend","6. Nếu bạn thân mình nghĩ vậy, mình sẽ nói gì với bạn ấy?","Ví dụ: một bài thấp không nói lên cậu dốt, còn nhiều cơ hội mà")
+    +area(p+"alt","7. Suy nghĩ thay thế (thực tế, giúp mình hành động được)","Ví dụ: điểm giữa kỳ thấp, nhưng còn 70% số điểm; mình sẽ hỏi lại thầy phần chưa hiểu và ôn theo lịch")
+    +'<div class="row2">'+selF(p+"lv2","Mức cảm xúc bây giờ (0–10)",LEVEL)+text(p+"act","8. Một việc nhỏ tôi sẽ làm tiếp","Ví dụ: tối nay xem lại câu sai, mai hỏi thầy")+'</div>'
+    +'<p class="calc" id="'+p+'cmp"></p></fieldset>';
+}
+function updCmp(i){ var p="s"+i, el=document.getElementById(p+"cmp"); if(!el) return; var a=g(p+"lv1"), b=g(p+"lv2");
+  if(a===""||b===""){ el.innerHTML='<span style="color:var(--muted)">Chọn mức cảm xúc trước và sau khi kiểm chứng, trang sẽ so sánh giúp bạn.</span>'; return; }
+  var d=(+a)-(+b); el.innerHTML = d>0 ? 'Mức cảm xúc giảm từ <b>'+a+'</b> xuống <b>'+b+'</b>. Sự việc không đổi, chỉ cách nhìn đã thực tế hơn.' : (d===0 ? 'Mức cảm xúc chưa đổi (<b>'+a+'</b>). Không sao: thử làm dịu cơ thể trước (thở chậm, giãn cơ) rồi xem lại bằng chứng ở bước 5.' : 'Mức cảm xúc tăng từ <b>'+a+'</b> lên <b>'+b+'</b>. Đôi khi nhìn kỹ một chuyện khó lại khiến ta thấy nặng hơn. Hãy làm dịu cơ thể trước, và trao đổi với người hướng dẫn nếu cảm giác này kéo dài.'); }
+function updTQ(){ var d=0,r=0; TQ.forEach(function(q,i){ var a=g("tq"+i); if(a!==""){ d++; if(+a===q.a) r++; } }); var el=document.getElementById("tqscore"); if(el) el.textContent = d===TQ.length ? "Bạn nhận ra đúng "+r+"/"+TQ.length+" bẫy suy nghĩ." : ""; }
+function updRev(){ var el=document.getElementById("rev"); if(!el) return; var a=g("rdone"), b=g("rrest");
+  if(a===""&&b===""){ el.innerHTML='<span style="color:var(--muted)">Điền số liệu từ lịch tuần ở buổi 5.</span>'; return; }
+  el.innerHTML='Tuần qua bạn làm <b>'+(a||0)+'</b> khối học và giữ giờ nghỉ <b>'+(b||0)+'</b> ngày. '+((+a)>0?'Mỗi khối là một bước tiến thật.':'Không sao, tuần này mình thử lại với lịch nhẹ hơn.'); }
+function updCard(){ var el=document.getElementById("ccard"); if(!el) return;
+  var plan=(String(g("cif")).trim()&&String(g("cthen")).trim()) ? "Nếu "+String(g("cif")).trim().replace(/^nếu\s*/i,"")+", thì "+String(g("cthen")).trim().replace(/^thì\s*/i,"")+"." : "";
+  var alt=String(g("s0alt")).trim(), fav=g("fav");
+  if(!plan && !alt && !fav && !String(g("tn1")).trim() && !String(g("tn3")).trim()){ el.innerHTML='<p style="color:var(--muted);margin:0">Thẻ bình tĩnh sẽ tự hiện khi bạn làm phần thực hành.</p>'; return; }
+  var h='<div class="gt">Thẻ bình tĩnh của tôi</div>';
+  if(fav) h+='<div class="ln"><small>Cách làm dịu tôi hợp nhất</small>'+esc(fav)+'</div>';
+  if(plan) h+='<div class="ln"><small>Khi căng thẳng dâng lên</small>'+esc(plan)+'</div>';
+  h+='<div class="ln"><small>Ba câu tự hỏi</small>Bằng chứng nói gì? · Mình sẽ nói gì với bạn thân? · Điều có khả năng nhất là gì?</div>';
+  if(alt) h+='<div class="ln"><small>Một suy nghĩ thay thế của tôi</small>'+esc(alt)+'</div>';
+  var tl=[["tn1","Trước khi làm"],["tn2","Trong khi làm"],["tn3","Khi thấy hoảng"],["tn4","Sau khi làm xong"]].filter(function(x){ return String(g(x[0])).trim(); });
+  if(tl.length) h+='<div class="ln"><small>Câu tự nhủ của tôi</small>'+tl.map(function(x){ return esc(x[1])+": "+esc(g(x[0])); }).join("<br>")+'</div>';
+  el.innerHTML=h; }
+
+/* ---------- thở chậm (1 phút) và giãn cơ (khoảng 45 giây) ---------- */
+var brT=null;
+function brStop(msg){ if(brT){ clearTimeout(brT); brT=null; } var b=document.getElementById("bball"), t=document.getElementById("btext"); if(b){ b.style.transition="transform .6s ease"; b.style.transform="scale(.55)"; } if(t) t.textContent=msg||"Bấm “Bắt đầu” và thở theo vòng tròn"; }
+function brGo(){ brStop(); var n=0, b=document.getElementById("bball"), t=document.getElementById("btext");
+  (function cycle(){ if(n>=6){ brStop("Xong rồi. Mình bắt đầu buổi học nhé."); return; }
+    n++; b.style.transition="transform 4s ease-in-out"; b.style.transform="scale(1)"; t.textContent="Hít vào… (vòng "+n+"/6)";
+    brT=setTimeout(function(){ b.style.transition="transform 6s ease-in-out"; b.style.transform="scale(.55)"; t.textContent="Thở ra… thật chậm"; brT=setTimeout(cycle,6000); },4000); })(); }
+var msT=null;
+function msStop(msg){ if(msT){ clearTimeout(msT); msT=null; } var t=document.getElementById("mtext"), c=document.getElementById("mcount"); if(t) t.textContent=msg||"Bấm “Bắt đầu” và làm theo hướng dẫn"; if(c) c.textContent=""; var bx=document.getElementById("mbox"); if(bx) bx.classList.remove("tense"); }
+function msGo(){ msStop(); var i=0, t=document.getElementById("mtext"), c=document.getElementById("mcount"), bx=document.getElementById("mbox");
+  (function nextStep(){ if(i>=MUSCLE.length){ msStop("Xong rồi. Cơ thể bạn bây giờ thế nào?"); st.msdone=true; save(); return; }
+    var s=MUSCLE[i], left=s[1]; t.textContent=s[0]; bx.classList.toggle("tense", i%2===0); i++;
+    (function tick(){ c.textContent=left+" giây"; if(left<=0){ nextStep(); return; } left--; msT=setTimeout(tick,1000); })(); })(); }
+
+function render(){
+  var h='';
+  h+='<div class="hero"><span class="badge">Buổi 6 / 8 · Giai đoạn 2 · Tiếp thu và luyện tập kỹ năng · Học trực tiếp</span><h1>Nhìn lại suy nghĩ và làm dịu cơ thể</h1><div>Sau buổi này, bạn sẽ:</div><ul><li>Hiểu vì sao cùng một chuyện học tập, cách ta nghĩ quyết định ta căng thẳng nhiều hay ít.</li><li>Nhận ra những “bẫy suy nghĩ” hay gặp và kiểm chứng chúng bằng 3 câu hỏi.</li><li>Có thêm cách làm dịu cơ thể khi cảm xúc quá mạnh: giãn cơ và neo vào hiện tại.</li></ul>'
+    +'<div class="timeline"><a href="#p1"><b>Phần 1</b>Nhìn lại · 5′</a><a href="#p2"><b>Phần 2</b>Suy nghĩ và cảm xúc · 15′</a><a href="#p3"><b>Phần 3</b>Thực hành · 20′</a><a href="#p4"><b>Phần 4</b>Tổng kết · 5′</a></div></div>';
+  if(typeof GV!=="undefined" && GV) h+='<div class="gv"><div class="gh">Bản dành cho người hướng dẫn · Chuẩn bị trước buổi học</div><ul>'+GV.prep.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>';
+
+  /* Phần 1 */
+  h+=partH(1,"Nhìn lại lịch tuần",5,"p1")+gvBox("p1","Phần 1");
+  h+='<div class="card"><h3>Một phút thở chậm</h3><p style="margin:0 0 6px">Cả lớp cùng thở chậm 1 phút: hít vào 4 nhịp, thở ra 6 nhịp.</p><div class="breath"><div class="ball" id="bball"></div><div class="bt" id="btext">Bấm “Bắt đầu” và thở theo vòng tròn</div><div class="toolbar" style="justify-content:center"><button type="button" class="btn" data-br="go">Bắt đầu 1 phút</button><button type="button" class="btn ghost" data-br="stop">Dừng</button></div></div></div>';
+  h+='<div class="card"><div class="row2"><label class="fld"><span class="lbl">Số khối học đã làm tuần qua</span><input type="number" min="0" max="60" data-k="rdone" value="'+esc(g("rdone"))+'" placeholder="Ví dụ: 6"></label><label class="fld"><span class="lbl">Số ngày giữ được giờ nghỉ</span><input type="number" min="0" max="7" data-k="rrest" value="'+esc(g("rrest"))+'" placeholder="Ví dụ: 4"></label></div><p class="calc" id="rev"></p>'
+    +selF("rlv","Mức căng thẳng trung bình mấy ngày qua (0–10)",LEVEL)
+    +text("rmax","Khoảnh khắc bạn căng thẳng nhất tuần qua. Lúc đó trong đầu bạn nghĩ gì?","Ví dụ: tối thứ Tư thấy điểm giữa kỳ, nghĩ “thôi xong rồi”")+'</div>';
+
+  /* Phần 2 */
+  h+=partH(2,"Suy nghĩ quyết định cảm xúc",15,"p2")+gvBox("p2","Phần 2");
+  h+='<div class="card"><h3>2.1. Không phải sự việc, mà là cách ta nhìn sự việc</h3><p>Ở buổi 1, ta đã thấy căng thẳng phụ thuộc vào cách ta <b>đánh giá</b> yêu cầu của việc học. Cùng một chuyện, hai cách nghĩ khác nhau dẫn đến hai cảm xúc và hai hành động rất khác nhau:</p>'
+    +'<div class="story" style="margin-bottom:10px"><p style="margin:0"><b>Tình huống:</b> thầy trả bài kiểm tra giữa kỳ, bạn được 4 điểm.</p></div>'
+    +'<div class="compare"><div class="a"><b>Suy nghĩ A: “Mình dốt quá, chắc rớt môn rồi.”</b>→ Lo sợ, tim đập nhanh, tối mất ngủ.<br>→ Né mở sách môn đó, càng tụt lại.</div><div class="b"><b>Suy nghĩ B: “Lần này mình chưa nắm phần 2, cần hỏi lại.”</b>→ Hơi buồn nhưng bình tĩnh.<br>→ Xem lại câu sai, hỏi thầy, ôn theo lịch.</div></div>'
+    +'<p style="margin:10px 0 0">Ta không chọn được sự việc, nhưng <b>có thể tập nhìn lại suy nghĩ</b> của mình. Mục tiêu không phải là ép mình “nghĩ tích cực”, mà là <b>nghĩ thực tế</b>, theo cách giúp mình hành động được.</p></div>';
+  h+='<div class="card"><h3>2.2. Những bẫy suy nghĩ thường gặp khi căng thẳng</h3><div class="types">'+TRAPS.map(function(t){ return '<div><b>'+t.h+'</b>'+t.p+'<small>'+t.e+'</small></div>'; }).join("")+'</div></div>';
+  h+='<div class="card quiz"><h3>2.3. Thử tài: Đây là bẫy suy nghĩ nào?</h3>'
+    +TQ.map(function(q,i){ var a=g("tq"+i), fb=a===""?"":'<div class="fb '+(+a===q.a?"ok":"no")+'">'+(+a===q.a?"✓ Chính xác: ":"✗ Chưa đúng. Đây là bẫy ")+TRAPS[q.a].h.toLowerCase()+'.</div>';
+      return '<div class="q" data-tq="'+i+'"><p><b>'+(i+1)+'.</b> '+q.t+'</p><div class="pick1">'+TRAPS.map(function(t,j){ return '<button type="button" class="'+(a!==""&&+a===j?"on":"")+'" data-ta="'+j+'">'+t.h+'</button>'; }).join("")+'</div><div class="fbw">'+fb+'</div></div>'; }).join("")
+    +'<p class="score" id="tqscore"></p><p class="hint" style="margin:4px 0 0">Một suy nghĩ có thể mắc nhiều bẫy cùng lúc. Ở đây ta chọn bẫy rõ nhất.</p></div>';
+  h+='<div class="card"><h3>2.4. Ba câu hỏi kiểm chứng</h3><div class="qa4">'
+    +[["1. Bằng chứng nói gì?","Điều gì ủng hộ suy nghĩ này? Điều gì không ủng hộ? Đây là sự thật hay chỉ là cảm giác của mình?"],["2. Mình sẽ nói gì với bạn thân?","Nếu bạn thân nghĩ y như vậy, mình sẽ khuyên bạn ấy thế nào? Ta thường công bằng với bạn bè hơn với chính mình."],["3. Điều có khả năng nhất là gì?","Điều tệ nhất, tốt nhất và có khả năng xảy ra nhất là gì? Nếu điều tệ nhất xảy ra, mình xoay xở được không?"]].map(function(x){ return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'; }).join("")
+    +'</div></div>';
+  h+='<div class="card"><h3>2.5. Tự nhủ cho 4 thời điểm</h3><p>Câu ta tự nói với mình trong đầu ảnh hưởng mạnh đến mức căng thẳng. Thay vì để những câu như “chắc mình làm không nổi” tự bật ra, hãy <b>chuẩn bị sẵn câu tự nhủ</b> cho 4 thời điểm của một việc học khó:</p><div class="qa4"><div><b>1. Trước khi làm</b>Chuẩn bị tinh thần: “Mình đã có kế hoạch, cứ làm từng bước. Lo một chút là bình thường.”</div><div><b>2. Trong khi làm</b>Giữ sự tập trung: “Làm từng câu một. Câu này khó thì đánh dấu, làm câu dễ trước.”</div><div><b>3. Khi thấy hoảng</b>Kéo mình lại: “Dừng một chút, thở chậm 1 phút. Cảm giác này sẽ qua, mình chỉ cần làm việc tiếp theo.”</div><div><b>4. Sau khi làm xong</b>Tự ghi nhận: “Mình đã làm được, dù có lúc hồi hộp. Lần sau mình sẽ chuẩn bị sớm hơn phần còn yếu.”</div></div><p style="margin:10px 0 0">Câu tự nhủ tốt thì <b>ngắn, thật và chỉ ra việc làm</b>, không phải câu khẩu hiệu như “mình là số một”. Người hướng dẫn sẽ nói to câu tự nhủ của mình làm mẫu trên lớp.</p></div>';
+  h+='<div class="card"><h3>2.6. Khi cảm xúc quá mạnh: làm dịu cơ thể trước</h3><p>Khi căng thẳng lên cao, đầu óc rất khó suy nghĩ sáng suốt. Lúc đó, hãy <b>làm dịu cơ thể trước</b>, rồi mới kiểm chứng suy nghĩ. Ngoài thở chậm, đây là hai cách nữa:</p>'
+    +'<div class="types"><div><b>Giãn cơ</b>Căng một nhóm cơ trong 5 giây rồi thả lỏng 10 giây. Cơ thể học được cảm giác “thả lỏng” là thế nào.</div><div><b>Neo vào hiện tại 5-4-3-2-1</b>Kể thầm 5 thứ bạn nhìn thấy, 4 thứ chạm được, 3 âm thanh, 2 mùi, 1 vị. Giúp kéo tâm trí ra khỏi vòng lo lắng.</div></div>'
+    +'<div class="breath" id="mbox" style="margin-top:12px"><div class="bt" id="mtext">Bấm “Bắt đầu” và làm theo hướng dẫn</div><div class="mcount" id="mcount"></div><div class="toolbar" style="justify-content:center"><button type="button" class="btn" data-ms="go">Bắt đầu giãn cơ (45 giây)</button><button type="button" class="btn ghost" data-ms="stop">Dừng</button></div></div></div>';
+  h+='<div class="card"><h3>2.7. Chuyện của Minh</h3><div class="story"><p>Minh nhận điểm giữa kỳ môn Thống kê: 4 điểm. Suy nghĩ đầu tiên: “Mình dốt quá, chắc rớt môn rồi, uổng công cả học kỳ.” Tim Minh đập nhanh, tối đó Minh không ngủ được.</p><p>Sáng hôm sau, Minh thở chậm 2 phút rồi viết ra giấy. Minh nhận ra mình đang mắc bẫy <b>thảm họa hóa</b> và <b>dán nhãn bản thân</b>. Kiểm chứng: giữa kỳ chỉ chiếm 30%; các bài tập trên lớp Minh vẫn làm được; sai nhiều nhất ở phần kiểm định t.</p><p style="margin:0"><b>Suy nghĩ thay thế:</b> “Giữa kỳ thấp, nhưng còn 70% số điểm. Mình yếu phần kiểm định t, mình sẽ hỏi thầy và ôn phần đó trong 3 khối học tuần này.” Mức lo của Minh giảm từ 8 xuống 5, và Minh biết việc tiếp theo phải làm.</p></div></div>';
+
+  /* Phần 3 */
+  h+=partH(3,"Thực hành: Phiếu suy nghĩ thay thế",20,"p3")+gvBox("p3","Phần 3");
+  h+='<div class="card"><p>Chọn một tình huống học tập thật gần đây đã làm bạn căng thẳng, có thể là khoảnh khắc bạn ghi ở Phần 1. Làm lần lượt 8 bước.</p>'+sheetHTML(0)+sheetHTML(1)+'</div>';
+  h+='<div class="card"><h3>Kế hoạch bình tĩnh của tôi</h3><div class="fld"><span class="lbl">Cách làm dịu hợp với tôi nhất</span>'+pick1("fav",CALM)+'</div>'
+    +'<div class="ifrow2"><b>Nếu</b><input type="text" data-k="cif" value="'+esc(g("cif"))+'" placeholder="(dấu hiệu) ví dụ: tôi thấy tim đập nhanh khi mở bảng điểm"></div>'
+    +'<div class="ifrow2"><b>thì</b><input type="text" data-k="cthen" value="'+esc(g("cthen"))+'" placeholder="(việc làm) ví dụ: tôi thở chậm 1 phút rồi tự hỏi: bằng chứng nói gì?"></div></div>';
+  h+='<div class="card"><h3>Câu tự nhủ cho 4 thời điểm của tôi</h3><p class="hint" style="margin:0 0 10px">Chọn một việc học khó sắp tới (một bài kiểm tra, một bài thuyết trình) và viết câu tự nhủ của riêng bạn.</p>'+text("tnviec","Việc học khó sắp tới","Ví dụ: kiểm tra giữa kỳ môn Thống kê thứ Ba tuần sau")+text("tn1","1. Trước khi làm, tôi sẽ tự nhủ","Ví dụ: Mình đã ôn theo kế hoạch, cứ làm từng bước.")+text("tn2","2. Trong khi làm, tôi sẽ tự nhủ","Ví dụ: Câu này khó thì đánh dấu, làm câu dễ trước.")+text("tn3","3. Khi thấy hoảng, tôi sẽ tự nhủ","Ví dụ: Dừng lại, thở chậm 1 phút, rồi làm việc tiếp theo.")+text("tn4","4. Sau khi làm xong, tôi sẽ tự nhủ","Ví dụ: Mình đã làm được dù có lúc hồi hộp.")+'</div>';
+  h+='<div class="card pair"><h3 style="margin-bottom:4px">Chia sẻ theo cặp (nếu bạn thấy thoải mái)</h3><ol><li>Đọc suy nghĩ tự động trong phiếu 1 cho bạn bên cạnh.</li><li>Người nghe hỏi lần lượt 3 câu kiểm chứng ở mục 2.4.</li><li>Cùng nhau tìm một suy nghĩ thay thế thực tế hơn.</li></ol><p style="margin:8px 0 0"><b>Người nghe:</b> không phán xét, không nói “đừng nghĩ vậy”. Chỉ hỏi để bạn mình tự nhìn lại.</p></div>';
+
+  /* Phần 4 */
+  h+=partH(4,"Tổng kết và bài tập về nhà",5,"p4")+gvBox("p4","Phần 4");
+  h+='<div class="card"><h3>Bốn điều cần nhớ</h3><div class="keys"><div>Cảm xúc phụ thuộc nhiều vào cách ta nhìn sự việc. Bẫy suy nghĩ làm việc học trông đáng sợ hơn thực tế.</div><div>Kiểm chứng bằng 3 câu hỏi: bằng chứng nói gì, mình sẽ nói gì với bạn thân, điều gì có khả năng nhất. Mục tiêu là nghĩ thực tế, không phải ép mình nghĩ tích cực.</div><div>Khi cảm xúc quá mạnh, làm dịu cơ thể trước (thở chậm, giãn cơ, 5-4-3-2-1), rồi mới nghĩ lại.</div><div>Chuẩn bị sẵn câu tự nhủ ngắn, thật cho 4 thời điểm: trước khi làm, trong khi làm, khi thấy hoảng và sau khi làm xong.</div></div>'
+    +area("learn","Một điều tôi rút ra từ buổi hôm nay","Ví dụ: mình hay thảm họa hóa mỗi khi thấy điểm thấp")+'</div>';
+  h+='<div class="card"><div class="goalcard" id="ccard"></div><p class="hint" style="margin:8px 0 0">Chụp màn hình thẻ này để mở ra xem mỗi khi thấy căng thẳng dâng lên.</p></div>';
+  h+='<div class="card hw"><h3>Bài tập về nhà</h3><ul><li>Khi nào thấy căng thẳng từ 6/10 trở lên vì việc học, làm dịu cơ thể trước, rồi điền <b>phiếu 2</b> ở trên.</li><li>Thử cách làm dịu bạn đã chọn ít nhất 3 lần trong tuần.</li><li>Tiếp tục ghi nhật ký học tập và mức căng thẳng mỗi tối.</li><li>Để ý: sau khi kiểm chứng suy nghĩ, mức căng thẳng của bạn thay đổi ra sao?</li></ul>'
+    +'<p class="hint" style="margin:8px 0 0">Nếu những suy nghĩ rất tiêu cực về bản thân cứ quay lại nhiều ngày liền, hoặc bạn có lúc nghĩ đến việc làm hại bản thân, hãy nói ngay với người hướng dẫn hoặc liên hệ phòng tư vấn tâm lý của Trường. Tìm hỗ trợ là việc nên làm.</p>'
+    +'<div class="links">'+(CONFIG.NHAT_KY_URL?'<a class="btn" href="'+esc(CONFIG.NHAT_KY_URL)+'" target="_blank" rel="noopener">Mở nhật ký học tập ↗</a>':'<span class="off">(Người hướng dẫn chưa gắn liên kết nhật ký)</span>')
+    +(CONFIG.DANH_GIA_URL?'<a class="btn ghost" href="'+esc(CONFIG.DANH_GIA_URL)+'" target="_blank" rel="noopener">Phiếu đánh giá buổi 6 ↗</a>':'')
+    +(CONFIG.TRANG_CHU_URL?'<a class="btn ghost" href="'+esc(CONFIG.TRANG_CHU_URL)+'" target="'+esc(CONFIG.CACH_MO_LIEN_KET)+'">← Về trang chủ</a>':'')+'</div></div>';
+  h+='<div class="card"><h3>Lưu bài của bạn</h3><div class="toolbar"><button class="btn" data-act="copy">Sao chép bài của tôi</button><button class="btn ghost" data-act="clear">Xóa bài buổi này</button><span class="note" id="tnote">Bài của bạn được lưu tự động trên trình duyệt của máy này. Bạn có thể bấm “Sao chép bài của tôi” rồi dán vào Zalo, ghi chú hoặc email để giữ lại lâu dài.</span></div><div class="exportbox" hidden><textarea readonly aria-label="Nội dung bài làm"></textarea></div></div>';
+  h+='<footer>Buổi 6 / 8 · Chương trình huấn luyện khả năng ứng phó với căng thẳng, xây dựng theo mô hình của Meichenbaum (1985, 2007), dùng cho mục đích nghiên cứu.</footer>';
+  document.getElementById("app").innerHTML=h;
+  updRev(); updTQ(); updCmp(0); updCmp(1); updCard();
+}
+
+/* ---------- sự kiện ---------- */
+function onEdit(e){
+  var el=e.target, k=el.getAttribute && el.getAttribute("data-k"); if(!k) return;
+  st[k] = el.type==="checkbox" ? el.checked : el.value; save();
+  if(k==="rdone"||k==="rrest") updRev();
+  var m=/^s(\d)lv[12]$/.exec(k); if(m) updCmp(+m[1]);
+  if(k==="cif"||k==="cthen"||k==="s0alt"||/^tn[1-4]$/.test(k)) updCard();
+}
+document.addEventListener("input", onEdit);
+document.addEventListener("change", onEdit);
+document.addEventListener("click", function(e){
+  var t=e.target;
+  var br=t.closest("[data-br]"); if(br){ if(br.getAttribute("data-br")==="go") brGo(); else brStop(); return; }
+  var ms=t.closest("[data-ms]"); if(ms){ if(ms.getAttribute("data-ms")==="go") msGo(); else msStop(); return; }
+  var ta=t.closest("[data-ta]"); if(ta){ var q=ta.closest("[data-tq]"), i=+q.getAttribute("data-tq"), j=+ta.getAttribute("data-ta"); st["tq"+i]=String(j); save();
+    q.querySelectorAll("[data-ta]").forEach(function(b){ b.classList.toggle("on", b===ta); }); var ok=j===TQ[i].a;
+    q.querySelector(".fbw").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ Chính xác: ":"✗ Chưa đúng. Đây là bẫy ")+TRAPS[TQ[i].a].h.toLowerCase()+'.</div>'; updTQ(); return; }
+  var pk=t.closest("[data-pick] button"); if(pk){ var w=pk.parentNode, k=w.getAttribute("data-pick"), val=pk.textContent; st[k]= g(k)===val ? "" : val; save(); w.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.textContent===st[k]); }); updCard(); return; }
+  var cb=t.closest(".chips button"); if(cb){ var cw=cb.parentNode, ck=cw.getAttribute("data-chips"), arr=g(ck,[]).slice(), cv=cb.textContent, ix=arr.indexOf(cv); if(ix>=0) arr.splice(ix,1); else arr.push(cv); st[ck]=arr; save(); cb.classList.toggle("on",ix<0); cb.setAttribute("aria-pressed",String(ix<0)); return; }
+  var a=t.closest("[data-act]"); if(!a) return; var act=a.getAttribute("data-act");
+  if(act==="copy"){ var tx=exportText(); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(function(){ note("Đã sao chép. Bạn có thể dán vào Zalo, ghi chú hoặc email để giữ lại."); },function(){ showBox(tx,"Trình duyệt không cho sao chép tự động. Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }); else showBox(tx,"Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }
+  else if(act==="download"){ var t2=exportText(); try{ var b=new Blob(["﻿"+t2],{type:"text/plain;charset=utf-8"}), l=document.createElement("a"); l.href=URL.createObjectURL(b); l.download="Buoi-6-Phieu-suy-nghi.txt"; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(l.href); l.remove(); },500); showBox(t2,"Nếu tệp không tự tải về, hãy sao chép nội dung trong ô dưới đây."); }catch(err){ showBox(t2,"Không tải được tệp. Hãy sao chép nội dung trong ô dưới đây."); } }
+  else if(act==="print"){ try{ window.print(); }catch(err){} }
+  else if(act==="clear"){ if(a.getAttribute("data-armed")!=="1"){ a.setAttribute("data-armed","1"); a.textContent="Bấm lần nữa để xóa"; setTimeout(function(){ a.removeAttribute("data-armed"); a.textContent="Xóa bài buổi này"; },4000); return; } st={}; save(); brStop(); msStop(); render(); }
+});
+function note(s){ document.getElementById("tnote").textContent=s; }
+function showBox(tx,msg){ var bx=document.querySelector(".exportbox"), ta=bx.querySelector("textarea"); ta.value=tx; bx.hidden=false; try{ ta.focus(); ta.select(); }catch(e){} note(msg); }
+
+/* ---------- xuất bài ---------- */
+function exportText(){
+  var L=["CHƯƠNG TRÌNH HUẤN LUYỆN KHẢ NĂNG ỨNG PHÓ VỚI CĂNG THẲNG","Buổi 6: Nhìn lại suy nghĩ và làm dịu cơ thể","Ngày lưu: "+new Date().toLocaleDateString("vi-VN"),""];
+  L.push("NHÌN LẠI"); L.push("• Khối học đã làm: "+(g("rdone")||"…")+" · Ngày giữ giờ nghỉ: "+(g("rrest")||"…")); L.push("• Mức căng thẳng trung bình (0–10): "+(g("rlv")||"…")); L.push("• Khoảnh khắc căng thẳng nhất và suy nghĩ lúc đó: "+(g("rmax")||"…")); L.push("");
+  [0,1].forEach(function(i){ var p="s"+i; if(!String(g(p+"sit")).trim() && !String(g(p+"auto")).trim()) return;
+    L.push("PHIẾU SUY NGHĨ "+(i+1)+":");
+    L.push("1. Tình huống: "+(g(p+"sit")||"…")); L.push("2. Suy nghĩ tự động: "+(g(p+"auto")||"…"));
+    L.push("3. Cảm xúc: "+(g(p+"feel",[]).join(", ")||"…")+" – mức "+(g(p+"lv1")||"…")+"/10");
+    L.push("4. Bẫy suy nghĩ: "+(g(p+"trap",[]).join(", ")||"…"));
+    L.push("5a. Bằng chứng ủng hộ: "+(g(p+"for")||"…")); L.push("5b. Bằng chứng không ủng hộ: "+(g(p+"against")||"…"));
+    L.push("6. Lời khuyên cho bạn thân: "+(g(p+"friend")||"…")); L.push("7. Suy nghĩ thay thế: "+(g(p+"alt")||"…"));
+    L.push("   Mức cảm xúc sau: "+(g(p+"lv2")||"…")+"/10"); L.push("8. Việc nhỏ tiếp theo: "+(g(p+"act")||"…")); L.push(""); });
+  L.push("KẾ HOẠCH BÌNH TĨNH"); L.push("• Cách làm dịu hợp nhất: "+(g("fav")||"…"));
+  if(String(g("cif")).trim()||String(g("cthen")).trim()) L.push("• Nếu "+(g("cif")||"…")+", thì "+(g("cthen")||"…")+".");
+  L.push(""); L.push("CÂU TỰ NHỦ CHO 4 THỜI ĐIỂM"+(g("tnviec")?" ("+g("tnviec")+")":"")); L.push("1. Trước khi làm: "+(g("tn1")||"…")); L.push("2. Trong khi làm: "+(g("tn2")||"…")); L.push("3. Khi thấy hoảng: "+(g("tn3")||"…")); L.push("4. Sau khi làm xong: "+(g("tn4")||"…"));
+  L.push(""); L.push("Điều tôi rút ra: "+(g("learn")||"…"));
+  return L.join("\n");
+}
+window.addEventListener("pagehide", function(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} });
+render();
+
+</script>
+
+
+
+
+<script>
+/*NAV_NOP_START*/
+(function(){
+/* ============ CẤU HÌNH LIÊN KẾT VÀ NỘP BÀI – CHỈ CẦN SỬA PHẦN NÀY ============ */
+var NAV = {
+  TRANG_CHU: "./",
+  BUOI: [
+    "buoi-1.html",
+    "buoi-2.html",
+    "buoi-3.html",
+    "buoi-4.html",
+    "buoi-5.html",
+    "buoi-6.html",
+    "buoi-7.html",
+    "buoi-8.html"
+  ],
+  NOP_BAI_URL: "https://script.google.com/macros/s/AKfycbx_b2xEuECCW3kcvFviHIjyxI1foodsaVOG5ziRQC6rBFyFkkWP1xgotNVFN7Mvz7rQ/exec"   // dán địa chỉ Web App của Google Apps Script (xem tệp hướng dẫn thu thập dữ liệu)
+};
+/* ============================================================================ */
+var BUOI = 6;
+var TEN = ["Hiểu căng thẳng học tập của chính mình","Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức","Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ","Niềm tin vào khả năng của bản thân","Quản lý thời gian và góc học","Nhìn lại suy nghĩ và làm dịu cơ thể","Luyện tập từ dễ đến khó","Chuẩn bị cho mùa thi và phòng tái diễn"];
+var NK = "tdc-nopbai-b"+BUOI, ns = {};
+try{ ns = JSON.parse(localStorage.getItem(NK)||"{}")||{}; }catch(e){ ns = {}; }
+function nsave(){ try{ localStorage.setItem(NK, JSON.stringify(ns)); }catch(e){} }
+function esc2(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---- điểm tự động cho các câu có đáp án ---- */
+function diemTuDong(){
+  try{
+    var G = function(k){ return (typeof g==="function") ? g(k) : ""; };
+    var d=0, m=0, ct=[];
+    if(BUOI===1 && typeof QUIZ!=="undefined"){ var a=0; QUIZ.forEach(function(q,i){ if(G("quiz"+i)===String(q.a)) a++; }); d+=a; m+=QUIZ.length; ct.push("Câu đố mức căng thẳng: "+a+"/"+QUIZ.length); }
+    if(BUOI===2 && typeof FIX!=="undefined"){ var b=0; FIX.forEach(function(f,i){ if(G("fix"+i)!=="" && +G("fix"+i)===f.a) b++; }); d+=b; m+=FIX.length; ct.push("Chọn cách viết mục tiêu: "+b+"/"+FIX.length); }
+    if(BUOI===3 && typeof VS!=="undefined"){ var c=0; VS.forEach(function(v,i){ if(G("vs"+i)===v.c) c++; }); d+=c; m+=VS.length; ct.push("Kế hoạch mạnh hơn: "+c+"/"+VS.length);
+      if(typeof SORT!=="undefined"){ var s=0; SORT.forEach(function(x,i){ if(G("so"+i)===x.a) s++; }); d+=s; m+=SORT.length; ct.push("Phân loại trở ngại: "+s+"/"+SORT.length); } }
+    if(BUOI===4 && typeof TALK!=="undefined"){ var t=0; TALK.forEach(function(x,i){ if(G("tk"+i)===x.c) t++; }); d+=t; m+=TALK.length; ct.push("Chọn lời tự nhủ: "+t+"/"+TALK.length); }
+    if(BUOI===5 && typeof MAT!=="undefined"){ var q5=0; MAT.forEach(function(x,i){ if(G("mt"+i)===x.a) q5++; }); d+=q5; m+=MAT.length; ct.push("Xếp việc quan trọng – gấp: "+q5+"/"+MAT.length); }
+    if(BUOI===6 && typeof TQ!=="undefined"){ var q6=0; TQ.forEach(function(x,i){ if(G("tq"+i)!=="" && +G("tq"+i)===x.a) q6++; }); d+=q6; m+=TQ.length; ct.push("Nhận diện bẫy suy nghĩ: "+q6+"/"+TQ.length); }
+    return m ? {diem:d, toi_da:m, chi_tiet:ct.join("; ")} : {diem:"", toi_da:"", chi_tiet:"Buổi này không có câu trắc nghiệm, người hướng dẫn chấm theo thang chấm"};
+  }catch(e){ return {diem:"", toi_da:"", chi_tiet:""}; }
+}
+function baiLam(){ try{ return exportText(BUOI); }catch(e){ return ""; } }
+function duLieu(){ try{ if(typeof st!=="undefined") return st; if(typeof state!=="undefined") return state["s"+BUOI]||{}; }catch(e){} return {}; }
+
+/* ---- chuyển trang (thử mở trong cùng tab, không được thì mở tab mới) ---- */
+function moTrang(url){
+  try{ window.top.location.href = url; return; }catch(e){}
+  try{ var w = window.open(url, "_blank", "noopener"); if(w) return; }catch(e){}
+  try{ window.location.href = url; }catch(e){}
+}
+
+
+/* ---- thanh điều hướng ---- */
+function navHTML(id){
+  var h = '<nav class="buoinav" id="'+id+'" aria-label="Chuyển trang">';
+  h += BUOI>1 ? '<a class="btn ghost" href="'+NAV.BUOI[BUOI-2]+'">← Buổi '+(BUOI-1)+'</a>' : '<span></span>';
+  h += '<a class="btn ghost" href="'+NAV.TRANG_CHU+'">⌂ Trang chủ</a>';
+  h += BUOI<8 ? '<a class="btn" href="'+NAV.BUOI[BUOI]+'">Buổi '+(BUOI+1)+' →</a>' : '<a class="btn" href="'+NAV.TRANG_CHU+'">Hoàn thành ✓</a>';
+  return h + '</nav>';
+}
+
+/* ---- khung nộp bài ---- */
+function nopHTML(){
+  var cfg = !!NAV.NOP_BAI_URL;
+  return '<div class="card nopbai" id="nopBai"><h3>Nộp bài cho người hướng dẫn</h3>'
+    + '<p>Sau khi làm xong phần thực hành, bạn bấm “Nộp bài” để gửi bài làm cho người hướng dẫn. Bài nộp chỉ ghi <b>mã số tham gia</b> của bạn, không ghi họ tên, và chỉ dùng cho mục đích nghiên cứu. Bạn có thể nộp lại nếu muốn sửa, bài nộp sau cùng sẽ được dùng.</p>'
+    + '<label class="fld"><span class="lbl">Mã số tham gia của bạn</span><span class="hint">Người hướng dẫn đã phát cho bạn ở buổi đầu, ví dụ: TN07</span><input type="text" id="nopMa" maxlength="12" value="'+esc2(ns.ma||"")+'" placeholder="Ví dụ: TN07" autocomplete="off" style="max-width:220px;text-transform:uppercase"></label>'
+    + '<label class="agreeNop"><input type="checkbox" id="nopDy"'+(ns.dy?" checked":"")+'> <span>Tôi đồng ý gửi bài làm buổi này (kèm mã số tham gia) cho người hướng dẫn để phục vụ nghiên cứu.</span></label>'
+    + '<div class="toolbar" style="margin-top:10px"><button type="button" class="btn" id="nopBtn"'+(cfg?"":" disabled")+'>Nộp bài buổi '+BUOI+'</button><span class="note" id="nopMsg">'+(cfg ? (ns.last ? "Bạn đã nộp lúc "+esc2(ns.last)+"." : "") : "Người hướng dẫn chưa gắn địa chỉ nộp bài.")+'</span></div></div>';
+}
+function injectStyle(){
+  if(document.getElementById("navNopCss")) return;
+  var s = document.createElement("style"); s.id = "navNopCss";
+  s.textContent = ".buoinav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 14px}.buoinav span:empty{flex:0 0 1px}.buoinav .btn{text-decoration:none;background:#2d3748!important;border:1px solid #2d3748!important;color:#fff!important;font-weight:700;letter-spacing:.2px}.buoinav .btn:hover{background:#1a202c!important;border-color:#1a202c!important}"
+    + ".nopbai{border:2px solid var(--pri)}.agreeNop{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;cursor:pointer}.agreeNop input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}#nopMsg.ok{color:#1d5c3c;font-weight:600}#nopMsg.err{color:#9b2c2c;font-weight:600}"
+    + "@media (max-width:640px){.buoinav .btn{padding:7px 10px;font-size:.86rem}}"
+    + "@media print{.buoinav,.nopbai{display:none!important}}";
+  document.head.appendChild(s);
+}
+function inject(){
+  injectStyle();
+  var top = document.querySelector(".hero, header.top"), foot = document.querySelector("#app footer");
+  if(top && !document.getElementById("navTop")) top.insertAdjacentHTML("afterend", navHTML("navTop"));
+  if(foot && !document.getElementById("nopBai")) foot.insertAdjacentHTML("beforebegin", nopHTML() + navHTML("navBottom"));
+}
+document.addEventListener("input", function(e){ if(e.target.id==="nopMa"){ ns.ma = e.target.value.trim().toUpperCase(); nsave(); } });
+document.addEventListener("change", function(e){ if(e.target.id==="nopDy"){ ns.dy = e.target.checked; nsave(); } });
+document.addEventListener("click", function(e){
+  if(!(e.target.closest && e.target.closest("#nopBtn"))) return;
+  var msg = document.getElementById("nopMsg"), btn = document.getElementById("nopBtn");
+  var ma = (document.getElementById("nopMa").value||"").trim().toUpperCase();
+  msg.className = "note";
+  if(!/^[A-Z]{1,4}\d{1,4}$/.test(ma)){ msg.className="note err"; msg.textContent = "Mã số tham gia chưa đúng dạng (ví dụ: TN07). Bạn kiểm tra lại nhé."; return; }
+  if(!document.getElementById("nopDy").checked){ msg.className="note err"; msg.textContent = "Bạn cần đánh dấu đồng ý trước khi nộp bài."; return; }
+  var sc = diemTuDong();
+  var payload = { ma: ma, buoi: BUOI, ten_buoi: TEN[BUOI-1], diem: sc.diem, toi_da: sc.toi_da, chi_tiet: sc.chi_tiet, bai_lam: baiLam(), du_lieu: duLieu(), gui_luc: new Date().toISOString() };
+  btn.disabled = true; msg.textContent = "Đang gửi…";
+  fetch(NAV.NOP_BAI_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
+    .then(function(){ ns.last = new Date().toLocaleString("vi-VN"); nsave(); msg.className="note ok"; msg.textContent = "Đã nộp bài lúc "+ns.last+"."+(sc.toi_da? " Phần trắc nghiệm: "+sc.diem+"/"+sc.toi_da+" câu đúng." : "")+" Cảm ơn bạn!"; })
+    .catch(function(){ msg.className="note err"; msg.textContent = "Chưa gửi được, có thể do mất mạng. Bạn thử lại sau ít phút, hoặc dùng nút “Sao chép bài của tôi” rồi gửi cho người hướng dẫn qua Zalo."; })
+    .then(function(){ btn.disabled = false; });
+});
+function start(){
+  inject();
+  var app = document.getElementById("app");
+  if(app && window.MutationObserver) new MutationObserver(function(){ if(!document.getElementById("navTop") || !document.getElementById("nopBai")) inject(); }).observe(app, {childList:true});
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+/*NAV_NOP_END*/
+</script>
+</body>
+</html>

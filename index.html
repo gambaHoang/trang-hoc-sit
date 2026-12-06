@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương trình huấn luyện khả năng ứng phó với căng thẳng</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1f2933; --muted:#5b6774; --line:#dde3ea;
+  --pri:#1f6f78; --pri-soft:#e7f3f4;
+  --c-modau:#4a6fa5; --c-chuanbi:#2f7d55; --c-thuchien:#b45a1e; --c-phantinh:#6b46c1; --c-tongket:#1f6f78;
+  --warn:#fff6e0; --warn-line:#f0d58c; --ok:#2f7d55;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.hero{background:var(--pri);color:#fff;border-radius:16px;padding:24px 22px;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:1.55rem;line-height:1.3}
+.hero p{margin:0;opacity:.92}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .facts span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.15rem}
+p{margin:0 0 10px}
+.next{border:2px solid var(--pri);background:var(--pri-soft)}
+.next .when{font-size:1.15rem;font-weight:700;color:var(--pri)}
+.next .meta{color:var(--muted);font-size:.92rem}
+.btn{white-space:nowrap;display:inline-block;text-decoration:none;font:inherit;font-size:.92rem;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff}
+.btn.ghost{background:#fff;color:var(--pri)}
+.btn.off{border-color:var(--line);background:#f1f3f5;color:var(--muted);cursor:default}
+.list{display:grid;gap:8px}
+.ses{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.ses.today{border:2px solid var(--pri);background:var(--pri-soft)}
+.ses .n{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:700;font-size:1.05rem}
+.ses .t{font-weight:600;line-height:1.35}
+.ses small{display:block;color:var(--muted);font-weight:400;font-size:.85rem;margin-top:2px}
+.ses .act{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tag{font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag.open{background:#e3f2e9;color:#1d5c3c}
+.tag.soon{background:#eef1f4;color:var(--muted)}
+.tag.now{background:var(--pri);color:#fff}
+.done{white-space:nowrap;display:flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);cursor:pointer}
+.done input{width:17px;height:17px}
+.prog{margin:4px 0 14px}
+.prog .bar{height:12px;background:#eef1f4;border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.prog small{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.steps div{border-radius:12px;padding:12px 14px;color:#fff}
+.steps b{display:block;font-size:1.02rem}
+.steps span{font-size:.9rem;opacity:.95}
+.how{counter-reset:h;list-style:none;margin:0;padding:0}
+.how li{counter-increment:h;position:relative;padding:0 0 10px 40px}
+.how li::before{content:counter(h);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rules div{background:#f8fafb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.94rem}
+.rules b{display:block}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin-bottom:8px;background:#fff}
+details summary{cursor:pointer;font-weight:600;padding:10px 0;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";display:inline-block;width:20px;color:var(--pri);font-weight:700}
+details[open] summary::before{content:"–"}
+details p{padding:0 0 10px 20px;margin:0;color:var(--ink)}
+.tip{background:var(--warn);border:1px solid var(--warn-line);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contact div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.contact b{display:block}
+.contact small{color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:8px 0 20px}
+@media (max-width:640px){
+  .wrap{padding:10px}
+  .card{padding:14px}
+  .hero{padding:18px 16px}
+  .hero h1{font-size:1.3rem}
+  .ses{grid-template-columns:40px 1fr;}
+  .ses .act{grid-column:1 / span 2;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+  .steps,.rules,.contact{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ======================= CẤU HÌNH – CHỈ CẦN SỬA PHẦN NÀY ======================= */
+var CONFIG = {
+  TEN_CHUONG_TRINH: "Chương trình huấn luyện khả năng ứng phó với căng thẳng",
+  DON_VI: "Dành cho sinh viên Trường Đại học Mở Thành phố Hồ Chí Minh",
+  // Liên kết trang Google Sites của 8 buổi học (đã điền sẵn)
+  LIEN_KET: [
+    "buoi-1.html",
+    "buoi-2.html",
+    "buoi-3.html",
+    "buoi-4.html",
+    "buoi-5.html",
+    "buoi-6.html",
+    "buoi-7.html",
+    "buoi-8.html"
+  ],
+
+  NHAT_KY_URL: "",                // Google Biểu mẫu nhật ký học tập
+  DANH_GIA_URL: "",               // Google Biểu mẫu phiếu đánh giá cuối buổi
+  NHOM_ZALO_URL: "",              // liên kết nhóm Zalo của lớp (nếu có)
+
+  NGUOI_HUONG_DAN: "……………",       // tên người hướng dẫn chương trình
+  LIEN_HE: "Zalo: ………… · Email: …………",
+  TU_VAN_TAM_LY: "Phòng tư vấn tâm lý của Trường: ………… (điện thoại / email / địa chỉ)"
+};
+/* ================================================================================ */
+
+var SES = [
+  {t:"Hiểu căng thẳng học tập của chính mình", s:"gd1", w:1, h:"tt"},
+  {t:"Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức", s:"gd2", w:1, h:"tx"},
+  {t:"Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ", s:"gd2", w:2, h:"tx"},
+  {t:"Niềm tin vào khả năng của bản thân", s:"gd2", w:2, h:"tt"},
+  {t:"Quản lý thời gian và góc học", s:"gd2", w:3, h:"tx"},
+  {t:"Nhìn lại suy nghĩ và làm dịu cơ thể", s:"gd2", w:3, h:"tt"},
+  {t:"Luyện tập từ dễ đến khó", s:"gd3", w:4, h:"tt"},
+  {t:"Chuẩn bị cho mùa thi và phòng tái diễn", s:"gd3", w:4, h:"tx"}
+];
+var HINH_THUC = {tt:"Học trực tiếp tại lớp", tx:"Tự học trực tuyến trong tuần"};
+var MAU_BUOI = ["#2563a8","#2f7d55","#0e7470","#6b46c1","#b45309","#be185d","#7c4a1e","#1e3a8a"];
+var STAGE = {gd1:["Giai đoạn 1 · Khái niệm hóa","var(--c-modau)"], gd2:["Giai đoạn 2 · Tiếp thu và luyện tập kỹ năng","var(--c-chuanbi)"], gd3:["Giai đoạn 3 · Vận dụng và củng cố","var(--c-phantinh)"]};
+var THU = ["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+
+var KEY = "tdc-trang-chu-v1", st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { st = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function pad(x){ return (x<10?"0":"")+x; }
+function todayStr(){ var d = new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function parseD(s){ var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s||"").trim()); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; }
+function fmtD(s){ var d = parseD(s); return d ? THU[d.getDay()] + ", " + pad(d.getDate()) + "/" + pad(d.getMonth()+1) : ""; }
+function link(url, text, cls){ return '<a class="btn '+(cls||"")+'" href="'+esc(url)+'" data-nav="1">'+text+'</a>'; }
+function extLink(url, text, cls){ return '<a class="btn '+(cls||"")+'" href="'+esc(url)+'" target="_blank" rel="noopener">'+text+' ↗</a>'; }
+
+
+function heroHTML(){
+  return '<div class="hero"><h1>'+esc(CONFIG.TEN_CHUONG_TRINH)+'</h1><p>'+esc(CONFIG.DON_VI)+'</p>'
+    + '<div class="facts"><span>8 buổi</span><span>45 phút mỗi buổi</span><span>Mỗi tuần 1 buổi trực tiếp + 1 buổi trực tuyến</span><span>4 tuần</span></div></div>';
+}
+function introHTML(){
+  return '<div class="card"><h2>Chào mừng bạn đến với chương trình</h2>'
+    + '<p>Bài vở dồn dập, hạn nộp chồng lên nhau, lo thi rớt, run khi thuyết trình… Hầu như sinh viên nào cũng từng thấy căng thẳng vì việc học. Căng thẳng xuất hiện khi ta cảm thấy <b>yêu cầu của việc học lớn hơn khả năng xoay xở của mình</b>. Không thể làm bài vở ít đi, nhưng có thể làm cho khả năng xoay xở của bạn lớn lên.</p>'
+    + '<p>Chương trình được xây dựng theo mô hình <b>huấn luyện khả năng ứng phó với căng thẳng</b> (Stress Inoculation Training) của nhà tâm lý học Donald Meichenbaum. Ý tưởng giống như rèn sức bền: bạn hiểu căng thẳng của mình, học các kỹ năng ứng phó, rồi tập dùng chúng với những tình huống từ nhẹ đến khó hơn. Nhờ vậy, khi gặp áp lực thật, bạn đã có sẵn kỹ năng để ứng phó.</p>'
+    + '<div class="steps">'
+    + '<div style="background:var(--c-modau)"><b>1. Khái niệm hóa</b><span>Buổi 1: nhận diện và hiểu về căng thẳng, nhận ra căng thẳng của mình đến từ đâu và diễn ra thế nào</span></div>'
+    + '<div style="background:var(--c-chuanbi)"><b>2. Tiếp thu và luyện tập kỹ năng</b><span>Buổi 2–6: phát triển nguồn lực ứng phó: chia nhỏ việc, lập kế hoạch, tìm hỗ trợ, sắp xếp thời gian, nhìn lại suy nghĩ, làm dịu cơ thể</span></div>'
+    + '<div style="background:var(--c-phantinh)"><b>3. Vận dụng và củng cố</b><span>Buổi 7–8: thực hành trong tình huống thực tế: luyện tập từ dễ đến khó, lấy thuyết trình làm tình huống chính; chuẩn bị cho mùa thi</span></div>'
+    + '</div></div>';
+}
+function listHTML(){
+  var done = 0; for (var k=0;k<8;k++) if (st["d"+k]) done++;
+  var h = '<div class="card"><h2>Lộ trình 8 buổi</h2>'
+    + '<div class="prog"><div class="bar"><i id="pbar" style="width:'+(done/8*100)+'%"></i></div><small id="ptext">Bạn đã hoàn thành '+done+'/8 buổi</small></div><div class="list">';
+  for (var i=0;i<8;i++){
+    var s = SES[i], g = STAGE[s.s], url = (CONFIG.LIEN_KET||[])[i] || "";
+    var btn = url ? '<a class="btn" href="'+esc(url)+'" data-nav="1" style="background:#2d3748;border-color:#2d3748;font-weight:700">Vào học →</a>' : '<span class="btn off">Chưa có liên kết</span>';
+    h += '<div class="ses" style="border-left:6px solid '+MAU_BUOI[i]+'"><span class="n" style="background:'+MAU_BUOI[i]+'">'+(i+1)+'</span>'
+      + '<div class="t">'+esc(s.t)+'<small>Tuần '+s.w+' · '+HINH_THUC[s.h]+'</small><small>'+g[0]+'</small></div>'
+      + '<div class="act">'+btn+'<label class="done"><input type="checkbox" data-d="'+i+'"'+(st["d"+i]?" checked":"")+'> Tôi đã học xong</label></div></div>';
+  }
+  return h + '</div></div>';
+}
+function quickHTML(){
+  var items = [];
+  if (CONFIG.NHAT_KY_URL) items.push(extLink(CONFIG.NHAT_KY_URL, "Ghi nhật ký học tập hôm nay"));
+  if (CONFIG.DANH_GIA_URL) items.push(extLink(CONFIG.DANH_GIA_URL, "Phiếu đánh giá buổi học", "ghost"));
+  if (CONFIG.NHOM_ZALO_URL) items.push(extLink(CONFIG.NHOM_ZALO_URL, "Nhóm Zalo của lớp", "ghost"));
+  if (!items.length) return "";
+  return '<div class="card"><h2>Truy cập nhanh</h2><p>Mỗi tối, bạn dành khoảng 1 phút ghi nhật ký học tập và mức căng thẳng trong ngày (0–10). Đây là cách để chính bạn thấy được thay đổi của mình qua từng tuần.</p><div class="quick">'+items.join("")+'</div></div>';
+}
+function howHTML(){
+  return '<div class="card"><h2>Cách tham gia</h2>'
+    + '<p>Chương trình kéo dài 4 tuần. Mỗi tuần có <b>1 buổi học trực tiếp</b> tại lớp và <b>1 buổi tự học trực tuyến</b> trên trang này. Mỗi buổi khoảng 45 phút.</p>'
+    + '<div class="rules"><div><b>Buổi trực tiếp (buổi 1, 4, 6, 7)</b>Đến lớp đúng giờ, mang theo điện thoại hoặc máy tính. Bạn làm phần thực hành ngay trên trang trong buổi học và luyện tập cùng các bạn.</div>'
+    + '<div><b>Buổi trực tuyến (buổi 2, 3, 5, 8)</b>Tự học trong tuần, vào lúc thuận tiện. Đọc nội dung, làm phần thực hành, trả lời câu tự kiểm tra và nộp bài trước buổi trực tiếp kế tiếp.</div></div>'
+    + '<ol class="how" style="margin-top:12px">'
+    + '<li><b>Mở trang của buổi học</b> từ danh sách trên. Bấm “Vào học” ở buổi tương ứng.</li>'
+    + '<li><b>Làm phần thực hành</b> ngay trên trang, áp dụng vào một việc học thật của bạn.</li>'
+    + '<li><b>Nộp bài</b> bằng nút “Nộp bài” ở cuối trang buổi học, hoặc lưu lại bằng nút “Sao chép” / “Tải về”.</li>'
+    + '<li><b>Ghi nhật ký</b> mỗi tối và làm bài tập về nhà. Bạn có thể mở lại trang của các buổi đã học để ôn bất cứ lúc nào.</li>'
+    + '</ol></div>';
+}
+function rulesHTML(){
+  return '<div class="card"><h2>Thỏa thuận chung của nhóm</h2><div class="rules">'
+    + '<div><b>Tôn trọng</b>Lắng nghe khi bạn khác chia sẻ, không ngắt lời, không phán xét.</div>'
+    + '<div><b>Bảo mật</b>Điều bạn bè chia sẻ trong nhóm được giữ lại trong nhóm.</div>'
+    + '<div><b>Tự nguyện</b>Bạn chỉ chia sẻ những gì mình thấy thoải mái. Có thể nói “mình xin bỏ qua”.</div>'
+    + '<div><b>Tham gia đều</b>Cố gắng học ít nhất 6 trên 8 buổi, cả trực tiếp và trực tuyến, để thấy rõ thay đổi.</div>'
+    + '<div><b>Giữ tài liệu trong nhóm</b>Bạn vui lòng chưa chia sẻ tài liệu cho người ngoài nhóm đến khi chương trình kết thúc. Sau đó các bạn khác cũng sẽ được học.</div>'
+    + '<div><b>Không có đúng sai</b>Đây không phải môn học, không chấm điểm. Mục tiêu là tìm ra cách học hợp với chính bạn.</div>'
+    + '</div></div>';
+}
+function faqHTML(){
+  var q = [
+    ["Buổi trực tuyến học lúc nào? Mất bao lâu?", "Bạn tự chọn lúc thuận tiện trong tuần, khoảng 45 phút, có thể chia làm 2–3 lần. Bạn cần làm xong và nộp bài trước buổi trực tiếp kế tiếp. Người hướng dẫn sẽ xem bài nộp và nhắc bạn qua nhóm Zalo nếu bạn chưa làm."],
+    ["Nếu tôi vắng một buổi thì sao?", "Bạn báo trước cho người hướng dẫn nếu được. Trang của buổi đó vẫn mở để bạn tự học và làm phần thực hành, và bạn có thể trao đổi thêm vài phút trước buổi sau. Với phần luyện tập cùng các bạn ở buổi trực tiếp, người hướng dẫn sẽ gợi ý cách tự tập."],
+    ["Bài làm trên trang được lưu ở đâu? Người khác có xem được không?", "Khi bạn bấm “Nộp bài” và đánh dấu đồng ý, bài làm được gửi cho người hướng dẫn kèm mã số tham gia, không ghi họ tên, chỉ dùng cho mục đích nghiên cứu. Bạn không nộp vẫn học bình thường. Ngoài ra bài còn được lưu tạm trên trình duyệt của máy bạn; nếu đổi máy hoặc xóa dữ liệu trình duyệt thì phần lưu tạm sẽ mất."],
+    ["Ghi nhật ký học tập mất bao lâu?", "Khoảng 1 phút mỗi tối, gồm vài câu hỏi ngắn: hôm nay định làm mấy việc học, làm được mấy việc, mức căng thẳng trong ngày từ 0 đến 10, và điều gì khiến bạn căng thẳng nhất."],
+    ["Chương trình có ảnh hưởng đến điểm học tập không?", "Không. Chương trình không chấm điểm và không liên quan đến kết quả các môn học của bạn."],
+    ["Tôi có thể dừng tham gia không?", "Có. Bạn có quyền dừng bất cứ lúc nào mà không bị ảnh hưởng gì. Bạn chỉ cần báo cho người hướng dẫn."],
+    ["Chương trình này có phải là trị liệu tâm lý không?", "Không. Đây là chương trình rèn kỹ năng ứng phó với căng thẳng học tập dành cho sinh viên, mang tính giáo dục và phòng ngừa. Chương trình không thay thế cho tư vấn hay trị liệu tâm lý."],
+    ["Tôi thấy căng thẳng, buồn chán, mất ngủ kéo dài thì nên làm gì?", "Nếu căng thẳng kéo dài nhiều tuần, ảnh hưởng đến ăn ngủ hay sinh hoạt, bạn hãy trao đổi riêng với người hướng dẫn hoặc liên hệ phòng tư vấn tâm lý của Trường theo thông tin ở cuối trang. Tìm hỗ trợ là việc nên làm, không có gì phải ngại."]
+  ];
+  return '<div class="card"><h2>Câu hỏi thường gặp</h2>' + q.map(function(x){ return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'; }).join("") + '</div>';
+}
+function contactHTML(){
+  return '<div class="card"><h2>Liên hệ</h2><div class="contact">'
+    + '<div><b>Người hướng dẫn chương trình</b>'+esc(CONFIG.NGUOI_HUONG_DAN)+'<br><small>'+esc(CONFIG.LIEN_HE)+'</small></div>'
+    + '<div><b>Hỗ trợ tâm lý</b><small>'+esc(CONFIG.TU_VAN_TAM_LY)+'</small></div>'
+    + '</div><p class="tip" style="margin-top:12px">Thông tin bạn cung cấp trong chương trình được bảo mật và chỉ dùng cho mục đích nghiên cứu, không ghi họ tên trong kết quả.</p></div>';
+}
+function render(){
+  document.getElementById("app").innerHTML = heroHTML() + introHTML() + listHTML() + quickHTML() + howHTML() + rulesHTML() + faqHTML() + contactHTML()
+    + '<footer>Chương trình huấn luyện khả năng ứng phó với căng thẳng, xây dựng theo mô hình của Meichenbaum (1985, 2007), dùng cho mục đích nghiên cứu.</footer>';
+}
+document.addEventListener("change", function(e){
+  var el = e.target; if (!el.hasAttribute("data-d")) return;
+  st["d"+el.getAttribute("data-d")] = el.checked; save();
+  var done = 0; for (var k=0;k<8;k++) if (st["d"+k]) done++;
+  document.getElementById("pbar").style.width = (done/8*100)+"%";
+  document.getElementById("ptext").textContent = done===8 ? "Chúc mừng! Bạn đã hoàn thành cả 8 buổi." : "Bạn đã hoàn thành "+done+"/8 buổi";
+});
+
+function moTrang(url){
+  try{ window.top.location.href = url; return; }catch(e){}
+  try{ var w = window.open(url, "_blank", "noopener"); if(w) return; }catch(e){}
+  try{ window.location.href = url; }catch(e){}
+}
+
+render();
+</script>
+</body>
+</html>

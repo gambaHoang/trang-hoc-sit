@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 3 – Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1f2933; --muted:#5b6774; --line:#dde3ea;
+  --pri:#0e7470; --pri-soft:#e3f2f1; --st:#0e7470; --st-soft:#e3f2f1;
+  --c1:#4a6fa5; --c2:#b45a1e; --c3:#9b2c2c; --c4:#2f7d55; --c5:#6b46c1;
+  --warn:#fff6e0; --warn-line:#f0d58c; --ok:#2f7d55; --ok-soft:#e6f4ec; --no:#9b2c2c; --no-soft:#fbeaea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.hero{background:var(--st);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:600}
+.hero h1{margin:8px 0 6px;font-size:1.5rem;line-height:1.3}
+.hero ul{margin:6px 0 0;padding-left:20px}
+.timeline{display:grid;grid-template-columns:minmax(118px,5fr) 15fr 20fr minmax(118px,5fr);gap:4px;margin-top:14px}
+.timeline a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:.78rem;line-height:1.25;overflow:hidden}
+.timeline a b{display:block;font-size:.85rem}
+.part-h{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.part-h .pn{flex:0 0 auto;background:var(--st);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.part-h h2{margin:0;font-size:1.25rem;line-height:1.3}
+.part-h .min{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap}
+h3{margin:0 0 10px;font-size:1.08rem}
+p{margin:0 0 10px}
+.lead{font-size:1.02rem}
+.def{border-left:5px solid var(--st);background:var(--st-soft);border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:1.02rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.compare div{border-radius:10px;padding:10px 12px;font-size:.94rem}
+.compare .a{background:var(--no-soft);border:1px solid #f0c6c6}
+.compare .b{background:var(--ok-soft);border:1px solid #b9dfc6}
+.compare b{display:block}
+.fld{display:block;margin:0 0 12px}
+.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:.85rem;margin:-2px 0 6px}
+input[type=text],input[type=time],select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.btn{font:inherit;font-size:.92rem;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--pri)}
+.btn.sm{padding:5px 11px;font-size:.85rem}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+.agree b{display:block}
+.agree small{color:var(--muted)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.quiz .q p{margin:0 0 8px}
+.quiz .opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.quiz .fb.ok{background:var(--ok-soft);color:#1d4d33}
+.quiz .fb.no{background:var(--no-soft);color:#7a2121}
+.quiz .score{font-weight:700;color:var(--pri)}
+.feel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.feel span{background:#f1f3f5;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.diagram{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.diagram g.node{cursor:pointer;transition:opacity .25s}
+.diagram.focus g.node{opacity:.28}
+.diagram.focus g.node.on{opacity:1}
+.flow{display:none;list-style:none;margin:0;padding:0}
+.flow li{color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;transition:opacity .25s}
+.flow li.arr{background:none;color:var(--muted);text-align:center;padding:1px 0;cursor:default}
+.flow.focus li.node{opacity:.35}
+.flow.focus li.node.on{opacity:1}
+.stepper{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.stepper .sh{font-weight:700;margin-bottom:4px}
+.stepper .nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.story{background:#fbfaf7;border:1px solid #ece6d8;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.story p:last-child{margin-bottom:0}
+.reveal{margin:0 0 10px}
+.reveal .ans{display:none;background:var(--pri-soft);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.93rem}
+.reveal.open .ans{display:block}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.types b{display:block}
+.types small{display:block;color:var(--pri);font-weight:600;margin-top:4px}
+fieldset.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;margin:0 0 14px}
+fieldset.item legend{font-weight:700;font-size:.92rem;color:var(--st);padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{font:inherit;font-size:.88rem;border:1px solid #c9d2dc;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--st);border-color:var(--st);color:#fff}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer;font-size:.95rem}
+.checks input{width:17px;height:17px;margin-top:4px;flex:0 0 auto}
+.summary{background:var(--st-soft);border-radius:12px;padding:14px 16px}
+.summary p:last-child{margin-bottom:0}
+.pair{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px}
+.pair ol{margin:6px 0 0;padding-left:20px}
+.keys{display:grid;gap:8px;margin-bottom:12px}
+.keys div{border-left:4px solid var(--st);background:var(--st-soft);border-radius:8px;padding:8px 12px}
+.diary{border:1px dashed #b7c3cf;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.93rem}
+.diary table{width:100%;border-collapse:collapse;margin-top:6px}
+.diary td{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top}
+.diary td:first-child{color:var(--muted);width:55%}
+.hw ul{margin:0 0 10px;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.off{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .note{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.exportbox textarea{min-height:220px;font-size:.85rem;margin-top:10px}
+.gv{background:#fffbe8;border:1px solid #e9d27a;border-left:6px solid #d4a514;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:.93rem}
+.gv .gh{font-weight:700;color:#7a5b00;margin-bottom:4px}
+.gv ul{margin:4px 0 0;padding-left:20px}
+.gv q{font-style:italic}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:8px 0 20px}
+@media (max-width:640px){
+  .wrap{padding:10px}
+  .card{padding:14px}
+  .hero{padding:16px}
+  .hero h1{font-size:1.3rem}
+  .timeline{grid-template-columns:1fr 1fr}
+  .compare,.types{grid-template-columns:1fr}
+  .diagram{display:none}
+  .flow{display:block}
+  .part-h h2{font-size:1.1rem}
+}
+@media print{
+  .toolbar,.links,.stepper .nav,.timeline,.chips button:not(.on){display:none!important}
+  body{background:#fff}
+  .card{break-inside:avoid}
+}
+.qa4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa4 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qa4 b{display:block;color:var(--st)}
+.crit{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.crit div{background:var(--st-soft);border-radius:12px;padding:10px;text-align:center}
+.crit .L{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;background:var(--st);color:#fff;font-weight:700}
+.crit b{display:block;font-size:.95rem}
+.crit small{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:2px}
+.pairs{display:grid;gap:8px}
+.pairs .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs .row div{border-radius:10px;padding:8px 12px;font-size:.94rem}
+.pairs .x{background:var(--no-soft);border:1px solid #f0c6c6}
+.pairs .v{background:var(--ok-soft);border:1px solid #b9dfc6}
+.pairs small{display:block;font-weight:700;font-size:.78rem;opacity:.8}
+.fix .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.93rem;border:1px solid #c9d2dc;background:#fff;border-radius:10px;padding:8px 12px;margin:0 0 6px;cursor:pointer;color:var(--ink)}
+.fix .opt.sel{border-color:var(--st);background:var(--st-soft)}
+.ex-steps{counter-reset:e;list-style:none;margin:0;padding:0}
+.ex-steps li{counter-increment:e;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;font-size:.94rem}
+.ex-steps li::before{content:counter(e);display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--st-soft);color:var(--st);font-weight:700;font-size:.85rem}
+.ex-steps li span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.meter{display:flex;align-items:center;gap:10px;margin:4px 0 4px}
+.meter .bar{flex:1;height:12px;background:#eef1f4;border-radius:99px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--st);width:0;transition:width .3s}
+.meter b{min-width:44px;text-align:right}
+.miss{font-size:.88rem;color:#7a5b00;background:var(--warn);border-radius:8px;padding:6px 10px;margin:4px 0 10px}
+.srow{display:grid;grid-template-columns:28px 1fr 84px 150px 70px 34px;gap:6px;align-items:center;margin-bottom:8px}
+.srow .no{font-weight:700;color:var(--st);text-align:center}
+.srow.head{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.srow input[type=number],.srow input[type=date]{width:100%;font:inherit;font-size:.92rem;border:1px solid #c9d2dc;border-radius:8px;padding:7px 8px}
+.srow input.big{border-color:#e0a84a;background:#fffaf0}
+.sdone{display:flex;align-items:center;gap:4px;font-size:.85rem;cursor:pointer}
+.sdone input{width:18px;height:18px}
+.xbtn{border:none;background:#f1f3f5;border-radius:8px;height:34px;cursor:pointer;color:var(--muted);font-size:1rem}
+.calc{background:var(--st-soft);border-radius:10px;padding:10px 12px;font-size:.93rem;margin:6px 0 12px}
+.calc p{margin:0 0 4px}.calc p:last-child{margin:0}
+.goalcard{border:2px solid var(--st);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,var(--st-soft),#fff 60%)}
+.goalcard .gt{font-size:.8rem;font-weight:700;color:var(--st);letter-spacing:.3px;text-transform:uppercase}
+.goalcard .gg{font-size:1.15rem;font-weight:700;margin:4px 0 10px;line-height:1.4}
+.goalcard .first{background:var(--st);color:#fff;border-radius:10px;padding:8px 12px;margin:8px 0}
+.goalcard ol{margin:6px 0 0;padding-left:22px;font-size:.94rem}
+.goalcard .done{text-decoration:line-through;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+input[type=date]{width:100%;font:inherit;font-size:.95rem;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+@media (max-width:640px){
+  .qa4,.pairs .row,.row2,.row3{grid-template-columns:1fr}
+  .crit{grid-template-columns:1fr 1fr}
+  .srow{grid-template-columns:28px 1fr 1fr;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .srow .stext{grid-column:2 / span 2}
+  .srow .smin{grid-column:2}
+  .srow .sdate{grid-column:3}
+  .srow .sdone{grid-column:2}
+  .srow .xbtn{grid-column:3;justify-self:end;width:44px}
+  .srow.head{display:none}
+}
+.cues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cues div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cues b{display:block;color:var(--st)}
+.cues em{display:block;font-style:normal;background:var(--st-soft);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:.92rem}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.05rem;margin:4px 0 12px}
+.formula span{border-radius:10px;padding:8px 14px;font-weight:700}
+.formula .f1{background:var(--st);color:#fff}
+.formula .f2{background:var(--c2);color:#fff}
+.formula i{font-style:normal;color:var(--muted)}
+.vs .opt2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs .pick{font:inherit;font-size:.93rem;text-align:left;border:1px solid #c9d2dc;background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.vs .pick.sel{border-color:var(--st);background:var(--st-soft)}
+.sort .it{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px dashed var(--line);padding:7px 0}
+.sort .it .r{font-size:.85rem;margin-left:6px}
+.woop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.woop div{border-radius:12px;padding:10px 12px;color:#fff}
+.woop b{display:block;font-size:1rem}
+.woop span{font-size:.88rem;opacity:.95}
+.plan{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.plan .ph{font-weight:700;color:var(--st);margin-bottom:6px}
+.plan .cue{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.plan .cue button{font:inherit;font-size:.85rem;border:1px solid #c9d2dc;background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.plan .cue button.on{background:var(--st);border-color:var(--st);color:#fff}
+.ifrow{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.ifrow b{color:var(--st);text-align:right}
+.sentence{background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:.98rem;color:var(--muted);margin:4px 0 8px}
+.sentence.ok{background:var(--ok-soft);color:#1d4d33;font-weight:600}
+.minichk{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem}
+.minichk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.minichk input{width:16px;height:16px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.sugg button{font:inherit;font-size:.86rem;border:1px dashed var(--st);background:#fff;color:var(--st);border-radius:999px;padding:4px 11px;cursor:pointer}
+.tally{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.tally .tt{font-size:.93rem}
+.tally .ctr{display:flex;align-items:center;gap:6px}
+.tally .ctr b{min-width:26px;text-align:center;font-size:1.1rem}
+.tally .ctr button{width:34px;height:34px;border-radius:50%;border:1px solid var(--st);background:#fff;color:var(--st);font-size:1.1rem;cursor:pointer}
+.tally .ctr small{color:var(--muted);font-size:.78rem}
+.plancard{border:2px solid var(--st);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,var(--st-soft),#fff 60%)}
+.plancard .gt{font-size:.8rem;font-weight:700;color:var(--st);letter-spacing:.3px;text-transform:uppercase}
+.plancard .gg{font-weight:700;margin:4px 0 8px}
+.plancard .ln{background:#fff;border:1px solid var(--line);border-left:5px solid var(--st);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.96rem}
+.plancard .ln.cope{border-left-color:var(--c2)}
+@media (max-width:640px){
+  .cues,.woop,.vs .opt2{grid-template-columns:1fr}
+  .woop{grid-template-columns:1fr 1fr}
+  .ifrow{grid-template-columns:40px 1fr}
+  .sort .it{grid-template-columns:1fr 1fr}
+  .sort .it > span:first-child{grid-column:1 / span 2}
+}
+.fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.fb.ok{background:var(--ok-soft);color:#1d4d33}
+.fb.no{background:var(--no-soft);color:#7a2121}
+.fld input[type=number]{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+.breath{text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 10px;background:#f8fafb}
+.breath .ball{width:110px;height:110px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd3c7,#2f7d55);transform:scale(.55)}
+.breath .bt{font-weight:700;margin-bottom:8px;min-height:1.6em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ======================= CẤU HÌNH – CHỈ CẦN SỬA PHẦN NÀY ======================= */
+var CONFIG = {
+  NHAT_KY_URL: "",          // liên kết Google Biểu mẫu "Nhật ký học tập"
+  DANH_GIA_URL: "",         // liên kết Google Biểu mẫu "Phiếu đánh giá cuối buổi"
+  TRANG_CHU_URL: "./",        // liên kết trang chủ Google Sites
+  CACH_MO_LIEN_KET: "_self"  // nếu nút quay về trang chủ không hoạt động, đổi thành "_blank"
+};
+/* ================================================================================ */
+
+var GV = null;
+
+var HELPED = ["Bước đầu tiên đủ nhỏ","Có giờ cụ thể","Có bạn học cùng","Nhớ tới Thẻ mục tiêu","Thở chậm trước khi bắt đầu"];
+var LEVEL = ["— Chọn —","0","1","2","3","4","5","6","7","8","9","10"];
+var BLOCKED = ["Quên mất","Mệt","Điện thoại","Việc khác chen ngang","Thấy quá nhiều, hoảng","Lo làm không tốt"];
+var VS = [
+  {a:"Tuần này mình sẽ cố đọc tài liệu.", b:"Nếu ăn tối xong lúc 19h, thì mình mở tài liệu chương 3 và đọc 2 trang đầu.", c:"b", fb:"Kế hoạch B có tín hiệu rõ (ăn tối xong lúc 19h) và hành động nhỏ, cụ thể (đọc 2 trang đầu)."},
+  {a:"Nếu 21h tối thứ Hai mình ngồi vào bàn, thì mình mở file và viết 3 câu đầu của phần mở bài.", b:"Nếu có thời gian, thì mình sẽ viết tiểu luận.", c:"a", fb:"“Có thời gian” không phải tín hiệu dễ nhận ra, và “viết tiểu luận” quá lớn để bắt đầu ngay."},
+  {a:"Nếu mình thấy hứng, thì mình học từ vựng.", b:"Nếu lên xe buýt đi học buổi sáng, thì mình mở ứng dụng và ôn 10 từ vựng.", c:"b", fb:"Đợi “thấy hứng” là kiểu tín hiệu hiếm khi xuất hiện. Gắn với thói quen có sẵn (lên xe buýt) hiệu quả hơn nhiều."},
+  {a:"Nếu đến thư viện chiều thứ Năm, thì mình làm 5 bài tập Thống kê đầu tiên.", b:"Nếu đến thư viện, thì mình học thật chăm chỉ.", c:"a", fb:"“Học thật chăm chỉ” chưa nói rõ làm gì. Kế hoạch A có hành động cụ thể, đo được."}
+];
+var SORT = [
+  {t:"Tối về mệt là muốn nằm lướt điện thoại", a:"in"},
+  {t:"Thư viện đóng cửa sớm vào thứ Bảy", a:"out"},
+  {t:"Sợ viết dở nên cứ chần chừ mở file", a:"in"},
+  {t:"Cô đổi lịch nộp bài sớm hơn", a:"out"},
+  {t:"Mở LMS thấy nhiều bài là hoảng, đóng máy lại", a:"in"},
+  {t:"Mạng ở phòng trọ hay bị chập chờn", a:"out"}
+];
+var CUE = ["Thời gian","Địa điểm","Sau một việc quen"];
+var COPE = ["thở chậm 1 phút rồi chỉ mở bước nhỏ nhất","viết ra 3 việc cần làm, chọn 1 việc làm trước","úp điện thoại xuống, học thêm 10 phút rồi mới nghỉ","chỉ làm 5 phút, xong thì được quyền dừng","đứng dậy uống nước, rửa mặt rồi quay lại bàn","nhắn cho bạn cùng nhóm rằng mình đang bắt đầu","viết ra 1 câu, dù chưa hay"];
+var OBS = ["Mệt","Muốn cầm điện thoại","Thấy quá nhiều, hoảng","Lo làm không tốt","Nghĩ “không kịp đâu”","Buồn ngủ"];
+
+/* ---------- lưu trên máy người học ---------- */
+var KEY="tdc-ct-buoi3-v1", st={};
+try{ st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ st={}; }
+var tmr; function save(){ clearTimeout(tmr); tmr=setTimeout(function(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} },250); }
+function g(k,d){ return st[k]===undefined ? (d===undefined?"":d) : st[k]; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function gvBox(key,title){ if(typeof GV==="undefined"||!GV||!GV[key]) return ""; var x=GV[key]; return '<div class="gv"><div class="gh">Ghi chú cho người hướng dẫn · '+title+' · '+x.time+'</div><ul>'+x.items.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>'; }
+function partH(n,t,m,id){ return '<div class="part-h" id="'+id+'"><span class="pn">Phần '+n+'</span><h2>'+t+'</h2><span class="min">'+m+' phút</span></div>'; }
+function text(k,l,ph,hint){ return '<label class="fld"><span class="lbl">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<input type="text" data-k="'+k+'" value="'+esc(g(k))+'" placeholder="'+esc(ph||"")+'"></label>'; }
+function area(k,l,ph,hint){ return '<label class="fld"><span class="lbl">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<textarea data-k="'+k+'" placeholder="'+esc(ph||"")+'">'+esc(g(k))+'</textarea></label>'; }
+function chips(k,opts){ var s=g(k,[]); return '<div class="chips" data-chips="'+k+'">'+opts.map(function(o){ var on=s.indexOf(o)>=0; return '<button type="button" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+esc(o)+'</button>'; }).join("")+'</div>'; }
+function sel(k,opts){ return '<select data-k="'+k+'">'+opts.map(function(o){ var v=o.charAt(0)==="—"?"":o; return '<option value="'+esc(v)+'"'+(g(k)===v&&v!==""?" selected":"")+'>'+o+'</option>'; }).join("")+'</select>'; }
+function clean(s,w){ return String(s||"").trim().replace(new RegExp("^"+w+"\\s*","i"),"").replace(/[.\s]+$/,""); }
+function sentence(a,b){ a=clean(a,"nếu"); b=clean(b,"thì"); return (a&&b) ? "Nếu "+a+", thì "+b+"." : ""; }
+
+function planBox(kind,i){
+  var p=kind+i, isCope=kind==="c";
+  var h='<div class="plan" data-plan="'+p+'"><div class="ph">'+(isCope?"Kế hoạch ứng phó ":"Kế hoạch hành động ")+(i+1)+'</div>';
+  if(!isCope) h+='<div class="hint" style="margin:0 0 4px">Loại tín hiệu:</div><div class="cue" data-cue="'+p+'">'+CUE.map(function(c){ return '<button type="button" class="'+(g(p+"cue")===c?"on":"")+'">'+c+'</button>'; }).join("")+'</div>';
+  h+='<div class="ifrow"><b>Nếu</b><input type="text" data-k="'+p+'if" value="'+esc(g(p+"if"))+'" placeholder="'+(isCope?"(trở ngại) ví dụ: tôi muốn cầm điện thoại khi đang học":"(tín hiệu) ví dụ: 19h tối thứ Ba tôi ngồi vào bàn học")+'" aria-label="Nếu"></div>'
+    +'<div class="ifrow"><b>thì</b><input type="text" data-k="'+p+'then" value="'+esc(g(p+"then"))+'" placeholder="'+(isCope?"(cách ứng phó) ví dụ: tôi úp điện thoại xuống, học thêm 10 phút":"(hành động nhỏ) ví dụ: tôi mở tài liệu chương 3 và đọc 2 trang")+'" aria-label="thì"></div>'
+    +'<div class="sentence" data-sent="'+p+'"></div>';
+  if(isCope) h+='<div class="hint" style="margin:0 0 4px">Gợi ý cách ứng phó (bấm để điền vào ô “thì”):</div><div class="sugg" data-sugg="'+p+'">'+COPE.map(function(c){ return '<button type="button">'+c+'</button>'; }).join("")+'</div>';
+  else h+='<div class="minichk">'+[["a","Tín hiệu cụ thể, dễ nhận ra"],["b","Hành động nhỏ, làm được ngay"],["c","Mình thật sự muốn làm"]].map(function(x){ var k=p+"k"+x[0]; return '<label><input type="checkbox" data-k="'+k+'"'+(g(k)===true?" checked":"")+'>'+x[1]+'</label>'; }).join("")+'</div>';
+  return h+'</div>';
+}
+function updSent(p){ var el=document.querySelector('[data-sent="'+p+'"]'); if(!el) return; var s=sentence(g(p+"if"),g(p+"then")); el.textContent = s || "Câu hoàn chỉnh sẽ hiện ở đây khi bạn điền cả hai ô."; el.classList.toggle("ok",!!s); }
+function allPlans(){ var r=[]; for(var i=0;i<3;i++){ var s=sentence(g("a"+i+"if"),g("a"+i+"then")); if(s) r.push({k:"a"+i,s:s,cope:false}); } for(var j=0;j<2;j++){ var s2=sentence(g("c"+j+"if"),g("c"+j+"then")); if(s2) r.push({k:"c"+j,s:s2,cope:true}); } return r; }
+function updCard(){
+  var el=document.getElementById("pcard"); if(!el) return; var P=allPlans();
+  if(!P.length){ el.innerHTML='<p style="color:var(--muted);margin:0">Thẻ kế hoạch sẽ tự hiện khi bạn viết xong ít nhất một kế hoạch ở phần 3.</p>'; return; }
+  el.innerHTML='<div class="gt">Thẻ kế hoạch của tôi</div>'+(String(g("wish")).trim()?'<div class="gg">Mục tiêu: '+esc(g("wish"))+'</div>':'')+P.map(function(p){ return '<div class="ln'+(p.cope?" cope":"")+'">'+esc(p.s)+'</div>'; }).join("");
+}
+function updTally(){
+  var el=document.getElementById("tally"); if(!el) return; var P=allPlans();
+  if(!P.length){ el.innerHTML='<p style="color:var(--muted)">Bộ đếm sẽ hiện khi bạn có ít nhất một kế hoạch.</p>'; return; }
+  var tot=0, ok=0;
+  el.innerHTML=P.map(function(p){ var y=+g(p.k+"_y",0), n=+g(p.k+"_n",0); tot+=y+n; ok+=y;
+    return '<div class="tally"><div class="tt">'+esc(p.s)+'</div><div class="ctr"><div style="text-align:center"><button type="button" data-t="'+p.k+'_y" aria-label="Thêm một lần làm được">+</button><small>làm được</small></div><b>'+y+'</b><span style="color:var(--line)">|</span><b>'+n+'</b><div style="text-align:center"><button type="button" data-t="'+p.k+'_n" aria-label="Thêm một lần chưa làm được">+</button><small>chưa được</small></div></div></div>'; }).join("")
+    +'<p class="hint" style="margin:6px 0 0">'+(tot? 'Tuần này: '+ok+'/'+tot+' lần làm theo kế hoạch ('+Math.round(ok/tot*100)+'%). '+(ok/tot>=0.5?'Rất tốt, hãy tiếp tục!':'Không sao. Thử xem tín hiệu đã đủ rõ và hành động đã đủ nhỏ chưa.') : 'Mỗi lần tín hiệu xuất hiện, bấm + vào cột tương ứng. Đếm trung thực quan trọng hơn đếm được nhiều.')+'</p><button type="button" class="btn ghost sm" data-act="treset" style="margin-top:6px">Đặt lại bộ đếm</button>';
+}
+function updRev(){ var el=document.getElementById("rev"); if(!el) return; var v=g("rsteps");
+  el.innerHTML = v==="" ? '<span style="color:var(--muted)">Chọn số bước bạn đã làm được.</span>' : (v==="0 bước" ? 'Không sao cả. Khi đang căng thẳng, việc bắt đầu càng khó. Buổi hôm nay sẽ giúp bạn chuẩn bị sẵn cho những lúc như vậy.' : 'Tuyệt! Bạn đã biến ý định thành hành động. Hôm nay mình sẽ học cách làm việc đó <b>đều đặn hơn và ít căng thẳng hơn</b>.'); }
+function updVS(){ var d=0,r=0; VS.forEach(function(v,i){ var a=g("vs"+i); if(a){ d++; if(a===v.c) r++; } }); var el=document.getElementById("vsscore"); if(el) el.textContent = d===VS.length ? "Bạn chọn đúng "+r+"/"+VS.length+" cặp." : ""; }
+function updSort(){ var d=0,r=0; SORT.forEach(function(s,i){ var a=g("so"+i); if(a){ d++; if(a===s.a) r++; } }); var el=document.getElementById("soscore"); if(el) el.textContent = d===SORT.length ? "Bạn phân loại đúng "+r+"/"+SORT.length+" trở ngại." : ""; }
+
+/* ---------- thở chậm: 6 vòng (khoảng 1 phút) ---------- */
+var brT=null;
+function brStop(msg){ if(brT){ clearTimeout(brT); brT=null; } var b=document.getElementById("bball"), t=document.getElementById("btext"); if(b){ b.style.transition="transform .6s ease"; b.style.transform="scale(.55)"; } if(t) t.textContent=msg||"Bấm “Bắt đầu” và thở theo vòng tròn"; }
+function brGo(){ brStop(); var n=0, b=document.getElementById("bball"), t=document.getElementById("btext");
+  (function cycle(){ if(n>=6){ brStop("Xong rồi. Mình bắt đầu buổi học nhé."); return; }
+    n++; b.style.transition="transform 4s ease-in-out"; b.style.transform="scale(1)"; t.textContent="Hít vào… (vòng "+n+"/6)";
+    brT=setTimeout(function(){ b.style.transition="transform 6s ease-in-out"; b.style.transform="scale(.55)"; t.textContent="Thở ra… thật chậm"; brT=setTimeout(cycle,6000); },4000); })(); }
+
+function render(){
+  var h='';
+  h+='<div class="hero"><span class="badge">Buổi 3 / 8 · Giai đoạn 2 · Tiếp thu và luyện tập kỹ năng · Học trực tuyến</span><h1>Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ</h1><div>Sau buổi này, bạn sẽ:</div><ul><li>Hiểu vì sao việc học chưa có kế hoạch làm ta thấy mất kiểm soát và căng thẳng.</li><li>Viết được kế hoạch hành động dạng “Nếu… thì…”.</li><li>Nhận ra trở ngại bên trong mình, kể cả lúc căng thẳng dâng lên, và chuẩn bị sẵn cách ứng phó.</li><li>Biết khi nào nên nhờ giúp, nhờ ai và nhờ thế nào cho rõ ràng.</li></ul>'
+    +'<div class="timeline"><a href="#p1"><b>Phần 1</b>Nhìn lại · 5′</a><a href="#p2"><b>Phần 2</b>Lấy lại cảm giác kiểm soát · 15′</a><a href="#p3"><b>Phần 3</b>Thực hành · 20′</a><a href="#p4"><b>Phần 4</b>Tổng kết · 5′</a></div></div>';
+  h+='<div class="card selfstudy"><h3>Cách học buổi này</h3><ul><li>Đây là buổi <b>tự học trực tuyến</b>, khoảng 45 phút. Bạn làm lần lượt 4 phần trên trang này, theo nhịp của mình; có thể dừng giữa chừng và quay lại sau.</li><li>Bài làm được lưu tự động trên trình duyệt của máy này, nên dùng cùng một máy và một trình duyệt từ đầu đến cuối.</li><li>Các câu chọn đáp án sẽ tự chấm và giải thích ngay. Ở phần thực hành, hãy tự kiểm tra bài theo các câu hỏi gợi ý trước khi nộp.</li><li>Hoàn thành và nộp bài trước buổi 4 (học trực tiếp). Nếu có chỗ chưa hiểu, nhắn người hướng dẫn qua nhóm lớp.</li></ul></div>';
+  if(typeof GV!=="undefined"&&GV) h+='<div class="gv"><div class="gh">Bản dành cho người hướng dẫn · Trước khi mở buổi tự học</div><ul>'+GV.prep.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>';
+
+  /* Phần 1 */
+  h+=partH(1,"Nhìn lại các bước nhỏ",5,"p1")+gvBox("p1","Phần 1");
+  h+='<div class="card"><h3>Một phút thở chậm</h3><p style="margin:0 0 6px">Trước khi bắt đầu, bạn thở chậm 1 phút: hít vào 4 nhịp, thở ra 6 nhịp.</p><div class="breath"><div class="ball" id="bball"></div><div class="bt" id="btext">Bấm “Bắt đầu” và thở theo vòng tròn</div><div class="toolbar" style="justify-content:center"><button type="button" class="btn" data-br="go">Bắt đầu 1 phút</button><button type="button" class="btn ghost" data-br="stop">Dừng</button></div></div></div>';
+  h+='<div class="card"><label class="fld"><span class="lbl">Từ buổi 2 đến nay, bạn đã làm được bao nhiêu bước nhỏ?</span>'+sel("rsteps",["— Chọn —","0 bước","1 bước","2 bước","3 bước trở lên"])+'</label><p class="calc" id="rev"></p>'
+    +'<label class="fld"><span class="lbl">Mức căng thẳng trung bình mấy ngày qua (0–10)</span>'+sel("rlv",LEVEL)+'</label>'
+    +'<div class="fld"><span class="lbl">Điều gì giúp bạn bắt đầu và bớt căng thẳng?</span>'+chips("rhelp",HELPED)+'</div>'
+    +'<div class="fld"><span class="lbl">Điều gì cản trở bạn?</span>'+chips("rblock",BLOCKED)+'</div></div>';
+
+  /* Phần 2 */
+  h+=partH(2,"Lấy lại cảm giác kiểm soát",15,"p2")+gvBox("p2","Phần 2");
+  h+='<div class="card"><h3>2.1. Khi việc học cứ “treo lơ lửng” trong đầu</h3><p>Khi việc học chỉ nằm trong đầu dưới dạng “phải làm”, ta cứ chốc chốc lại nhớ ra, lo lắng, rồi gạt đi. Cảm giác <b>việc cứ treo lơ lửng</b> và <b>không biết bao giờ mới làm</b> khiến ta thấy mất kiểm soát, và đó là một nguồn căng thẳng lớn. Ý định chung chung không cho ta biết chính xác lúc nào phải làm; đến lúc đó lại phải đắn đo, và trong lúc đắn đo, cảm giác ngại và lo dễ thắng.</p><p style="margin:0">Cách lấy lại cảm giác kiểm soát là <b>quyết định trước</b>: làm gì, khi nào, ở đâu. Khi việc đã có chỗ trong lịch, đầu óc được thả lỏng: không cần nghĩ về nó cho đến đúng lúc.</p></div>';
+  h+='<div class="card"><h3>2.2. Công thức “Nếu… thì…”</h3><div class="formula"><span class="f1">Nếu [tín hiệu]</span><i>→</i><span class="f2">thì [hành động nhỏ]</span></div><p>Khi tín hiệu xuất hiện, bạn làm luôn mà không cần quyết định lại. Kế hoạch đã “quyết định thay” bạn. Có 3 loại tín hiệu dễ dùng:</p><div class="cues">'
+    +[["Thời gian","Một thời điểm cố định trong tuần.","Nếu 19h tối thứ Ba…"],["Địa điểm","Một nơi bạn chắc chắn sẽ đến.","Nếu mình ngồi vào bàn ở thư viện…"],["Sau một việc quen","Gắn vào thói quen sẵn có.","Nếu ăn tối xong và rửa bát…"]].map(function(c){ return '<div><b>'+c[0]+'</b>'+c[1]+'<em>'+c[2]+'</em></div>'; }).join("")
+    +'</div><p style="margin:12px 0 0"><b>Phần “thì”</b> nên là một hành động <b>nhỏ, cụ thể, bắt đầu được ngay</b>, ví dụ: “mở tài liệu chương 3 và đọc 2 trang”.</p></div>';
+  h+='<div class="card vs"><h3>2.3. Thử tài: Kế hoạch nào mạnh hơn?</h3>'
+    +VS.map(function(v,i){ var a=g("vs"+i), fb=a?'<div class="fb '+(a===v.c?"ok":"no")+'">'+(a===v.c?"✓ Chính xác. ":"✗ Chưa đúng. ")+v.fb+'</div>':'';
+      return '<div class="q" data-vs="'+i+'" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px"><p style="margin:0 0 8px"><b>Cặp '+(i+1)+'</b></p><div class="opt2"><button type="button" class="pick'+(a==="a"?" sel":"")+'" data-p="a"><b>A.</b> '+v.a+'</button><button type="button" class="pick'+(a==="b"?" sel":"")+'" data-p="b"><b>B.</b> '+v.b+'</button></div><div class="fbw">'+fb+'</div></div>'; }).join("")
+    +'<p id="vsscore" style="font-weight:700;color:var(--pri)"></p></div>';
+  h+='<div class="card"><h3>2.4. Nhìn thẳng vào trở ngại</h3><p>Kế hoạch tốt đến đâu cũng gặp trở ngại. Thay vì chỉ nghĩ tích cực, hãy <b>hình dung theo 4 bước</b>:</p><div class="woop">'
+    +[["1. Mong muốn","Kết quả học tập bạn muốn đạt","var(--st)"],["2. Kết quả tốt nhất","Điều tốt đẹp nhất khi đạt được","#3f8f6a"],["3. Trở ngại bên trong","Điều trong chính bạn có thể cản trở","var(--c2)"],["4. Kế hoạch","“Nếu gặp trở ngại, thì mình sẽ…”","var(--c5)"]].map(function(x){ return '<div style="background:'+x[2]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join("")
+    +'</div><p style="margin:12px 0 6px">Hãy tập trung vào trở ngại <b>bên trong bạn</b>, kể cả những lúc căng thẳng dâng lên, vì đó là điều bạn có thể chuẩn bị. Thử phân loại nhanh:</p><div class="sort">'
+    +SORT.map(function(s,i){ var a=g("so"+i), res=a?'<span class="r" style="color:'+(a===s.a?"var(--ok)":"var(--no)")+'">'+(a===s.a?"✓":"✗")+'</span>':'';
+      return '<div class="it" data-so="'+i+'"><span>'+s.t+res+'</span><button type="button" class="btn sm '+(a==="in"?"":"ghost")+'" data-sp="in">Bên trong</button><button type="button" class="btn sm '+(a==="out"?"":"ghost")+'" data-sp="out">Bên ngoài</button></div>'; }).join("")
+    +'</div><p id="soscore" style="font-weight:700;color:var(--pri);margin-top:8px"></p></div>';
+  h+='<div class="card"><h3>2.5. Kế hoạch của Minh</h3><div class="story"><p>Nhớ Minh ở buổi 1 chứ? Lần này, với bài tiểu luận mới, Minh làm khác:</p><p><b>Mong muốn:</b> xong dàn ý trước thứ Sáu. <b>Kết quả tốt nhất:</b> không phải thức trắng, tối Chủ nhật được đi chơi thoải mái. <b>Trở ngại bên trong:</b> đi làm thêm về mệt, mở LMS thấy danh sách bài là hoảng, muốn nằm xem điện thoại.</p><p><b>Kế hoạch hành động:</b> “Nếu 20h30 tắm xong, thì mình ngồi vào bàn và viết 3 ý cho phần 1.”<br><b>Kế hoạch ứng phó:</b> “Nếu mở LMS mà thấy hoảng, thì mình thở chậm 1 phút rồi chỉ mở đúng bước nhỏ nhất trong Thẻ mục tiêu.”</p><p style="margin:0">Tuần đó Minh vẫn bận như mọi tuần. Nhưng Minh kể: “Biết tối nào làm phần nào nên việc không còn lởn vởn trong đầu nữa. Mình ngủ ngon hơn hẳn.”</p></div></div>';
+  h+='<div class="card"><h3>2.6. Tìm hỗ trợ: nhờ đúng người, nói rõ nhu cầu</h3><p>Nhiều bạn ngại hỏi vì sợ bị nghĩ là kém, hoặc sợ làm phiền người khác. Thật ra, <b>biết nhờ giúp đúng lúc là một kỹ năng ứng phó</b>: nó thêm nguồn lực vào bên “khả năng ứng phó” của cán cân bạn đã học ở buổi 1.</p><div class="types"><div><b>Giúp về thông tin</b>Hỏi bài, hỏi cách làm, hỏi yêu cầu của đề: bạn học, giảng viên, cố vấn học tập.</div><div><b>Giúp về việc</b>Mượn tài liệu, rủ học nhóm, chia việc trong bài nhóm: bạn cùng lớp, bạn cùng phòng.</div><div><b>Giúp về tinh thần</b>Có người nghe mình kể: gia đình, bạn thân, phòng tư vấn tâm lý của Trường.</div></div><p style="margin:12px 0 6px"><b>Khi nào nên nhờ?</b> Một mốc dễ nhớ: đã tự thử mà vẫn kẹt khoảng 20 phút thì hỏi. Nếu nhiều ngày liền mức căng thẳng của bạn từ 7/10 trở lên, mất ngủ, không muốn làm gì, hãy tìm đến phòng tư vấn tâm lý của Trường hoặc nhắn người hướng dẫn.</p><p style="margin:0"><b>Lời nhờ rõ ràng có 3 phần:</b> mình kẹt ở đâu, mình cần gì, mất bao lâu. Ví dụ: “Mình đang kẹt bài 3 chương 2 môn Thống kê, bạn rảnh 15 phút tối nay giảng mình được không?” Nhờ càng rõ, người khác càng dễ giúp.</p></div>';
+
+  /* Phần 3 */
+  h+=partH(3,"Thực hành: Kế hoạch của tôi",20,"p3")+gvBox("p3","Phần 3");
+  h+='<div class="card"><h3>Bước A. Mục tiêu của tôi</h3>'+text("wish","Mục tiêu học tập trong 1–2 tuần tới","Ví dụ: hoàn thành dàn ý tiểu luận trước thứ Sáu","Bạn có thể dùng lại mục tiêu trong “Thẻ mục tiêu” ở buổi 2.")+'</div>';
+  h+='<div class="card"><h3>Bước B. Hình dung kết quả tốt nhất</h3><p class="hint" style="margin:0 0 8px">Nhắm mắt khoảng 30 giây, tưởng tượng lúc bạn đã đạt được mục tiêu. Bạn cảm thấy thế nào? Điều gì tốt đẹp xảy ra?</p>'+area("best","Điều tốt đẹp nhất khi tôi đạt được mục tiêu","Ví dụ: thấy nhẹ nhõm, tự hào, không phải thức khuya, cuối tuần được nghỉ ngơi")+'</div>';
+  h+='<div class="card"><h3>Bước C. Trở ngại bên trong tôi</h3><div class="fld"><span class="lbl">Trở ngại lớn nhất trong chính bạn</span>'+chips("obs",OBS)+'</div>'+text("obsx","Mô tả cụ thể hơn","Ví dụ: mở LMS thấy 3 bài cùng hạn là hoảng, muốn đóng máy lại")+text("obswhen","Trở ngại này thường xuất hiện khi nào?","Ví dụ: khoảng 20h–21h, sau khi đi làm thêm về")+'</div>';
+  h+='<div class="card"><h3>Bước D. Kế hoạch hành động</h3><p class="hint" style="margin:0 0 10px">Viết 2–3 kế hoạch. Mỗi kế hoạch có một tín hiệu dễ nhận ra và một hành động nhỏ.</p>'+[0,1,2].map(function(i){ return planBox("a",i); }).join("")+'</div>';
+  h+='<div class="card"><h3>Bước E. Kế hoạch ứng phó trở ngại</h3><p class="hint" style="margin:0 0 10px">Dùng trở ngại ở bước C làm phần “Nếu”. Phần “thì” phải là một việc làm cụ thể, không chỉ là “cố bình tĩnh”.</p>'+[0,1].map(function(i){ return planBox("c",i); }).join("")
+    +'<label class="fld" style="margin-top:10px"><span class="lbl">Khi đã có kế hoạch, bạn thấy mình kiểm soát được việc học trong tuần tới ở mức nào? (0 = hoàn toàn không, 10 = hoàn toàn kiểm soát được)</span>'+sel("ctrl",LEVEL)+'</label></div>';
+  h+='<div class="card"><h3>Bước F. Nguồn hỗ trợ của tôi</h3><p class="hint" style="margin:0 0 10px">Ghi tên người cụ thể (hoặc nơi cụ thể) cho từng kiểu giúp đỡ, rồi tập viết sẵn ba câu để dùng khi cần.</p>'+text("hpinfo","Ai có thể giúp tôi về bài vở, thông tin?","Ví dụ: Lan (cùng nhóm), cô dạy môn Thống kê")+text("hptask","Ai có thể giúp tôi về việc (tài liệu, học nhóm)?","Ví dụ: Minh cùng phòng, nhóm học Zalo của lớp")+text("hpemo","Ai có thể nghe tôi kể khi căng thẳng?","Ví dụ: chị gái, bạn thân, phòng tư vấn tâm lý của Trường")+area("msgneed","Một tin nhắn nói rõ nhu cầu (kẹt ở đâu, cần gì, mất bao lâu)","Ví dụ: Mình đang kẹt bài 3 chương 2 môn Thống kê, bạn rảnh 15 phút tối nay giảng mình được không?")+text("msgno","Một câu từ chối lời rủ khi đang cần học","Ví dụ: Tuần này mình đang ôn thi, hẹn bạn tối thứ Bảy nhé.")+area("msgask","Một câu nhờ giúp cụ thể gửi giảng viên","Ví dụ: Thưa cô, em chưa hiểu yêu cầu phần 2 của bài tiểu luận, cô cho em hỏi thêm sau giờ học thứ Năm được không ạ?")+'</div>';
+  h+='<div class="card pair"><h3 style="margin-bottom:4px">Tự kiểm tra trước khi nộp</h3><ol><li>Đọc lại các kế hoạch của bạn một lượt.</li><li>Tự hỏi: “Nếu tín hiệu đó không xuất hiện thì sao?”</li><li>Tự hỏi: “Hành động này có làm được trong 5 phút đầu không?”</li><li>Tự hỏi: “Tin nhắn nhờ giúp của mình đã nói rõ kẹt ở đâu, cần gì, mất bao lâu chưa?”</li></ol><p style="margin:8px 0 0">Sửa lại nếu cần, rồi mới nộp bài.</p></div>';
+
+  /* Phần 4 */
+  h+=partH(4,"Tổng kết và bài tập về nhà",5,"p4")+gvBox("p4","Phần 4");
+  h+='<div class="card"><h3>Bốn điều cần nhớ</h3><div class="keys"><div>Việc học chưa có kế hoạch cứ treo lơ lửng, làm ta thấy mất kiểm soát và căng thẳng. Hãy quyết định trước: làm gì, khi nào, ở đâu.</div><div>Công thức: Nếu [tín hiệu dễ nhận ra], thì [hành động nhỏ, làm được ngay].</div><div>Chuẩn bị sẵn cách ứng phó với trở ngại bên trong, kể cả lúc căng thẳng dâng lên, cũng theo dạng “Nếu… thì…”.</div><div>Nhờ giúp đúng lúc là một kỹ năng ứng phó. Lời nhờ rõ ràng gồm: kẹt ở đâu, cần gì, mất bao lâu.</div></div>'+area("learn","Một điều tôi rút ra từ buổi hôm nay","Ví dụ: có giờ cụ thể cho từng việc thì mình bớt lo hơn hẳn")+'</div>';
+  h+='<div class="card"><div class="plancard" id="pcard"></div><p class="hint" style="margin:8px 0 0">Chụp màn hình thẻ này làm hình nền điện thoại hoặc dán ở góc học tập.</p></div>';
+  h+='<div class="card hw"><h3>Bài tập về nhà</h3><ul><li>Thực hiện các kế hoạch “Nếu… thì…” trong tuần.</li><li>Mỗi lần tín hiệu xuất hiện, quay lại trang này bấm + vào bộ đếm bên dưới.</li><li>Gửi ít nhất một lời nhờ giúp thật trong tuần cho một người trong danh sách ở Bước F.</li><li>Tiếp tục ghi nhật ký học tập và mức căng thẳng mỗi tối; thở chậm 2 phút mỗi ngày.</li><li>Để ý: những ngày việc học đã có kế hoạch rõ, mức căng thẳng của bạn có khác không?</li></ul><h3 style="margin-top:6px">Bộ đếm tuần này</h3><div id="tally"></div>'
+    +'<div class="links" style="margin-top:12px">'+(CONFIG.NHAT_KY_URL?'<a class="btn" href="'+esc(CONFIG.NHAT_KY_URL)+'" target="_blank" rel="noopener">Mở nhật ký học tập ↗</a>':'<span class="off">(Người hướng dẫn chưa gắn liên kết nhật ký)</span>')
+    +(CONFIG.DANH_GIA_URL?'<a class="btn ghost" href="'+esc(CONFIG.DANH_GIA_URL)+'" target="_blank" rel="noopener">Phiếu đánh giá buổi 3 ↗</a>':'')
+    +(CONFIG.TRANG_CHU_URL?'<a class="btn ghost" href="'+esc(CONFIG.TRANG_CHU_URL)+'" target="'+esc(CONFIG.CACH_MO_LIEN_KET)+'">← Về trang chủ</a>':'')+'</div></div>';
+  h+='<div class="card"><h3>Lưu bài của bạn</h3><div class="toolbar"><button class="btn" data-act="copy">Sao chép bài của tôi</button><button class="btn ghost" data-act="clear">Xóa bài buổi này</button><span class="note" id="tnote">Bài của bạn được lưu tự động trên trình duyệt của máy này. Bạn có thể bấm “Sao chép bài của tôi” rồi dán vào Zalo, ghi chú hoặc email để giữ lại lâu dài.</span></div><div class="exportbox" hidden><textarea readonly aria-label="Nội dung bài làm"></textarea></div></div>';
+  h+='<footer>Buổi 3 / 8 · Chương trình huấn luyện khả năng ứng phó với căng thẳng, xây dựng theo mô hình của Meichenbaum (1985, 2007), dùng cho mục đích nghiên cứu.</footer>';
+  document.getElementById("app").innerHTML=h;
+  ["a0","a1","a2","c0","c1"].forEach(updSent); updCard(); updTally(); updRev(); updVS(); updSort();
+}
+
+/* ---------- sự kiện ---------- */
+function onEdit(e){ var el=e.target, k=el.getAttribute&&el.getAttribute("data-k"); if(!k) return;
+  st[k]= el.type==="checkbox" ? el.checked : el.value; save();
+  var m=/^([ac]\d)(if|then)$/.exec(k); if(m){ updSent(m[1]); updCard(); if(e.type==="change") updTally(); }
+  if(k==="wish") updCard(); if(k==="rsteps") updRev(); }
+document.addEventListener("input",onEdit);
+document.addEventListener("change",onEdit);
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var br=t.closest("[data-br]"); if(br){ if(br.getAttribute("data-br")==="go") brGo(); else brStop(); return; }
+  var pk=t.closest("[data-p]"); if(pk&&pk.closest("[data-vs]")){ var q=pk.closest("[data-vs]"), i=+q.getAttribute("data-vs"), v=pk.getAttribute("data-p"); st["vs"+i]=v; save();
+    q.querySelectorAll("[data-p]").forEach(function(b){ b.classList.toggle("sel",b===pk); }); var ok=v===VS[i].c;
+    q.querySelector(".fbw").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ Chính xác. ":"✗ Chưa đúng. ")+VS[i].fb+'</div>'; updVS(); return; }
+  var sp=t.closest("[data-sp]"); if(sp){ var it=sp.closest("[data-so]"), j=+it.getAttribute("data-so"), a=sp.getAttribute("data-sp"); st["so"+j]=a; save();
+    it.querySelectorAll("[data-sp]").forEach(function(b){ b.classList.toggle("ghost",b!==sp); });
+    var lab=it.querySelector("span"), r=lab.querySelector(".r"); if(!r){ r=document.createElement("span"); r.className="r"; lab.appendChild(r); }
+    var ok2=a===SORT[j].a; r.textContent=ok2?"✓":"✗"; r.style.color=ok2?"var(--ok)":"var(--no)"; updSort(); return; }
+  var cu=t.closest(".cue button"); if(cu){ var w=cu.parentNode, p=w.getAttribute("data-cue"), val=cu.textContent; st[p+"cue"]= g(p+"cue")===val ? "" : val; save(); w.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.textContent===st[p+"cue"]); }); return; }
+  var sg=t.closest(".sugg button"); if(sg){ var p2=sg.parentNode.getAttribute("data-sugg"), inp=document.querySelector('[data-k="'+p2+'then"]'); inp.value=sg.textContent; st[p2+"then"]=sg.textContent; save(); updSent(p2); updCard(); updTally(); return; }
+  var ch=t.closest(".chips button"); if(ch){ var cw=ch.parentNode, ck=cw.getAttribute("data-chips"), arr=g(ck,[]).slice(), cv=ch.textContent, ix=arr.indexOf(cv); if(ix>=0) arr.splice(ix,1); else arr.push(cv); st[ck]=arr; save(); ch.classList.toggle("on",ix<0); ch.setAttribute("aria-pressed",String(ix<0)); return; }
+  var tb=t.closest("[data-t]"); if(tb){ var tk=tb.getAttribute("data-t"); st[tk]=(+g(tk,0))+1; save(); updTally(); return; }
+  var ac=t.closest("[data-act]"); if(!ac) return; var act=ac.getAttribute("data-act");
+  if(act==="treset"){ if(ac.getAttribute("data-armed")!=="1"){ ac.setAttribute("data-armed","1"); ac.textContent="Bấm lần nữa để đặt lại"; setTimeout(function(){ ac.removeAttribute("data-armed"); ac.textContent="Đặt lại bộ đếm"; },4000); return; } Object.keys(st).forEach(function(k){ if(/_[yn]$/.test(k)) delete st[k]; }); save(); updTally(); return; }
+  if(act==="copy"){ var tx=exportText(); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(function(){ note("Đã sao chép. Bạn có thể dán vào Zalo, ghi chú hoặc email để giữ lại."); },function(){ showBox(tx,"Trình duyệt không cho sao chép tự động. Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }); else showBox(tx,"Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }
+  else if(act==="download"){ var t2=exportText(); try{ var b=new Blob(["\ufeff"+t2],{type:"text/plain;charset=utf-8"}), l=document.createElement("a"); l.href=URL.createObjectURL(b); l.download="Buoi-3-Ke-hoach-neu-thi.txt"; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(l.href); l.remove(); },500); showBox(t2,"Nếu tệp không tự tải về, hãy sao chép nội dung trong ô dưới đây."); }catch(err){ showBox(t2,"Không tải được tệp. Hãy sao chép nội dung trong ô dưới đây."); } }
+  else if(act==="print"){ try{ window.print(); }catch(err){} }
+  else if(act==="clear"){ if(ac.getAttribute("data-armed")!=="1"){ ac.setAttribute("data-armed","1"); ac.textContent="Bấm lần nữa để xóa"; setTimeout(function(){ ac.removeAttribute("data-armed"); ac.textContent="Xóa bài buổi này"; },4000); return; } st={}; save(); brStop(); render(); }
+});
+function note(s){ document.getElementById("tnote").textContent=s; }
+function showBox(tx,msg){ var bx=document.querySelector(".exportbox"), ta=bx.querySelector("textarea"); ta.value=tx; bx.hidden=false; try{ ta.focus(); ta.select(); }catch(e){} note(msg); }
+
+function exportText(){
+  var L=["CHƯƠNG TRÌNH HUẤN LUYỆN KHẢ NĂNG ỨNG PHÓ VỚI CĂNG THẲNG","Buổi 3: Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ","Ngày lưu: "+new Date().toLocaleDateString("vi-VN"),""];
+  L.push("NHÌN LẠI"); L.push("• Số bước nhỏ đã làm: "+(g("rsteps")||"…")); L.push("• Mức căng thẳng trung bình (0–10): "+(g("rlv")||"…")); L.push("• Điều giúp tôi bắt đầu, bớt căng thẳng: "+(g("rhelp",[]).join(", ")||"…")); L.push("• Điều cản trở: "+(g("rblock",[]).join(", ")||"…")); L.push("");
+  L.push("MỤC TIÊU: "+(g("wish")||"…")); L.push("• Kết quả tốt nhất: "+(g("best")||"…"));
+  L.push("• Trở ngại bên trong: "+([].concat(g("obs",[])).concat(g("obsx")?[g("obsx")]:[]).join("; ")||"…")); L.push("• Thường xuất hiện khi: "+(g("obswhen")||"…")); L.push("");
+  L.push("KẾ HOẠCH HÀNH ĐỘNG:"); for(var i=0;i<3;i++){ var s=sentence(g("a"+i+"if"),g("a"+i+"then")); if(s) L.push("  "+(i+1)+". "+s+(g("a"+i+"cue")?" ["+g("a"+i+"cue")+"]":"")); }
+  L.push("KẾ HOẠCH ỨNG PHÓ:"); for(var j=0;j<2;j++){ var s2=sentence(g("c"+j+"if"),g("c"+j+"then")); if(s2) L.push("  "+(j+1)+". "+s2); }
+  var P=allPlans(); if(P.some(function(p){ return +g(p.k+"_y",0)+ +g(p.k+"_n",0)>0; })){ L.push(""); L.push("BỘ ĐẾM TUẦN NÀY:"); P.forEach(function(p){ L.push("  • "+p.s+" → làm được "+g(p.k+"_y",0)+", chưa được "+g(p.k+"_n",0)); }); }
+  L.push("Mức cảm giác kiểm soát sau khi lập kế hoạch (0–10): "+(g("ctrl")||"…"));
+  L.push(""); L.push("NGUỒN HỖ TRỢ CỦA TÔI"); L.push("• Về bài vở, thông tin: "+(g("hpinfo")||"…")); L.push("• Về việc: "+(g("hptask")||"…")); L.push("• Về tinh thần: "+(g("hpemo")||"…"));
+  L.push("• Tin nhắn nói rõ nhu cầu: "+(g("msgneed")||"…")); L.push("• Câu từ chối lời rủ: "+(g("msgno")||"…")); L.push("• Câu nhờ giảng viên: "+(g("msgask")||"…"));
+  L.push(""); L.push("Điều tôi rút ra: "+(g("learn")||"…"));
+  return L.join("\n");
+}
+window.addEventListener("pagehide",function(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} });
+render();
+
+</script>
+
+
+
+
+<script>
+/*NAV_NOP_START*/
+(function(){
+/* ============ CẤU HÌNH LIÊN KẾT VÀ NỘP BÀI – CHỈ CẦN SỬA PHẦN NÀY ============ */
+var NAV = {
+  TRANG_CHU: "./",
+  BUOI: [
+    "buoi-1.html",
+    "buoi-2.html",
+    "buoi-3.html",
+    "buoi-4.html",
+    "buoi-5.html",
+    "buoi-6.html",
+    "buoi-7.html",
+    "buoi-8.html"
+  ],
+  NOP_BAI_URL: "https://script.google.com/macros/s/AKfycbx_b2xEuECCW3kcvFviHIjyxI1foodsaVOG5ziRQC6rBFyFkkWP1xgotNVFN7Mvz7rQ/exec"   // dán địa chỉ Web App của Google Apps Script (xem tệp hướng dẫn thu thập dữ liệu)
+};
+/* ============================================================================ */
+var BUOI = 3;
+var TEN = ["Hiểu căng thẳng học tập của chính mình","Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức","Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ","Niềm tin vào khả năng của bản thân","Quản lý thời gian và góc học","Nhìn lại suy nghĩ và làm dịu cơ thể","Luyện tập từ dễ đến khó","Chuẩn bị cho mùa thi và phòng tái diễn"];
+var NK = "tdc-nopbai-b"+BUOI, ns = {};
+try{ ns = JSON.parse(localStorage.getItem(NK)||"{}")||{}; }catch(e){ ns = {}; }
+function nsave(){ try{ localStorage.setItem(NK, JSON.stringify(ns)); }catch(e){} }
+function esc2(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---- điểm tự động cho các câu có đáp án ---- */
+function diemTuDong(){
+  try{
+    var G = function(k){ return (typeof g==="function") ? g(k) : ""; };
+    var d=0, m=0, ct=[];
+    if(BUOI===1 && typeof QUIZ!=="undefined"){ var a=0; QUIZ.forEach(function(q,i){ if(G("quiz"+i)===String(q.a)) a++; }); d+=a; m+=QUIZ.length; ct.push("Câu đố mức căng thẳng: "+a+"/"+QUIZ.length); }
+    if(BUOI===2 && typeof FIX!=="undefined"){ var b=0; FIX.forEach(function(f,i){ if(G("fix"+i)!=="" && +G("fix"+i)===f.a) b++; }); d+=b; m+=FIX.length; ct.push("Chọn cách viết mục tiêu: "+b+"/"+FIX.length); }
+    if(BUOI===3 && typeof VS!=="undefined"){ var c=0; VS.forEach(function(v,i){ if(G("vs"+i)===v.c) c++; }); d+=c; m+=VS.length; ct.push("Kế hoạch mạnh hơn: "+c+"/"+VS.length);
+      if(typeof SORT!=="undefined"){ var s=0; SORT.forEach(function(x,i){ if(G("so"+i)===x.a) s++; }); d+=s; m+=SORT.length; ct.push("Phân loại trở ngại: "+s+"/"+SORT.length); } }
+    if(BUOI===4 && typeof TALK!=="undefined"){ var t=0; TALK.forEach(function(x,i){ if(G("tk"+i)===x.c) t++; }); d+=t; m+=TALK.length; ct.push("Chọn lời tự nhủ: "+t+"/"+TALK.length); }
+    return m ? {diem:d, toi_da:m, chi_tiet:ct.join("; ")} : {diem:"", toi_da:"", chi_tiet:"Buổi này không có câu trắc nghiệm, người hướng dẫn chấm theo thang chấm"};
+  }catch(e){ return {diem:"", toi_da:"", chi_tiet:""}; }
+}
+function baiLam(){ try{ return exportText(BUOI); }catch(e){ return ""; } }
+function duLieu(){ try{ if(typeof st!=="undefined") return st; if(typeof state!=="undefined") return state["s"+BUOI]||{}; }catch(e){} return {}; }
+
+/* ---- chuyển trang (thử mở trong cùng tab, không được thì mở tab mới) ---- */
+function moTrang(url){
+  try{ window.top.location.href = url; return; }catch(e){}
+  try{ var w = window.open(url, "_blank", "noopener"); if(w) return; }catch(e){}
+  try{ window.location.href = url; }catch(e){}
+}
+
+
+/* ---- thanh điều hướng ---- */
+function navHTML(id){
+  var h = '<nav class="buoinav" id="'+id+'" aria-label="Chuyển trang">';
+  h += BUOI>1 ? '<a class="btn ghost" href="'+NAV.BUOI[BUOI-2]+'">← Buổi '+(BUOI-1)+'</a>' : '<span></span>';
+  h += '<a class="btn ghost" href="'+NAV.TRANG_CHU+'">⌂ Trang chủ</a>';
+  h += BUOI<8 ? '<a class="btn" href="'+NAV.BUOI[BUOI]+'">Buổi '+(BUOI+1)+' →</a>' : '<a class="btn" href="'+NAV.TRANG_CHU+'">Hoàn thành ✓</a>';
+  return h + '</nav>';
+}
+
+/* ---- khung nộp bài ---- */
+function nopHTML(){
+  var cfg = !!NAV.NOP_BAI_URL;
+  return '<div class="card nopbai" id="nopBai"><h3>Nộp bài cho người hướng dẫn</h3>'
+    + '<p>Sau khi làm xong phần thực hành, bạn bấm “Nộp bài” để gửi bài làm cho người hướng dẫn. Bài nộp chỉ ghi <b>mã số tham gia</b> của bạn, không ghi họ tên, và chỉ dùng cho mục đích nghiên cứu. Bạn có thể nộp lại nếu muốn sửa, bài nộp sau cùng sẽ được dùng.</p>'
+    + '<label class="fld"><span class="lbl">Mã số tham gia của bạn</span><span class="hint">Người hướng dẫn đã phát cho bạn ở buổi đầu, ví dụ: TN07</span><input type="text" id="nopMa" maxlength="12" value="'+esc2(ns.ma||"")+'" placeholder="Ví dụ: TN07" autocomplete="off" style="max-width:220px;text-transform:uppercase"></label>'
+    + '<label class="agreeNop"><input type="checkbox" id="nopDy"'+(ns.dy?" checked":"")+'> <span>Tôi đồng ý gửi bài làm buổi này (kèm mã số tham gia) cho người hướng dẫn để phục vụ nghiên cứu.</span></label>'
+    + '<div class="toolbar" style="margin-top:10px"><button type="button" class="btn" id="nopBtn"'+(cfg?"":" disabled")+'>Nộp bài buổi '+BUOI+'</button><span class="note" id="nopMsg">'+(cfg ? (ns.last ? "Bạn đã nộp lúc "+esc2(ns.last)+"." : "") : "Người hướng dẫn chưa gắn địa chỉ nộp bài.")+'</span></div></div>';
+}
+function injectStyle(){
+  if(document.getElementById("navNopCss")) return;
+  var s = document.createElement("style"); s.id = "navNopCss";
+  s.textContent = ".buoinav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 14px}.buoinav span:empty{flex:0 0 1px}.buoinav .btn{text-decoration:none;background:#2d3748!important;border:1px solid #2d3748!important;color:#fff!important;font-weight:700;letter-spacing:.2px}.buoinav .btn:hover{background:#1a202c!important;border-color:#1a202c!important}"
+    + ".nopbai{border:2px solid var(--pri)}.agreeNop{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;cursor:pointer}.agreeNop input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}#nopMsg.ok{color:#1d5c3c;font-weight:600}#nopMsg.err{color:#9b2c2c;font-weight:600}"
+    + "@media (max-width:640px){.buoinav .btn{padding:7px 10px;font-size:.86rem}}"
+    + "@media print{.buoinav,.nopbai{display:none!important}}";
+  document.head.appendChild(s);
+}
+function inject(){
+  injectStyle();
+  var top = document.querySelector(".hero, header.top"), foot = document.querySelector("#app footer");
+  if(top && !document.getElementById("navTop")) top.insertAdjacentHTML("afterend", navHTML("navTop"));
+  if(foot && !document.getElementById("nopBai")) foot.insertAdjacentHTML("beforebegin", nopHTML() + navHTML("navBottom"));
+}
+document.addEventListener("input", function(e){ if(e.target.id==="nopMa"){ ns.ma = e.target.value.trim().toUpperCase(); nsave(); } });
+document.addEventListener("change", function(e){ if(e.target.id==="nopDy"){ ns.dy = e.target.checked; nsave(); } });
+document.addEventListener("click", function(e){
+  if(!(e.target.closest && e.target.closest("#nopBtn"))) return;
+  var msg = document.getElementById("nopMsg"), btn = document.getElementById("nopBtn");
+  var ma = (document.getElementById("nopMa").value||"").trim().toUpperCase();
+  msg.className = "note";
+  if(!/^[A-Z]{1,4}\d{1,4}$/.test(ma)){ msg.className="note err"; msg.textContent = "Mã số tham gia chưa đúng dạng (ví dụ: TN07). Bạn kiểm tra lại nhé."; return; }
+  if(!document.getElementById("nopDy").checked){ msg.className="note err"; msg.textContent = "Bạn cần đánh dấu đồng ý trước khi nộp bài."; return; }
+  var sc = diemTuDong();
+  var payload = { ma: ma, buoi: BUOI, ten_buoi: TEN[BUOI-1], diem: sc.diem, toi_da: sc.toi_da, chi_tiet: sc.chi_tiet, bai_lam: baiLam(), du_lieu: duLieu(), gui_luc: new Date().toISOString() };
+  btn.disabled = true; msg.textContent = "Đang gửi…";
+  fetch(NAV.NOP_BAI_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
+    .then(function(){ ns.last = new Date().toLocaleString("vi-VN"); nsave(); msg.className="note ok"; msg.textContent = "Đã nộp bài lúc "+ns.last+"."+(sc.toi_da? " Phần trắc nghiệm: "+sc.diem+"/"+sc.toi_da+" câu đúng." : "")+" Cảm ơn bạn!"; })
+    .catch(function(){ msg.className="note err"; msg.textContent = "Chưa gửi được, có thể do mất mạng. Bạn thử lại sau ít phút, hoặc dùng nút “Sao chép bài của tôi” rồi gửi cho người hướng dẫn qua Zalo."; })
+    .then(function(){ btn.disabled = false; });
+});
+function start(){
+  inject();
+  var app = document.getElementById("app");
+  if(app && window.MutationObserver) new MutationObserver(function(){ if(!document.getElementById("navTop") || !document.getElementById("nopBai")) inject(); }).observe(app, {childList:true});
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+/*NAV_NOP_END*/
+</script>
+</body>
+</html>

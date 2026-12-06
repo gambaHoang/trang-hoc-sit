@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 2 – Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1f2933; --muted:#5b6774; --line:#dde3ea;
+  --pri:#2f7d55; --pri-soft:#e8f4ed; --st:#2f7d55; --st-soft:#e8f4ed;
+  --c1:#4a6fa5; --c2:#b45a1e; --c3:#9b2c2c; --c4:#2f7d55; --c5:#6b46c1;
+  --warn:#fff6e0; --warn-line:#f0d58c; --ok:#2f7d55; --ok-soft:#e6f4ec; --no:#9b2c2c; --no-soft:#fbeaea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.hero{background:var(--st);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:600}
+.hero h1{margin:8px 0 6px;font-size:1.5rem;line-height:1.3}
+.hero ul{margin:6px 0 0;padding-left:20px}
+.timeline{display:grid;grid-template-columns:minmax(118px,5fr) 15fr 20fr minmax(118px,5fr);gap:4px;margin-top:14px}
+.timeline a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:.78rem;line-height:1.25;overflow:hidden}
+.timeline a b{display:block;font-size:.85rem}
+.part-h{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.part-h .pn{flex:0 0 auto;background:var(--st);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.part-h h2{margin:0;font-size:1.25rem;line-height:1.3}
+.part-h .min{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap}
+h3{margin:0 0 10px;font-size:1.08rem}
+p{margin:0 0 10px}
+.lead{font-size:1.02rem}
+.def{border-left:5px solid var(--st);background:var(--st-soft);border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:1.02rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.compare div{border-radius:10px;padding:10px 12px;font-size:.94rem}
+.compare .a{background:var(--no-soft);border:1px solid #f0c6c6}
+.compare .b{background:var(--ok-soft);border:1px solid #b9dfc6}
+.compare b{display:block}
+.fld{display:block;margin:0 0 12px}
+.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:.85rem;margin:-2px 0 6px}
+input[type=text],input[type=time],select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.btn{font:inherit;font-size:.92rem;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--pri)}
+.btn.sm{padding:5px 11px;font-size:.85rem}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+.agree b{display:block}
+.agree small{color:var(--muted)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.quiz .q p{margin:0 0 8px}
+.quiz .opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.quiz .fb.ok{background:var(--ok-soft);color:#1d4d33}
+.quiz .fb.no{background:var(--no-soft);color:#7a2121}
+.quiz .score{font-weight:700;color:var(--pri)}
+.feel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.feel span{background:#f1f3f5;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.diagram{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.diagram g.node{cursor:pointer;transition:opacity .25s}
+.diagram.focus g.node{opacity:.28}
+.diagram.focus g.node.on{opacity:1}
+.flow{display:none;list-style:none;margin:0;padding:0}
+.flow li{color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;transition:opacity .25s}
+.flow li.arr{background:none;color:var(--muted);text-align:center;padding:1px 0;cursor:default}
+.flow.focus li.node{opacity:.35}
+.flow.focus li.node.on{opacity:1}
+.stepper{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.stepper .sh{font-weight:700;margin-bottom:4px}
+.stepper .nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.story{background:#fbfaf7;border:1px solid #ece6d8;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.story p:last-child{margin-bottom:0}
+.reveal{margin:0 0 10px}
+.reveal .ans{display:none;background:var(--pri-soft);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.93rem}
+.reveal.open .ans{display:block}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.types b{display:block}
+.types small{display:block;color:var(--pri);font-weight:600;margin-top:4px}
+fieldset.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;margin:0 0 14px}
+fieldset.item legend{font-weight:700;font-size:.92rem;color:var(--st);padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{font:inherit;font-size:.88rem;border:1px solid #c9d2dc;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--st);border-color:var(--st);color:#fff}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer;font-size:.95rem}
+.checks input{width:17px;height:17px;margin-top:4px;flex:0 0 auto}
+.summary{background:var(--st-soft);border-radius:12px;padding:14px 16px}
+.summary p:last-child{margin-bottom:0}
+.pair{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px}
+.pair ol{margin:6px 0 0;padding-left:20px}
+.keys{display:grid;gap:8px;margin-bottom:12px}
+.keys div{border-left:4px solid var(--st);background:var(--st-soft);border-radius:8px;padding:8px 12px}
+.diary{border:1px dashed #b7c3cf;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.93rem}
+.diary table{width:100%;border-collapse:collapse;margin-top:6px}
+.diary td{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top}
+.diary td:first-child{color:var(--muted);width:55%}
+.hw ul{margin:0 0 10px;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.off{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .note{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.exportbox textarea{min-height:220px;font-size:.85rem;margin-top:10px}
+.gv{background:#fffbe8;border:1px solid #e9d27a;border-left:6px solid #d4a514;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:.93rem}
+.gv .gh{font-weight:700;color:#7a5b00;margin-bottom:4px}
+.gv ul{margin:4px 0 0;padding-left:20px}
+.gv q{font-style:italic}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:8px 0 20px}
+@media (max-width:640px){
+  .wrap{padding:10px}
+  .card{padding:14px}
+  .hero{padding:16px}
+  .hero h1{font-size:1.3rem}
+  .timeline{grid-template-columns:1fr 1fr}
+  .compare,.types{grid-template-columns:1fr}
+  .diagram{display:none}
+  .flow{display:block}
+  .part-h h2{font-size:1.1rem}
+}
+@media print{
+  .toolbar,.links,.stepper .nav,.timeline,.chips button:not(.on){display:none!important}
+  body{background:#fff}
+  .card{break-inside:avoid}
+}
+.qa4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa4 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qa4 b{display:block;color:var(--st)}
+.crit{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.crit div{background:var(--st-soft);border-radius:12px;padding:10px;text-align:center}
+.crit .L{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;background:var(--st);color:#fff;font-weight:700}
+.crit b{display:block;font-size:.95rem}
+.crit small{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:2px}
+.pairs{display:grid;gap:8px}
+.pairs .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs .row div{border-radius:10px;padding:8px 12px;font-size:.94rem}
+.pairs .x{background:var(--no-soft);border:1px solid #f0c6c6}
+.pairs .v{background:var(--ok-soft);border:1px solid #b9dfc6}
+.pairs small{display:block;font-weight:700;font-size:.78rem;opacity:.8}
+.fix .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.93rem;border:1px solid #c9d2dc;background:#fff;border-radius:10px;padding:8px 12px;margin:0 0 6px;cursor:pointer;color:var(--ink)}
+.fix .opt.sel{border-color:var(--st);background:var(--st-soft)}
+.ex-steps{counter-reset:e;list-style:none;margin:0;padding:0}
+.ex-steps li{counter-increment:e;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;font-size:.94rem}
+.ex-steps li::before{content:counter(e);display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--st-soft);color:var(--st);font-weight:700;font-size:.85rem}
+.ex-steps li span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.meter{display:flex;align-items:center;gap:10px;margin:4px 0 4px}
+.meter .bar{flex:1;height:12px;background:#eef1f4;border-radius:99px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--st);width:0;transition:width .3s}
+.meter b{min-width:44px;text-align:right}
+.miss{font-size:.88rem;color:#7a5b00;background:var(--warn);border-radius:8px;padding:6px 10px;margin:4px 0 10px}
+.srow{display:grid;grid-template-columns:28px 1fr 84px 150px 70px 34px;gap:6px;align-items:center;margin-bottom:8px}
+.srow .no{font-weight:700;color:var(--st);text-align:center}
+.srow.head{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.srow input[type=number],.srow input[type=date]{width:100%;font:inherit;font-size:.92rem;border:1px solid #c9d2dc;border-radius:8px;padding:7px 8px}
+.srow input.big{border-color:#e0a84a;background:#fffaf0}
+.sdone{display:flex;align-items:center;gap:4px;font-size:.85rem;cursor:pointer}
+.sdone input{width:18px;height:18px}
+.xbtn{border:none;background:#f1f3f5;border-radius:8px;height:34px;cursor:pointer;color:var(--muted);font-size:1rem}
+.calc{background:var(--st-soft);border-radius:10px;padding:10px 12px;font-size:.93rem;margin:6px 0 12px}
+.calc p{margin:0 0 4px}.calc p:last-child{margin:0}
+.goalcard{border:2px solid var(--st);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,var(--st-soft),#fff 60%)}
+.goalcard .gt{font-size:.8rem;font-weight:700;color:var(--st);letter-spacing:.3px;text-transform:uppercase}
+.goalcard .gg{font-size:1.15rem;font-weight:700;margin:4px 0 10px;line-height:1.4}
+.goalcard .first{background:var(--st);color:#fff;border-radius:10px;padding:8px 12px;margin:8px 0}
+.goalcard ol{margin:6px 0 0;padding-left:22px;font-size:.94rem}
+.goalcard .done{text-decoration:line-through;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+input[type=date]{width:100%;font:inherit;font-size:.95rem;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+@media (max-width:640px){
+  .qa4,.pairs .row,.row2,.row3{grid-template-columns:1fr}
+  .crit{grid-template-columns:1fr 1fr}
+  .srow{grid-template-columns:28px 1fr 1fr;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .srow .stext{grid-column:2 / span 2}
+  .srow .smin{grid-column:2}
+  .srow .sdate{grid-column:3}
+  .srow .sdone{grid-column:2}
+  .srow .xbtn{grid-column:3;justify-self:end;width:44px}
+  .srow.head{display:none}
+}
+.fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.fb.ok{background:var(--ok-soft);color:#1d4d33}
+.fb.no{background:var(--no-soft);color:#7a2121}
+.fld input[type=number]{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+.breath{text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 10px;background:#f8fafb}
+.breath .ball{width:110px;height:110px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd3c7,#2f7d55);transform:scale(.55)}
+.breath .bt{font-weight:700;margin-bottom:8px;min-height:1.6em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ======================= CẤU HÌNH – CHỈ CẦN SỬA PHẦN NÀY ======================= */
+var CONFIG = {
+  NHAT_KY_URL: "",          // liên kết Google Biểu mẫu "Nhật ký học tập"
+  DANH_GIA_URL: "",         // liên kết Google Biểu mẫu "Phiếu đánh giá cuối buổi"
+  TRANG_CHU_URL: "./",        // liên kết trang chủ Google Sites
+  CACH_MO_LIEN_KET: "_self"  // nếu nút quay về trang chủ không hoạt động, đổi thành "_blank"
+};
+/* ================================================================================ */
+
+var GV = null;
+
+var REASONS = ["Nhiều bài cùng hạn","Không biết bắt đầu từ đâu","Sợ làm không tốt","Đi làm thêm, thiếu thời gian","Bài trên LMS dồn lại","Thi cử sắp tới"];
+var LEVEL = ["— Chọn —","0","1","2","3","4","5","6","7","8","9","10"];
+var CRIT = [
+  {L:"1", h:"Cụ thể", p:"Đọc lên là biết phải làm việc gì."},
+  {L:"2", h:"Đo được", p:"Biết rõ khi nào là xong."},
+  {L:"3", h:"Vừa sức", p:"Thực sự làm được trong thời gian đã định. Mục tiêu quá sức chỉ làm căng thẳng thêm."},
+  {L:"4", h:"Gắn với việc học", p:"Phục vụ đúng môn học, đúng yêu cầu."},
+  {L:"5", h:"Có thời hạn", p:"Có ngày, giờ bắt đầu hoặc hoàn thành."}
+];
+var PAIRS = [
+  ["Ôn thi môn Tâm lý học đại cương.","Tối thứ Ba, 19h00–19h45, đọc và tóm tắt chương 3 thành 1 trang giấy."],
+  ["Làm tiểu luận.","Trước thứ Sáu, viết dàn ý 3 phần cho tiểu luận môn Tâm lý học xã hội, mỗi phần 3–4 ý."],
+  ["Học tiếng Anh nhiều hơn.","Mỗi sáng thứ Hai, Tư, Sáu, học 20 từ vựng chuyên ngành trong 30 phút trước giờ lên lớp."]
+];
+var FIX = [
+  {g:"“Cố gắng học môn Thống kê.”", o:["Học Thống kê thật chăm chỉ trong tuần này.","Tối thứ Tư, 20h–20h45, làm 5 bài tập phần kiểm định t trong giáo trình.","Học Thống kê đến khi nào hiểu hết thì thôi."], a:1, fb:["Vẫn còn mơ hồ: “chăm chỉ” là bao nhiêu, làm việc gì, lúc nào?","Chính xác. Có việc cụ thể, đo được (5 bài), vừa sức và có thời gian rõ ràng.","“Hiểu hết” không đo được và có thể không bao giờ đạt, nên dễ thấy mình thất bại và căng thẳng."]},
+  {g:"“Đọc tài liệu cho bài nhóm.”", o:["Đọc tất cả tài liệu cô gửi trong tối nay.","Đọc tài liệu khi nào rảnh.","Chiều thứ Năm, đọc 2 bài báo cô gửi và ghi 3 ý chính mỗi bài để gửi nhóm trước 21h."], a:2, fb:["Đọc hết trong một tối là quá sức, dễ làm bạn thấy quá tải ngay từ đầu.","“Khi nào rảnh” không có thời điểm cụ thể, việc dễ bị dồn đến sát hạn và càng căng thẳng.","Chính xác. Rõ việc, rõ sản phẩm (3 ý mỗi bài), rõ hạn và gắn với yêu cầu của nhóm."]},
+  {g:"“Chuẩn bị thuyết trình.”", o:["Tối Chủ nhật, làm 5 slide đầu (mở bài và cơ sở lý thuyết) trong 45 phút.","Làm slide thuyết trình thật đẹp.","Chuẩn bị thuyết trình cho thật tốt."], a:0, fb:["Chính xác. Chia nhỏ thành 5 slide đầu, có thời điểm và thời lượng rõ ràng.","“Thật đẹp” không đo được và dễ dẫn tới cầu toàn, tự tạo thêm áp lực cho chính mình.","Đây là mong muốn, chưa phải mục tiêu: chưa rõ làm gì, xong khi nào."]}
+];
+var EXSTEPS = [["Đọc đề bài, gạch chân các yêu cầu và tiêu chí chấm","15 phút"],["Tìm và lưu 3 tài liệu tham khảo phù hợp","40 phút"],["Đọc tài liệu, ghi ý chính","45 phút × 2"],["Viết dàn ý 3 phần","30 phút"],["Viết phần mở bài và phần 1","45 phút"],["Viết phần 2, 3 và kết luận","45 phút × 2"],["Đọc lại, sửa lỗi, trình bày tài liệu tham khảo","30 phút"]];
+
+/* ---------- lưu trên máy người học ---------- */
+var KEY = "tdc-ct-buoi2-v1", st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { st = {}; }
+var tmr; function save(){ clearTimeout(tmr); tmr = setTimeout(function(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }, 250); }
+function g(k, d){ return st[k] === undefined ? (d === undefined ? "" : d) : st[k]; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function pad(x){ return (x<10?"0":"")+x; }
+function today(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function dayDiff(a,b){ var A=new Date(a+"T00:00:00"), B=new Date(b+"T00:00:00"); return Math.round((B-A)/86400000); }
+function fmt(d){ if(!d) return ""; var p=d.split("-"); return p[2]+"/"+p[1]; }
+
+/* ---------- khối giao diện ---------- */
+function gvBox(key, title){ if (typeof GV==="undefined" || !GV || !GV[key]) return ""; var x=GV[key]; return '<div class="gv"><div class="gh">Ghi chú cho người hướng dẫn · '+title+' · '+x.time+'</div><ul>'+x.items.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>'; }
+function partH(n,t,m,id){ return '<div class="part-h" id="'+id+'"><span class="pn">Phần '+n+'</span><h2>'+t+'</h2><span class="min">'+m+' phút</span></div>'; }
+function text(k,l,ph,hint){ return '<label class="fld"><span class="lbl">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<input type="text" data-k="'+k+'" value="'+esc(g(k))+'" placeholder="'+esc(ph||"")+'"></label>'; }
+function area(k,l,ph){ return '<label class="fld"><span class="lbl">'+l+'</span><textarea data-k="'+k+'" placeholder="'+esc(ph||"")+'">'+esc(g(k))+'</textarea></label>'; }
+function chips(k,opts){ var sel=g(k,[]); return '<div class="chips" data-chips="'+k+'">'+opts.map(function(o){ var on=sel.indexOf(o)>=0; return '<button type="button" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+esc(o)+'</button>'; }).join("")+'</div>'; }
+function sel(k,opts){ return '<select data-k="'+k+'">'+opts.map(function(o){ var v=o.charAt(0)==="—"?"":o; return '<option value="'+esc(v)+'"'+(g(k)===v&&v!==""?" selected":"")+'>'+o+'</option>'; }).join("")+'</select>'; }
+
+/* ---------- các bước nhỏ ---------- */
+function steps(){ var a=g("steps",null); if(!Array.isArray(a)||!a.length){ a=[{t:"",m:"",d:"",x:false},{t:"",m:"",d:"",x:false},{t:"",m:"",d:"",x:false}]; st.steps=a; } return a; }
+function stepsHTML(){
+  var a=steps(), h='<div class="srow head"><span></span><span>Bước nhỏ</span><span>Số phút</span><span>Ngày dự kiến</span><span>Xong</span><span></span></div>';
+  a.forEach(function(r,i){
+    var big = parseFloat(r.m)>60;
+    h+='<div class="srow"><span class="no">'+(i+1)+'</span><input class="stext" type="text" data-s="'+i+'" data-f="t" value="'+esc(r.t)+'" placeholder="'+(i===0?"Bước nhỏ nhất để bắt đầu, ví dụ: mở đề bài, gạch chân yêu cầu":"Bước tiếp theo")+'" aria-label="Bước '+(i+1)+'">'
+      +'<input class="smin'+(big?" big":"")+'" type="number" min="0" max="600" data-s="'+i+'" data-f="m" value="'+esc(r.m)+'" placeholder="phút" aria-label="Số phút bước '+(i+1)+'" title="'+(big?"Bước này hơn 60 phút, nên chia nhỏ thêm":"")+'">'
+      +'<input class="sdate" type="date" data-s="'+i+'" data-f="d" value="'+esc(r.d)+'" aria-label="Ngày dự kiến bước '+(i+1)+'">'
+      +'<label class="sdone"><input type="checkbox" data-s="'+i+'" data-f="x"'+(r.x?" checked":"")+'> Xong</label>'
+      +'<button type="button" class="xbtn" data-act="sdel" data-i="'+i+'" aria-label="Xóa bước '+(i+1)+'" title="Xóa">✕</button></div>';
+  });
+  h+='<div class="toolbar">'+(a.length<10?'<button type="button" class="btn ghost sm" data-act="sadd">+ Thêm bước</button>':'')+'</div><div class="calc" id="calc"></div>';
+  return h;
+}
+function updCalc(){
+  var el=document.getElementById("calc"); if(!el) return;
+  var a=steps(), tot=0, n=0, big=0, done=0;
+  a.forEach(function(r){ var m=parseFloat(r.m); if(String(r.t).trim()) n++; if(m>0) tot+=m; if(m>60) big++; if(r.x) done++; });
+  var dl=g("due"), left = dl ? dayDiff(today(), dl) : null, s="";
+  if(!n){ el.innerHTML='<p style="color:var(--muted)">Điền các bước nhỏ, phần tính toán sẽ tự hiện ở đây.</p>'; return; }
+  s+='<p>Bạn có <b>'+n+'</b> bước, tổng khoảng <b>'+tot+'</b> phút (≈ '+(Math.round(tot/6)/10)+' giờ). Đã xong <b>'+done+'/'+n+'</b> bước.</p>';
+  if(left!==null){ if(left>0) s+='<p>Còn <b>'+left+'</b> ngày đến hạn nộp, trung bình khoảng <b>'+Math.ceil(tot/left)+'</b> phút mỗi ngày.</p>'; else if(left===0) s+='<p>Hôm nay là hạn nộp.</p>'; else s+='<p>Hạn nộp đã qua. Hãy kiểm tra lại ngày.</p>'; }
+  if(big) s+='<p>⚠ Có '+big+' bước dài hơn 60 phút (ô màu vàng). Thử chia nhỏ thêm để dễ bắt đầu hơn.</p>';
+  el.innerHTML=s;
+}
+function updMeter(){
+  var c=0; for(var i=0;i<5;i++) if(g("c"+i)===true) c++;
+  var bar=document.getElementById("mbar"), num=document.getElementById("mnum"), miss=document.getElementById("miss"); if(!bar) return;
+  bar.style.width=(c/5*100)+"%"; num.textContent=c+"/5";
+  var m=CRIT.filter(function(x,i){ return g("c"+i)!==true; }).map(function(x){ return x.h.toLowerCase(); });
+  miss.hidden = c===5 || !String(g("goal")).trim();
+  if(m.length) miss.textContent="Mục tiêu còn thiếu: "+m.join(", ")+". Thử sửa lại câu mục tiêu rồi đánh dấu lại.";
+}
+function updRev(){
+  var el=document.getElementById("rev"); if(!el) return;
+  var p=parseFloat(g("rp")), s=parseFloat(g("rs"));
+  if(p>0 && s>=0){ var pc=Math.min(100,Math.round(s/p*100)); el.innerHTML='Tỉ lệ hoàn thành việc học đã định của bạn: <b>'+pc+'%</b>. Đây là mốc khởi đầu, cuối chương trình mình sẽ cùng so sánh lại.'; }
+  else if(g("rdays")==="0 ngày") el.innerHTML='Không sao cả. Tối nay là thời điểm tốt để bắt đầu ghi nhật ký.';
+  else el.innerHTML='<span style="color:var(--muted)">Điền số liệu từ nhật ký để xem tỉ lệ của bạn.</span>';
+}
+function updCard(){
+  var el=document.getElementById("card"); if(!el) return;
+  var goal=String(g("goal")).trim(), a=steps().filter(function(r){ return String(r.t).trim(); });
+  if(!goal && !a.length){ el.innerHTML='<p style="color:var(--muted);margin:0">Thẻ mục tiêu sẽ tự hiện khi bạn điền mục tiêu và các bước nhỏ ở phần 3.</p>'; return; }
+  var h='<div class="gt">Thẻ mục tiêu của tôi</div><div class="gg">'+esc(goal||"(chưa viết mục tiêu)")+'</div>';
+  if(g("due")) h+='<div style="font-size:.9rem;color:var(--muted)">Hạn nộp: '+fmt(g("due"))+'</div>';
+  var fw=[g("fwhen"),g("fwhere"),g("fwhat")].filter(function(x){ return String(x).trim(); });
+  if(fw.length) h+='<div class="first"><b>Bước đầu tiên:</b> '+esc(g("fwhat")||"…")+(g("fwhen")?' · '+esc(g("fwhen")):'')+(g("fwhere")?' · '+esc(g("fwhere")):'')+'</div>';
+  if(a.length) h+='<ol>'+a.map(function(r){ return '<li class="'+(r.x?"done":"")+'">'+esc(r.t)+(r.m?' ('+esc(r.m)+' phút)':'')+(r.d?' – '+fmt(r.d):'')+'</li>'; }).join("")+'</ol>';
+  el.innerHTML=h;
+}
+
+function render(){
+  var h='';
+  h+='<div class="hero"><span class="badge">Buổi 2 / 8 · Giai đoạn 2 · Tiếp thu và luyện tập kỹ năng · Học trực tuyến</span><h1>Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức</h1>'
+    +'<div>Sau buổi này, bạn sẽ:</div><ul><li>Hiểu vì sao một nhiệm vụ mơ hồ làm ta thấy quá tải và căng thẳng.</li><li>Viết lại một nhiệm vụ học tập thật thành mục tiêu cụ thể, vừa sức.</li><li>Chia nhiệm vụ thành các bước nhỏ, biết bước đầu tiên làm lúc nào, và thấy mức căng thẳng của mình thay đổi.</li></ul>'
+    +'<div class="timeline"><a href="#p1"><b>Phần 1</b>Nhìn lại · 5′</a><a href="#p2"><b>Phần 2</b>Mục tiêu vừa sức · 15′</a><a href="#p3"><b>Phần 3</b>Thực hành · 20′</a><a href="#p4"><b>Phần 4</b>Tổng kết · 5′</a></div></div>';
+  h+='<div class="card selfstudy"><h3>Cách học buổi này</h3><ul><li>Đây là buổi <b>tự học trực tuyến</b>, khoảng 45 phút. Bạn làm lần lượt 4 phần trên trang này, theo nhịp của mình; có thể dừng giữa chừng và quay lại sau.</li><li>Bài làm được lưu tự động trên trình duyệt của máy này, nên dùng cùng một máy và một trình duyệt từ đầu đến cuối.</li><li>Các câu chọn đáp án sẽ tự chấm và giải thích ngay. Ở phần thực hành, hãy tự kiểm tra bài theo các câu hỏi gợi ý trước khi nộp.</li><li>Hoàn thành và nộp bài trước buổi 4 (học trực tiếp). Nếu có chỗ chưa hiểu, nhắn người hướng dẫn qua nhóm lớp.</li></ul></div>';
+  if(typeof GV!=="undefined" && GV) h+='<div class="gv"><div class="gh">Bản dành cho người hướng dẫn · Trước khi mở buổi tự học</div><ul>'+GV.prep.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>';
+
+  /* Phần 1 */
+  h+=partH(1,"Nhìn lại nhật ký mấy ngày qua",5,"p1")+gvBox("p1","Phần 1");
+  h+='<div class="card"><h3>Một phút thở chậm</h3><p style="margin:0 0 6px">Trước khi bắt đầu, bạn thở chậm 1 phút như đã học ở buổi 1: hít vào 4 nhịp, thở ra 6 nhịp.</p><div class="breath"><div class="ball" id="bball"></div><div class="bt" id="btext">Bấm “Bắt đầu” và thở theo vòng tròn</div><div class="toolbar" style="justify-content:center"><button type="button" class="btn" data-br="go">Bắt đầu 1 phút</button><button type="button" class="btn ghost" data-br="stop">Dừng</button></div></div></div>';
+  h+='<div class="card"><p>Mở nhật ký học tập của bạn và điền nhanh vài con số. Ghi chưa đủ ngày cũng không sao, quan trọng là bạn đã bắt đầu để ý.</p>'
+    +'<div class="row3"><label class="fld"><span class="lbl">Số ngày đã ghi</span>'+sel("rdays",["— Chọn —","0 ngày","1 ngày","2 ngày","3 ngày","4 ngày trở lên"])+'</label>'
+    +'<label class="fld"><span class="lbl">Tổng số việc đã định làm</span><input type="number" min="0" data-k="rp" value="'+esc(g("rp"))+'" placeholder="Ví dụ: 8"></label>'
+    +'<label class="fld"><span class="lbl">Số việc đã hoàn thành</span><input type="number" min="0" data-k="rs" value="'+esc(g("rs"))+'" placeholder="Ví dụ: 5"></label></div>'
+    +'<label class="fld"><span class="lbl">Mức căng thẳng trung bình mấy ngày qua (0–10)</span>'+sel("rlv",LEVEL)+'</label>'
+    +'<p id="rev" class="calc"></p>'
+    +'<div class="fld"><span class="lbl">Điều làm bạn căng thẳng nhiều nhất mấy ngày qua</span>'+chips("rwhy",REASONS)+'</div>'
+    +text("rmoment","Một khoảnh khắc bạn thấy căng thẳng vì việc học. Cơ thể bạn báo hiệu thế nào?","Ví dụ: tối thứ Năm, mở LMS thấy 3 bài cùng hạn, đau đầu ngay")+'</div>';
+
+  /* Phần 2 */
+  h+=partH(2,"Từ nhiệm vụ mơ hồ đến mục tiêu vừa sức",15,"p2")+gvBox("p2","Phần 2");
+  h+='<div class="card"><h3>2.1. Vì sao nhiệm vụ mơ hồ làm ta căng thẳng?</h3><p>Khi nghĩ đến “tiểu luận cuối kỳ” hay “ôn thi 3 môn”, ta thấy cả một khối việc khổng lồ mà chưa biết bắt đầu từ đâu. Như đã học ở buổi 1, khi thấy <b>yêu cầu lớn hơn khả năng xoay xở</b>, căng thẳng xuất hiện. Thực ra lượng việc không đổi, nhưng khi chưa được phân tích, nó trông <b>lớn hơn và đáng sợ hơn</b> thực tế.</p><p style="margin:0">Phân tích nhiệm vụ và chia nhỏ giúp bạn thấy rõ việc thật sự gồm những gì, mất bao lâu, bắt đầu từ đâu. Việc vẫn vậy, nhưng cái cân nghiêng trở lại: bạn thấy mình <b>xoay xở được</b>.</p></div>';
+  h+='<div class="card"><h3>2.2. Phân tích nhiệm vụ trước khi đặt mục tiêu</h3><p>Trước khi viết mục tiêu, hãy trả lời 4 câu hỏi về nhiệm vụ:</p><div class="qa4">'
+    +[["Sản phẩm cuối cùng là gì?","Bài tiểu luận 10 trang, bài thuyết trình 15 phút, hay điểm bài kiểm tra?"],["Yêu cầu và tiêu chí chấm là gì?","Đọc kỹ đề bài và đề cương môn học, gạch chân các yêu cầu."],["Cần những gì để làm?","Tài liệu, kiến thức, kỹ năng, sự phối hợp với ai?"],["Hạn chót và các mốc ở giữa?","Ngày nộp cuối cùng, và nên xong từng phần vào lúc nào."]].map(function(x){ return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'; }).join("")+'</div></div>';
+  h+='<div class="card"><h3>2.3. Năm tiêu chí của một mục tiêu tốt</h3><p class="hint" style="margin:0 0 10px">Thường được gọi tắt là mục tiêu “SMART”.</p><div class="crit">'+CRIT.map(function(c){ return '<div><span class="L">'+c.L+'</span><b>'+c.h+'</b><small>'+c.p+'</small></div>'; }).join("")+'</div></div>';
+  h+='<div class="card"><h3>2.4. Ví dụ: trước và sau khi viết lại</h3><div class="pairs">'+PAIRS.map(function(p){ return '<div class="row"><div class="x"><small>MƠ HỒ</small>'+p[0]+'</div><div class="v"><small>CỤ THỂ</small>'+p[1]+'</div></div>'; }).join("")+'</div></div>';
+  h+='<div class="card fix"><h3>2.5. Thử tài: Chọn cách viết lại tốt nhất</h3>'
+    +FIX.map(function(f,i){ var a=g("fix"+i); var fb = a===""?"":'<div class="fb '+(+a===f.a?"ok":"no")+'">'+(+a===f.a?"✓ ":"✗ ")+f.fb[+a]+'</div>';
+      return '<div class="q" data-fx="'+i+'" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px"><p style="margin:0 0 8px"><b>Mục tiêu '+(i+1)+':</b> '+f.g+'</p>'+f.o.map(function(o,j){ return '<button type="button" class="opt'+(a!==""&&+a===j?" sel":"")+'" data-fo="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>'; }).join("")+'<div class="fbw">'+fb+'</div></div>'; }).join("")
+    +'<p class="score" id="fscore" style="font-weight:700;color:var(--pri)"></p></div>';
+  h+='<div class="card"><h3>2.6. Chia nhỏ nhiệm vụ</h3><p>Mỗi bước chỉ nên mất khoảng <b>30–45 phút</b>, vừa với sức tập trung của một lần ngồi học. Bước nào lâu hơn 60 phút thì chia tiếp. Riêng <b>bước đầu tiên phải thật nhỏ</b>, nhỏ đến mức bạn có thể bắt đầu ngay mà không cần đắn đo.</p><p><b>Ví dụ:</b> tiểu luận môn Tâm lý học xã hội, nộp sau 2 tuần</p><ol class="ex-steps">'+EXSTEPS.map(function(x){ return '<li><b style="font-weight:500">'+x[0]+'</b><span>'+x[1]+'</span></li>'; }).join("")+'</ol></div>';
+
+  /* Phần 3 */
+  h+=partH(3,"Thực hành: Chia nhỏ một nhiệm vụ thật",20,"p3")+gvBox("p3","Phần 3");
+  h+='<div class="card"><h3>Bước A. Chọn nhiệm vụ</h3><div class="row2">'+text("task","Nhiệm vụ bạn cần hoàn thành trong 2 tuần tới","Ví dụ: tiểu luận giữa kỳ môn Tâm lý học phát triển")
+    +'<label class="fld"><span class="lbl">Hạn nộp</span><input type="date" data-k="due" value="'+esc(g("due"))+'"></label></div>'
+    +'<label class="fld"><span class="lbl">Khi nghĩ đến nhiệm vụ này, mức căng thẳng của bạn là bao nhiêu? (0–10)</span>'+sel("lvbefore",LEVEL)+'</label></div>';
+  h+='<div class="card"><h3>Bước B. Phân tích nhiệm vụ</h3><div class="row2">'+text("a1","Sản phẩm cuối cùng","Ví dụ: tiểu luận 8–10 trang")+text("a2","Yêu cầu, tiêu chí chấm","Ví dụ: có 5 tài liệu tham khảo, trình bày APA")+text("a3","Cần những gì","Ví dụ: giáo trình chương 4, 3 bài báo")+text("a4","Các mốc ở giữa","Ví dụ: xong dàn ý trước thứ Sáu")+'</div></div>';
+  h+='<div class="card"><h3>Bước C. Viết mục tiêu cụ thể</h3>'+area("goal","Mục tiêu của tôi","Làm việc gì, bao nhiêu, xong khi nào?")
+    +'<div class="fld checks"><span class="lbl">Tự kiểm tra theo 5 tiêu chí</span>'+CRIT.map(function(c,i){ return '<label><input type="checkbox" data-k="c'+i+'"'+(g("c"+i)===true?" checked":"")+'><span><b>'+c.h+':</b> '+c.p+'</span></label>'; }).join("")+'</div>'
+    +'<div class="meter"><div class="bar"><i id="mbar"></i></div><b id="mnum">0/5</b></div><div class="miss" id="miss" hidden></div></div>';
+  h+='<div class="card"><h3>Bước D. Chia nhỏ thành các bước</h3><p class="hint" style="margin:0 0 10px">Mỗi bước khoảng 30–45 phút. Ô số phút chuyển màu vàng nếu bước đó dài hơn 60 phút.</p><div id="steps">'+stepsHTML()+'</div></div>';
+  h+='<div class="card"><h3>Bước E. Bước đầu tiên của tôi</h3><div class="row3">'+text("fwhen","Khi nào?","Ví dụ: 20h tối thứ Tư")+text("fwhere","Ở đâu?","Ví dụ: bàn học ở phòng trọ")+text("fwhat","Làm gì trong 5 phút đầu?","Ví dụ: mở đề bài, gạch chân yêu cầu")+'</div>'
+    +'<label class="fld"><span class="lbl">Bây giờ, khi đã có kế hoạch chia nhỏ, mức căng thẳng của bạn về nhiệm vụ này là bao nhiêu? (0–10)</span>'+sel("lvafter",LEVEL)+'</label><p class="calc" id="lvcmp"></p></div>';
+  h+='<div class="card pair"><h3 style="margin-bottom:4px">Tự kiểm tra trước khi nộp</h3><ol><li>Đọc lại mục tiêu của bạn một lượt, như thể đang đọc cho một người bạn nghe.</li><li>Tự hỏi: mục tiêu đã đủ 5 tiêu chí chưa, tiêu chí nào còn chưa rõ?</li><li>Tự hỏi: “Bước đầu tiên mình làm lúc nào, ở đâu?”</li></ol><p style="margin:8px 0 0">Sửa lại mục tiêu nếu cần, rồi mới nộp bài.</p></div>';
+
+  /* Phần 4 */
+  h+=partH(4,"Tổng kết và bài tập về nhà",5,"p4")+gvBox("p4","Phần 4");
+  h+='<div class="card"><h3>Ba điều cần nhớ</h3><div class="keys"><div>Nhiệm vụ mơ hồ trông lớn hơn thực tế, làm ta thấy quá tải và căng thẳng.</div><div>Mục tiêu tốt thì cụ thể, đo được, vừa sức, gắn với việc học và có thời hạn.</div><div>Chia nhỏ nhiệm vụ thành các bước 30–45 phút, bước đầu tiên thật nhỏ. Việc vẫn vậy, nhưng bạn thấy mình xoay xở được.</div></div>'
+    +area("learn","Một điều tôi rút ra từ buổi hôm nay","Ví dụ: chia nhỏ ra mới thấy bài tiểu luận không đáng sợ như mình nghĩ")+'</div>';
+  h+='<div class="card"><div class="goalcard" id="card"></div><p class="hint" style="margin:8px 0 0">Chụp màn hình thẻ này làm hình nền điện thoại hoặc gửi cho chính mình qua Zalo để luôn nhìn thấy.</p></div>';
+  h+='<div class="card hw"><h3>Bài tập về nhà</h3><ul><li>Thực hiện <b>ít nhất 2 bước nhỏ</b> trước buổi 3. Làm xong bước nào, quay lại trang này đánh dấu <b>“Xong”</b> ở Bước D.</li><li>Tiếp tục ghi nhật ký học tập và mức căng thẳng mỗi tối.</li><li>Thở chậm 2 phút mỗi ngày, nhất là trước khi bắt đầu một bước khó.</li><li>Để ý: khi chỉ nhìn vào bước nhỏ trước mắt, bạn có bớt căng thẳng hơn không?</li></ul>'
+    +'<div class="links">'+(CONFIG.NHAT_KY_URL?'<a class="btn" href="'+esc(CONFIG.NHAT_KY_URL)+'" target="_blank" rel="noopener">Mở nhật ký học tập ↗</a>':'<span class="off">(Người hướng dẫn chưa gắn liên kết nhật ký)</span>')
+    +(CONFIG.DANH_GIA_URL?'<a class="btn ghost" href="'+esc(CONFIG.DANH_GIA_URL)+'" target="_blank" rel="noopener">Phiếu đánh giá buổi 2 ↗</a>':'')
+    +(CONFIG.TRANG_CHU_URL?'<a class="btn ghost" href="'+esc(CONFIG.TRANG_CHU_URL)+'" target="'+esc(CONFIG.CACH_MO_LIEN_KET)+'">← Về trang chủ</a>':'')+'</div></div>';
+  h+='<div class="card"><h3>Lưu bài của bạn</h3><div class="toolbar"><button class="btn" data-act="copy">Sao chép bài của tôi</button><button class="btn ghost" data-act="clear">Xóa bài buổi này</button><span class="note" id="tnote">Bài của bạn được lưu tự động trên trình duyệt của máy này. Bạn có thể bấm “Sao chép bài của tôi” rồi dán vào Zalo, ghi chú hoặc email để giữ lại lâu dài.</span></div><div class="exportbox" hidden><textarea readonly aria-label="Nội dung bài làm"></textarea></div></div>';
+  h+='<footer>Buổi 2 / 8 · Chương trình huấn luyện khả năng ứng phó với căng thẳng, xây dựng theo mô hình của Meichenbaum (1985, 2007), dùng cho mục đích nghiên cứu.</footer>';
+  document.getElementById("app").innerHTML=h;
+  updRev(); updMeter(); updCalc(); updCard(); updFix(); updLv();
+}
+function updLv(){ var el=document.getElementById("lvcmp"); if(!el) return; var a=g("lvbefore"), b=g("lvafter");
+  if(a===""||b===""){ el.innerHTML=""; return; } var d=(+a)-(+b);
+  el.innerHTML = d>0 ? 'Mức căng thẳng giảm từ <b>'+a+'</b> xuống <b>'+b+'</b>. Việc vẫn vậy, chỉ là bạn đã thấy rõ đường đi.' : (d===0 ? 'Mức căng thẳng chưa đổi (<b>'+a+'</b>). Thử xem lại: bước đầu tiên đã đủ nhỏ chưa? Có bước nào quá 60 phút không?' : 'Mức căng thẳng tăng từ <b>'+a+'</b> lên <b>'+b+'</b>. Có thể bạn vừa nhận ra việc nhiều hơn mình nghĩ. Thấy rõ vẫn tốt hơn mơ hồ; hãy trao đổi với người hướng dẫn để sắp xếp lại.'); }
+/* ---------- thở chậm: 4 nhịp hít vào, 6 nhịp thở ra, 6 vòng (khoảng 1 phút) ---------- */
+var brT=null;
+function brStop(msg){ if(brT){ clearTimeout(brT); brT=null; } var b=document.getElementById("bball"), t=document.getElementById("btext"); if(b){ b.style.transition="transform .6s ease"; b.style.transform="scale(.55)"; } if(t) t.textContent=msg||"Bấm “Bắt đầu” và thở theo vòng tròn"; }
+function brGo(){ brStop(); var n=0, b=document.getElementById("bball"), t=document.getElementById("btext");
+  (function cycle(){ if(n>=6){ brStop("Xong rồi. Mình bắt đầu buổi học nhé."); return; }
+    n++; b.style.transition="transform 4s ease-in-out"; b.style.transform="scale(1)"; t.textContent="Hít vào… (vòng "+n+"/6)";
+    brT=setTimeout(function(){ b.style.transition="transform 6s ease-in-out"; b.style.transform="scale(.55)"; t.textContent="Thở ra… thật chậm"; brT=setTimeout(cycle,6000); },4000); })(); }
+function updFix(){ var d=0,r=0; FIX.forEach(function(f,i){ var a=g("fix"+i); if(a!==""){ d++; if(+a===f.a) r++; } }); var el=document.getElementById("fscore"); if(el) el.textContent = d===FIX.length ? "Bạn chọn đúng "+r+"/"+FIX.length+" mục tiêu." : ""; }
+
+/* ---------- sự kiện ---------- */
+function onEdit(e){
+  var el=e.target;
+  if(el.hasAttribute && el.hasAttribute("data-s")){ var a=steps(), i=+el.getAttribute("data-s"), f=el.getAttribute("data-f"); if(!a[i]) return;
+    a[i][f] = el.type==="checkbox" ? el.checked : el.value; st.steps=a; save();
+    if(f==="m") el.classList.toggle("big", parseFloat(el.value)>60);
+    updCalc(); updCard(); return; }
+  var k=el.getAttribute && el.getAttribute("data-k"); if(!k) return;
+  st[k] = el.type==="checkbox" ? el.checked : el.value; save();
+  if(k==="rp"||k==="rs"||k==="rdays") updRev();
+  if(/^c\d$/.test(k)||k==="goal") updMeter();
+  if(k==="due") updCalc();
+  if(k==="lvbefore"||k==="lvafter") updLv();
+  updCard();
+}
+document.addEventListener("input", onEdit);
+document.addEventListener("change", onEdit);
+document.addEventListener("click", function(e){
+  var t=e.target;
+  var br=t.closest("[data-br]"); if(br){ if(br.getAttribute("data-br")==="go") brGo(); else brStop(); return; }
+  var fo=t.closest("[data-fo]"); if(fo){ var q=fo.closest("[data-fx]"), i=+q.getAttribute("data-fx"), j=+fo.getAttribute("data-fo"); st["fix"+i]=String(j); save();
+    q.querySelectorAll("[data-fo]").forEach(function(b){ b.classList.toggle("sel", b===fo); });
+    var ok=j===FIX[i].a; q.querySelector(".fbw").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ ":"✗ ")+FIX[i].fb[j]+'</div>'; updFix(); return; }
+  var cb=t.closest(".chips button"); if(cb){ var w=cb.parentNode, k=w.getAttribute("data-chips"), arr=g(k,[]).slice(), v=cb.textContent, ix=arr.indexOf(v); if(ix>=0) arr.splice(ix,1); else arr.push(v); st[k]=arr; save(); cb.classList.toggle("on",ix<0); cb.setAttribute("aria-pressed",String(ix<0)); return; }
+  var a=t.closest("[data-act]"); if(!a) return; var act=a.getAttribute("data-act");
+  if(act==="sadd"||act==="sdel"){ var s=steps().slice(); if(act==="sadd") s.push({t:"",m:"",d:"",x:false}); else { s.splice(+a.getAttribute("data-i"),1); if(!s.length) s.push({t:"",m:"",d:"",x:false}); } st.steps=s; save(); document.getElementById("steps").innerHTML=stepsHTML(); updCalc(); updCard(); return; }
+  if(act==="copy"){ var tx=exportText(); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(function(){ note("Đã sao chép. Bạn có thể dán vào Zalo, ghi chú hoặc email để giữ lại."); },function(){ showBox(tx,"Trình duyệt không cho sao chép tự động. Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }); else showBox(tx,"Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }
+  else if(act==="download"){ var t2=exportText(); try{ var b=new Blob(["﻿"+t2],{type:"text/plain;charset=utf-8"}), l=document.createElement("a"); l.href=URL.createObjectURL(b); l.download="Buoi-2-Muc-tieu-vua-suc.txt"; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(l.href); l.remove(); },500); showBox(t2,"Nếu tệp không tự tải về, hãy sao chép nội dung trong ô dưới đây."); }catch(err){ showBox(t2,"Không tải được tệp. Hãy sao chép nội dung trong ô dưới đây."); } }
+  else if(act==="print"){ try{ window.print(); }catch(err){} }
+  else if(act==="clear"){ if(a.getAttribute("data-armed")!=="1"){ a.setAttribute("data-armed","1"); a.textContent="Bấm lần nữa để xóa"; setTimeout(function(){ a.removeAttribute("data-armed"); a.textContent="Xóa bài buổi này"; },4000); return; } st={}; save(); brStop(); render(); }
+});
+function note(s){ document.getElementById("tnote").textContent=s; }
+function showBox(tx,msg){ var bx=document.querySelector(".exportbox"), ta=bx.querySelector("textarea"); ta.value=tx; bx.hidden=false; try{ ta.focus(); ta.select(); }catch(e){} note(msg); }
+
+/* ---------- xuất bài ---------- */
+function exportText(){
+  var L=["CHƯƠNG TRÌNH HUẤN LUYỆN KHẢ NĂNG ỨNG PHÓ VỚI CĂNG THẲNG","Buổi 2: Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức","Ngày lưu: "+new Date().toLocaleDateString("vi-VN"),""];
+  L.push("NHÌN LẠI NHẬT KÝ"); L.push("• Số ngày đã ghi: "+(g("rdays")||"…")); var p=parseFloat(g("rp")), s=parseFloat(g("rs")); L.push("• Hoàn thành việc đã định: "+(p>0?(isNaN(s)?0:s)+"/"+p+" = "+Math.round((isNaN(s)?0:s)/p*100)+"%":"…"));
+  L.push("• Mức căng thẳng trung bình (0–10): "+(g("rlv")||"…")); L.push("• Điều làm tôi căng thẳng nhất: "+(g("rwhy",[]).join(", ")||"…")); L.push("• Khoảnh khắc căng thẳng và dấu hiệu: "+(g("rmoment")||"…")); L.push("");
+  L.push("NHIỆM VỤ: "+(g("task")||"…")+(g("due")?" (hạn "+fmt(g("due"))+")":"")); L.push("• Mức căng thẳng trước khi phân tích (0–10): "+(g("lvbefore")||"…"));
+  L.push("• Sản phẩm cuối cùng: "+(g("a1")||"…")); L.push("• Yêu cầu, tiêu chí chấm: "+(g("a2")||"…")); L.push("• Cần những gì: "+(g("a3")||"…")); L.push("• Các mốc ở giữa: "+(g("a4")||"…")); L.push("");
+  var c=0; for(var i=0;i<5;i++) if(g("c"+i)===true) c++;
+  L.push("MỤC TIÊU CỤ THỂ: "+(g("goal")||"…")); L.push("• Đạt "+c+"/5 tiêu chí"); L.push("");
+  L.push("CÁC BƯỚC NHỎ:"); steps().forEach(function(r,i){ if(String(r.t).trim()) L.push("  "+(i+1)+". "+r.t+(r.m?" ("+r.m+" phút)":"")+(r.d?" – "+fmt(r.d):"")+(r.x?" [đã xong]":"")); });
+  L.push(""); L.push("BƯỚC ĐẦU TIÊN: "+(g("fwhat")||"…")+" · "+(g("fwhen")||"…")+" · "+(g("fwhere")||"…")); L.push("• Mức căng thẳng sau khi chia nhỏ (0–10): "+(g("lvafter")||"…"));
+  L.push(""); L.push("Điều tôi rút ra: "+(g("learn")||"…"));
+  return L.join("\n");
+}
+window.addEventListener("pagehide", function(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} });
+render();
+
+</script>
+
+
+
+
+<script>
+/*NAV_NOP_START*/
+(function(){
+/* ============ CẤU HÌNH LIÊN KẾT VÀ NỘP BÀI – CHỈ CẦN SỬA PHẦN NÀY ============ */
+var NAV = {
+  TRANG_CHU: "./",
+  BUOI: [
+    "buoi-1.html",
+    "buoi-2.html",
+    "buoi-3.html",
+    "buoi-4.html",
+    "buoi-5.html",
+    "buoi-6.html",
+    "buoi-7.html",
+    "buoi-8.html"
+  ],
+  NOP_BAI_URL: "https://script.google.com/macros/s/AKfycbx_b2xEuECCW3kcvFviHIjyxI1foodsaVOG5ziRQC6rBFyFkkWP1xgotNVFN7Mvz7rQ/exec"   // dán địa chỉ Web App của Google Apps Script (xem tệp hướng dẫn thu thập dữ liệu)
+};
+/* ============================================================================ */
+var BUOI = 2;
+var TEN = ["Hiểu căng thẳng học tập của chính mình","Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức","Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ","Niềm tin vào khả năng của bản thân","Quản lý thời gian và góc học","Nhìn lại suy nghĩ và làm dịu cơ thể","Luyện tập từ dễ đến khó","Chuẩn bị cho mùa thi và phòng tái diễn"];
+var NK = "tdc-nopbai-b"+BUOI, ns = {};
+try{ ns = JSON.parse(localStorage.getItem(NK)||"{}")||{}; }catch(e){ ns = {}; }
+function nsave(){ try{ localStorage.setItem(NK, JSON.stringify(ns)); }catch(e){} }
+function esc2(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---- điểm tự động cho các câu có đáp án ---- */
+function diemTuDong(){
+  try{
+    var G = function(k){ return (typeof g==="function") ? g(k) : ""; };
+    var d=0, m=0, ct=[];
+    if(BUOI===1 && typeof QUIZ!=="undefined"){ var a=0; QUIZ.forEach(function(q,i){ if(G("quiz"+i)===String(q.a)) a++; }); d+=a; m+=QUIZ.length; ct.push("Câu đố mức căng thẳng: "+a+"/"+QUIZ.length); }
+    if(BUOI===2 && typeof FIX!=="undefined"){ var b=0; FIX.forEach(function(f,i){ if(G("fix"+i)!=="" && +G("fix"+i)===f.a) b++; }); d+=b; m+=FIX.length; ct.push("Chọn cách viết mục tiêu: "+b+"/"+FIX.length); }
+    if(BUOI===3 && typeof VS!=="undefined"){ var c=0; VS.forEach(function(v,i){ if(G("vs"+i)===v.c) c++; }); d+=c; m+=VS.length; ct.push("Kế hoạch mạnh hơn: "+c+"/"+VS.length);
+      if(typeof SORT!=="undefined"){ var s=0; SORT.forEach(function(x,i){ if(G("so"+i)===x.a) s++; }); d+=s; m+=SORT.length; ct.push("Phân loại trở ngại: "+s+"/"+SORT.length); } }
+    if(BUOI===4 && typeof TALK!=="undefined"){ var t=0; TALK.forEach(function(x,i){ if(G("tk"+i)===x.c) t++; }); d+=t; m+=TALK.length; ct.push("Chọn lời tự nhủ: "+t+"/"+TALK.length); }
+    return m ? {diem:d, toi_da:m, chi_tiet:ct.join("; ")} : {diem:"", toi_da:"", chi_tiet:"Buổi này không có câu trắc nghiệm, người hướng dẫn chấm theo thang chấm"};
+  }catch(e){ return {diem:"", toi_da:"", chi_tiet:""}; }
+}
+function baiLam(){ try{ return exportText(BUOI); }catch(e){ return ""; } }
+function duLieu(){ try{ if(typeof st!=="undefined") return st; if(typeof state!=="undefined") return state["s"+BUOI]||{}; }catch(e){} return {}; }
+
+/* ---- chuyển trang (thử mở trong cùng tab, không được thì mở tab mới) ---- */
+function moTrang(url){
+  try{ window.top.location.href = url; return; }catch(e){}
+  try{ var w = window.open(url, "_blank", "noopener"); if(w) return; }catch(e){}
+  try{ window.location.href = url; }catch(e){}
+}
+
+
+/* ---- thanh điều hướng ---- */
+function navHTML(id){
+  var h = '<nav class="buoinav" id="'+id+'" aria-label="Chuyển trang">';
+  h += BUOI>1 ? '<a class="btn ghost" href="'+NAV.BUOI[BUOI-2]+'">← Buổi '+(BUOI-1)+'</a>' : '<span></span>';
+  h += '<a class="btn ghost" href="'+NAV.TRANG_CHU+'">⌂ Trang chủ</a>';
+  h += BUOI<8 ? '<a class="btn" href="'+NAV.BUOI[BUOI]+'">Buổi '+(BUOI+1)+' →</a>' : '<a class="btn" href="'+NAV.TRANG_CHU+'">Hoàn thành ✓</a>';
+  return h + '</nav>';
+}
+
+/* ---- khung nộp bài ---- */
+function nopHTML(){
+  var cfg = !!NAV.NOP_BAI_URL;
+  return '<div class="card nopbai" id="nopBai"><h3>Nộp bài cho người hướng dẫn</h3>'
+    + '<p>Sau khi làm xong phần thực hành, bạn bấm “Nộp bài” để gửi bài làm cho người hướng dẫn. Bài nộp chỉ ghi <b>mã số tham gia</b> của bạn, không ghi họ tên, và chỉ dùng cho mục đích nghiên cứu. Bạn có thể nộp lại nếu muốn sửa, bài nộp sau cùng sẽ được dùng.</p>'
+    + '<label class="fld"><span class="lbl">Mã số tham gia của bạn</span><span class="hint">Người hướng dẫn đã phát cho bạn ở buổi đầu, ví dụ: TN07</span><input type="text" id="nopMa" maxlength="12" value="'+esc2(ns.ma||"")+'" placeholder="Ví dụ: TN07" autocomplete="off" style="max-width:220px;text-transform:uppercase"></label>'
+    + '<label class="agreeNop"><input type="checkbox" id="nopDy"'+(ns.dy?" checked":"")+'> <span>Tôi đồng ý gửi bài làm buổi này (kèm mã số tham gia) cho người hướng dẫn để phục vụ nghiên cứu.</span></label>'
+    + '<div class="toolbar" style="margin-top:10px"><button type="button" class="btn" id="nopBtn"'+(cfg?"":" disabled")+'>Nộp bài buổi '+BUOI+'</button><span class="note" id="nopMsg">'+(cfg ? (ns.last ? "Bạn đã nộp lúc "+esc2(ns.last)+"." : "") : "Người hướng dẫn chưa gắn địa chỉ nộp bài.")+'</span></div></div>';
+}
+function injectStyle(){
+  if(document.getElementById("navNopCss")) return;
+  var s = document.createElement("style"); s.id = "navNopCss";
+  s.textContent = ".buoinav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 14px}.buoinav span:empty{flex:0 0 1px}.buoinav .btn{text-decoration:none;background:#2d3748!important;border:1px solid #2d3748!important;color:#fff!important;font-weight:700;letter-spacing:.2px}.buoinav .btn:hover{background:#1a202c!important;border-color:#1a202c!important}"
+    + ".nopbai{border:2px solid var(--pri)}.agreeNop{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;cursor:pointer}.agreeNop input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}#nopMsg.ok{color:#1d5c3c;font-weight:600}#nopMsg.err{color:#9b2c2c;font-weight:600}"
+    + "@media (max-width:640px){.buoinav .btn{padding:7px 10px;font-size:.86rem}}"
+    + "@media print{.buoinav,.nopbai{display:none!important}}";
+  document.head.appendChild(s);
+}
+function inject(){
+  injectStyle();
+  var top = document.querySelector(".hero, header.top"), foot = document.querySelector("#app footer");
+  if(top && !document.getElementById("navTop")) top.insertAdjacentHTML("afterend", navHTML("navTop"));
+  if(foot && !document.getElementById("nopBai")) foot.insertAdjacentHTML("beforebegin", nopHTML() + navHTML("navBottom"));
+}
+document.addEventListener("input", function(e){ if(e.target.id==="nopMa"){ ns.ma = e.target.value.trim().toUpperCase(); nsave(); } });
+document.addEventListener("change", function(e){ if(e.target.id==="nopDy"){ ns.dy = e.target.checked; nsave(); } });
+document.addEventListener("click", function(e){
+  if(!(e.target.closest && e.target.closest("#nopBtn"))) return;
+  var msg = document.getElementById("nopMsg"), btn = document.getElementById("nopBtn");
+  var ma = (document.getElementById("nopMa").value||"").trim().toUpperCase();
+  msg.className = "note";
+  if(!/^[A-Z]{1,4}\d{1,4}$/.test(ma)){ msg.className="note err"; msg.textContent = "Mã số tham gia chưa đúng dạng (ví dụ: TN07). Bạn kiểm tra lại nhé."; return; }
+  if(!document.getElementById("nopDy").checked){ msg.className="note err"; msg.textContent = "Bạn cần đánh dấu đồng ý trước khi nộp bài."; return; }
+  var sc = diemTuDong();
+  var payload = { ma: ma, buoi: BUOI, ten_buoi: TEN[BUOI-1], diem: sc.diem, toi_da: sc.toi_da, chi_tiet: sc.chi_tiet, bai_lam: baiLam(), du_lieu: duLieu(), gui_luc: new Date().toISOString() };
+  btn.disabled = true; msg.textContent = "Đang gửi…";
+  fetch(NAV.NOP_BAI_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
+    .then(function(){ ns.last = new Date().toLocaleString("vi-VN"); nsave(); msg.className="note ok"; msg.textContent = "Đã nộp bài lúc "+ns.last+"."+(sc.toi_da? " Phần trắc nghiệm: "+sc.diem+"/"+sc.toi_da+" câu đúng." : "")+" Cảm ơn bạn!"; })
+    .catch(function(){ msg.className="note err"; msg.textContent = "Chưa gửi được, có thể do mất mạng. Bạn thử lại sau ít phút, hoặc dùng nút “Sao chép bài của tôi” rồi gửi cho người hướng dẫn qua Zalo."; })
+    .then(function(){ btn.disabled = false; });
+});
+function start(){
+  inject();
+  var app = document.getElementById("app");
+  if(app && window.MutationObserver) new MutationObserver(function(){ if(!document.getElementById("navTop") || !document.getElementById("nopBai")) inject(); }).observe(app, {childList:true});
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+/*NAV_NOP_END*/
+</script>
+</body>
+</html>

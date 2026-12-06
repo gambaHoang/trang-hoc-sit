@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 4 – Niềm tin vào khả năng của bản thân</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1f2933; --muted:#5b6774; --line:#dde3ea;
+  --pri:#6b46c1; --pri-soft:#f0ebfa; --st:#6b46c1; --st-soft:#f0ebfa;
+  --c1:#4a6fa5; --c2:#b45a1e; --c3:#9b2c2c; --c4:#2f7d55; --c5:#6b46c1;
+  --warn:#fff6e0; --warn-line:#f0d58c; --ok:#2f7d55; --ok-soft:#e6f4ec; --no:#9b2c2c; --no-soft:#fbeaea;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.hero{background:var(--st);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:600}
+.hero h1{margin:8px 0 6px;font-size:1.5rem;line-height:1.3}
+.hero ul{margin:6px 0 0;padding-left:20px}
+.timeline{display:grid;grid-template-columns:minmax(118px,5fr) 15fr 20fr minmax(118px,5fr);gap:4px;margin-top:14px}
+.timeline a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.18);border-radius:8px;padding:6px 8px;font-size:.78rem;line-height:1.25;overflow:hidden}
+.timeline a b{display:block;font-size:.85rem}
+.part-h{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.part-h .pn{flex:0 0 auto;background:var(--st);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.85rem}
+.part-h h2{margin:0;font-size:1.25rem;line-height:1.3}
+.part-h .min{margin-left:auto;color:var(--muted);font-size:.85rem;white-space:nowrap}
+h3{margin:0 0 10px;font-size:1.08rem}
+p{margin:0 0 10px}
+.lead{font-size:1.02rem}
+.def{border-left:5px solid var(--st);background:var(--st-soft);border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:1.02rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.compare div{border-radius:10px;padding:10px 12px;font-size:.94rem}
+.compare .a{background:var(--no-soft);border:1px solid #f0c6c6}
+.compare .b{background:var(--ok-soft);border:1px solid #b9dfc6}
+.compare b{display:block}
+.fld{display:block;margin:0 0 12px}
+.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.hint{display:block;color:var(--muted);font-size:.85rem;margin:-2px 0 6px}
+input[type=text],input[type=time],select,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.btn{font:inherit;font-size:.92rem;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:#fff;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--pri)}
+.btn.sm{padding:5px 11px;font-size:.85rem}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+.agree b{display:block}
+.agree small{color:var(--muted)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.quiz .q p{margin:0 0 8px}
+.quiz .opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz .fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.quiz .fb.ok{background:var(--ok-soft);color:#1d4d33}
+.quiz .fb.no{background:var(--no-soft);color:#7a2121}
+.quiz .score{font-weight:700;color:var(--pri)}
+.feel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.feel span{background:#f1f3f5;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.diagram{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.diagram g.node{cursor:pointer;transition:opacity .25s}
+.diagram.focus g.node{opacity:.28}
+.diagram.focus g.node.on{opacity:1}
+.flow{display:none;list-style:none;margin:0;padding:0}
+.flow li{color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;transition:opacity .25s}
+.flow li.arr{background:none;color:var(--muted);text-align:center;padding:1px 0;cursor:default}
+.flow.focus li.node{opacity:.35}
+.flow.focus li.node.on{opacity:1}
+.stepper{border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.stepper .sh{font-weight:700;margin-bottom:4px}
+.stepper .nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.story{background:#fbfaf7;border:1px solid #ece6d8;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.story p:last-child{margin-bottom:0}
+.reveal{margin:0 0 10px}
+.reveal .ans{display:none;background:var(--pri-soft);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.93rem}
+.reveal.open .ans{display:block}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.types b{display:block}
+.types small{display:block;color:var(--pri);font-weight:600;margin-top:4px}
+fieldset.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;margin:0 0 14px}
+fieldset.item legend{font-weight:700;font-size:.92rem;color:var(--st);padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{font:inherit;font-size:.88rem;border:1px solid #c9d2dc;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button.on{background:var(--st);border-color:var(--st);color:#fff}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;cursor:pointer;font-size:.95rem}
+.checks input{width:17px;height:17px;margin-top:4px;flex:0 0 auto}
+.summary{background:var(--st-soft);border-radius:12px;padding:14px 16px}
+.summary p:last-child{margin-bottom:0}
+.pair{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px}
+.pair ol{margin:6px 0 0;padding-left:20px}
+.keys{display:grid;gap:8px;margin-bottom:12px}
+.keys div{border-left:4px solid var(--st);background:var(--st-soft);border-radius:8px;padding:8px 12px}
+.diary{border:1px dashed #b7c3cf;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:.93rem}
+.diary table{width:100%;border-collapse:collapse;margin-top:6px}
+.diary td{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top}
+.diary td:first-child{color:var(--muted);width:55%}
+.hw ul{margin:0 0 10px;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.off{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .note{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.exportbox textarea{min-height:220px;font-size:.85rem;margin-top:10px}
+.gv{background:#fffbe8;border:1px solid #e9d27a;border-left:6px solid #d4a514;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:.93rem}
+.gv .gh{font-weight:700;color:#7a5b00;margin-bottom:4px}
+.gv ul{margin:4px 0 0;padding-left:20px}
+.gv q{font-style:italic}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:8px 0 20px}
+@media (max-width:640px){
+  .wrap{padding:10px}
+  .card{padding:14px}
+  .hero{padding:16px}
+  .hero h1{font-size:1.3rem}
+  .timeline{grid-template-columns:1fr 1fr}
+  .compare,.types{grid-template-columns:1fr}
+  .diagram{display:none}
+  .flow{display:block}
+  .part-h h2{font-size:1.1rem}
+}
+@media print{
+  .toolbar,.links,.stepper .nav,.timeline,.chips button:not(.on){display:none!important}
+  body{background:#fff}
+  .card{break-inside:avoid}
+}
+.qa4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa4 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qa4 b{display:block;color:var(--st)}
+.crit{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.crit div{background:var(--st-soft);border-radius:12px;padding:10px;text-align:center}
+.crit .L{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;background:var(--st);color:#fff;font-weight:700}
+.crit b{display:block;font-size:.95rem}
+.crit small{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:2px}
+.pairs{display:grid;gap:8px}
+.pairs .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs .row div{border-radius:10px;padding:8px 12px;font-size:.94rem}
+.pairs .x{background:var(--no-soft);border:1px solid #f0c6c6}
+.pairs .v{background:var(--ok-soft);border:1px solid #b9dfc6}
+.pairs small{display:block;font-weight:700;font-size:.78rem;opacity:.8}
+.fix .opt{display:block;width:100%;text-align:left;font:inherit;font-size:.93rem;border:1px solid #c9d2dc;background:#fff;border-radius:10px;padding:8px 12px;margin:0 0 6px;cursor:pointer;color:var(--ink)}
+.fix .opt.sel{border-color:var(--st);background:var(--st-soft)}
+.ex-steps{counter-reset:e;list-style:none;margin:0;padding:0}
+.ex-steps li{counter-increment:e;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;border-bottom:1px dashed var(--line);padding:6px 0;font-size:.94rem}
+.ex-steps li::before{content:counter(e);display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--st-soft);color:var(--st);font-weight:700;font-size:.85rem}
+.ex-steps li span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.meter{display:flex;align-items:center;gap:10px;margin:4px 0 4px}
+.meter .bar{flex:1;height:12px;background:#eef1f4;border-radius:99px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--st);width:0;transition:width .3s}
+.meter b{min-width:44px;text-align:right}
+.miss{font-size:.88rem;color:#7a5b00;background:var(--warn);border-radius:8px;padding:6px 10px;margin:4px 0 10px}
+.srow{display:grid;grid-template-columns:28px 1fr 84px 150px 70px 34px;gap:6px;align-items:center;margin-bottom:8px}
+.srow .no{font-weight:700;color:var(--st);text-align:center}
+.srow.head{font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.srow input[type=number],.srow input[type=date]{width:100%;font:inherit;font-size:.92rem;border:1px solid #c9d2dc;border-radius:8px;padding:7px 8px}
+.srow input.big{border-color:#e0a84a;background:#fffaf0}
+.sdone{display:flex;align-items:center;gap:4px;font-size:.85rem;cursor:pointer}
+.sdone input{width:18px;height:18px}
+.xbtn{border:none;background:#f1f3f5;border-radius:8px;height:34px;cursor:pointer;color:var(--muted);font-size:1rem}
+.calc{background:var(--st-soft);border-radius:10px;padding:10px 12px;font-size:.93rem;margin:6px 0 12px}
+.calc p{margin:0 0 4px}.calc p:last-child{margin:0}
+.goalcard{border:2px solid var(--st);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,var(--st-soft),#fff 60%)}
+.goalcard .gt{font-size:.8rem;font-weight:700;color:var(--st);letter-spacing:.3px;text-transform:uppercase}
+.goalcard .gg{font-size:1.15rem;font-weight:700;margin:4px 0 10px;line-height:1.4}
+.goalcard .first{background:var(--st);color:#fff;border-radius:10px;padding:8px 12px;margin:8px 0}
+.goalcard ol{margin:6px 0 0;padding-left:22px;font-size:.94rem}
+.goalcard .done{text-decoration:line-through;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+input[type=date]{width:100%;font:inherit;font-size:.95rem;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+@media (max-width:640px){
+  .qa4,.pairs .row,.row2,.row3{grid-template-columns:1fr}
+  .crit{grid-template-columns:1fr 1fr}
+  .srow{grid-template-columns:28px 1fr 1fr;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .srow .stext{grid-column:2 / span 2}
+  .srow .smin{grid-column:2}
+  .srow .sdate{grid-column:3}
+  .srow .sdone{grid-column:2}
+  .srow .xbtn{grid-column:3;justify-self:end;width:44px}
+  .srow.head{display:none}
+}
+.cues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cues div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cues b{display:block;color:var(--st)}
+.cues em{display:block;font-style:normal;background:var(--st-soft);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:.92rem}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.05rem;margin:4px 0 12px}
+.formula span{border-radius:10px;padding:8px 14px;font-weight:700}
+.formula .f1{background:var(--st);color:#fff}
+.formula .f2{background:var(--c2);color:#fff}
+.formula i{font-style:normal;color:var(--muted)}
+.vs .opt2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs .pick{font:inherit;font-size:.93rem;text-align:left;border:1px solid #c9d2dc;background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.vs .pick.sel{border-color:var(--st);background:var(--st-soft)}
+.sort .it{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;border-bottom:1px dashed var(--line);padding:7px 0}
+.sort .it .r{font-size:.85rem;margin-left:6px}
+.woop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.woop div{border-radius:12px;padding:10px 12px;color:#fff}
+.woop b{display:block;font-size:1rem}
+.woop span{font-size:.88rem;opacity:.95}
+.plan{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.plan .ph{font-weight:700;color:var(--st);margin-bottom:6px}
+.plan .cue{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.plan .cue button{font:inherit;font-size:.85rem;border:1px solid #c9d2dc;background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--ink)}
+.plan .cue button.on{background:var(--st);border-color:var(--st);color:#fff}
+.ifrow{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.ifrow b{color:var(--st);text-align:right}
+.sentence{background:#f1f5f9;border-radius:10px;padding:10px 12px;font-size:.98rem;color:var(--muted);margin:4px 0 8px}
+.sentence.ok{background:var(--ok-soft);color:#1d4d33;font-weight:600}
+.minichk{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem}
+.minichk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.minichk input{width:16px;height:16px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.sugg button{font:inherit;font-size:.86rem;border:1px dashed var(--st);background:#fff;color:var(--st);border-radius:999px;padding:4px 11px;cursor:pointer}
+.tally{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.tally .tt{font-size:.93rem}
+.tally .ctr{display:flex;align-items:center;gap:6px}
+.tally .ctr b{min-width:26px;text-align:center;font-size:1.1rem}
+.tally .ctr button{width:34px;height:34px;border-radius:50%;border:1px solid var(--st);background:#fff;color:var(--st);font-size:1.1rem;cursor:pointer}
+.tally .ctr small{color:var(--muted);font-size:.78rem}
+.plancard{border:2px solid var(--st);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,var(--st-soft),#fff 60%)}
+.plancard .gt{font-size:.8rem;font-weight:700;color:var(--st);letter-spacing:.3px;text-transform:uppercase}
+.plancard .gg{font-weight:700;margin:4px 0 8px}
+.plancard .ln{background:#fff;border:1px solid var(--line);border-left:5px solid var(--st);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.96rem}
+.plancard .ln.cope{border-left-color:var(--c2)}
+@media (max-width:640px){
+  .cues,.woop,.vs .opt2{grid-template-columns:1fr}
+  .woop{grid-template-columns:1fr 1fr}
+  .ifrow{grid-template-columns:40px 1fr}
+  .sort .it{grid-template-columns:1fr 1fr}
+  .sort .it > span:first-child{grid-column:1 / span 2}
+}
+.fb{margin-top:8px;border-radius:8px;padding:8px 12px;font-size:.93rem}
+.fb.ok{background:var(--ok-soft);color:#1d4d33}
+.fb.no{background:var(--no-soft);color:#7a2121}
+.sim{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+.sim .sl{margin-bottom:10px}
+.sim .sl label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem}
+.sim .sl label output{color:var(--st)}
+.sim .sl small{display:block;color:var(--muted);font-size:.8rem}
+.sim input[type=range]{width:100%}
+.gauge{text-align:center}
+.gauge svg{width:100%;max-width:260px;height:auto}
+.gauge .lv{font-weight:700;font-size:1.05rem;margin-top:4px}
+.gauge p{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vals div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.vals b{display:block;color:var(--st)}
+.vals small{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}
+.src{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.src div{border-radius:12px;padding:10px 12px;background:var(--st-soft)}
+.src b{display:block}
+.src .star{color:#b7791f;font-weight:700;font-size:.8rem}
+.stairs{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.stairs .stp{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.stairs .blk{background:var(--st);color:#fff;border-radius:8px 8px 0 0;padding:6px 8px;font-size:.85rem;font-weight:700}
+.stairs input{margin-top:6px}
+.formula2{background:var(--st-soft);border-radius:10px;padding:10px 12px;font-size:.95rem;margin:6px 0 12px}
+.mcard{border:2px solid var(--st);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,var(--st-soft),#fff 60%)}
+.mcard .gt{font-size:.8rem;font-weight:700;color:var(--st);letter-spacing:.3px;text-transform:uppercase}
+.mcard .ln{background:#fff;border:1px solid var(--line);border-left:5px solid var(--st);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.96rem}
+.mcard .ln small{display:block;color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase}
+.cmp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.cmp b{font-size:1.4rem;color:var(--st)}
+@media (max-width:640px){
+  .sim,.src{grid-template-columns:1fr}
+  .vals{grid-template-columns:1fr 1fr}
+  .stairs{flex-direction:column;align-items:stretch}
+  .stairs .stp{margin-left:0!important}
+}
+.range{display:flex;align-items:center;gap:10px}
+.range input{flex:1}
+.range output{min-width:34px;text-align:center;font-weight:700;background:var(--st-soft);color:var(--st);border-radius:8px;padding:2px 6px}
+.fld input[type=number]{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:1px solid #c9d2dc;border-radius:8px;padding:8px 10px}
+.breath{text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 10px;background:#f8fafb}
+.breath .ball{width:110px;height:110px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd3c7,#2f7d55);transform:scale(.55)}
+.breath .bt{font-weight:700;margin-bottom:8px;min-height:1.6em}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ======================= CẤU HÌNH – CHỈ CẦN SỬA PHẦN NÀY ======================= */
+var CONFIG = {
+  NHAT_KY_URL: "",          // liên kết Google Biểu mẫu "Nhật ký học tập"
+  DANH_GIA_URL: "",         // liên kết Google Biểu mẫu "Phiếu đánh giá cuối buổi"
+  TRANG_CHU_URL: "./",        // liên kết trang chủ Google Sites
+  CACH_MO_LIEN_KET: "_self"  // nếu nút quay về trang chủ không hoạt động, đổi thành "_blank"
+};
+/* ================================================================================ */
+
+var GV = null;
+
+var VALS = [
+  {h:"Hứng thú", p:"Bản thân việc học có gì thú vị?", e:"Thống kê giúp mình “đọc vị” các con số trên báo."},
+  {h:"Hữu ích", p:"Giúp gì cho mục tiêu sau này?", e:"Cần cho đề án tốt nghiệp và công việc phân tích nhân sự."},
+  {h:"Ý nghĩa với bản thân", p:"Có hợp với con người mình muốn trở thành?", e:"Mình muốn là người làm việc có căn cứ, không cảm tính."},
+  {h:"Cái giá phải trả", p:"Điều gì làm việc này nặng nề? Có giảm được không?", e:"Bài tập dài và khó → chia nhỏ, học cùng bạn."}
+];
+var SRC = [
+  {h:"Trải nghiệm thành công của chính mình", p:"Những lần bạn đã làm được việc khó. Đây là nguồn mạnh nhất.", s:true},
+  {h:"Thấy người giống mình làm được", p:"Một bạn cùng hoàn cảnh làm được, thì mình cũng có thể."},
+  {h:"Lời động viên đáng tin", p:"Từ người hiểu bạn, dựa trên bằng chứng cụ thể."},
+  {h:"Hiểu đúng cảm giác cơ thể", p:"Tim đập nhanh, hồi hộp trước giờ thi không có nghĩa là bạn sẽ làm không được. Đó là cơ thể đang chuẩn bị sẵn sàng."}
+];
+var TALK = [
+  {a:"Mình dốt Thống kê lắm, học cũng vậy thôi.", b:"Thống kê khó với mình, nhưng tuần trước mình đã làm được 3 bài dạng này.", c:"b", fb:"Câu B thừa nhận khó khăn nhưng dựa vào bằng chứng thành công thật, nên đáng tin hơn."},
+  {a:"Bài này mình làm được 2 phần rồi, phần còn lại chia nhỏ ra là xong.", b:"Mình phải làm thật hoàn hảo, không thì thôi.", c:"a", fb:"Câu A nhìn vào tiến độ đã có và có hướng làm tiếp. Câu B đặt chuẩn hoàn hảo, tự tạo áp lực rất lớn cho chính mình."},
+  {a:"Mình giỏi nhất lớp, chắc chắn sẽ được 10.", b:"Mình đã chuẩn bị 3 buổi, mình có thể làm tốt phần lớn đề.", c:"b", fb:"Tự tin không có nghĩa là nói quá. Câu B thực tế và dựa trên sự chuẩn bị, nên bền vững hơn."},
+  {a:"Hồi hộp quá, chắc mình không làm được rồi.", b:"Hồi hộp là cơ thể đang sẵn sàng. Mình bắt đầu từ câu dễ nhất.", c:"b", fb:"Câu B hiểu đúng cảm giác cơ thể và chuyển thành hành động nhỏ ngay."}
+];
+var LEVEL = ["— Chọn —","0","1","2","3","4","5","6","7","8","9","10"];
+var HELPERS = ["Chia nhỏ việc","Có bạn cùng làm","Đặt hạn rõ ràng","Hỏi người khác giúp","Kiên trì làm đều","Chuẩn bị từ sớm","Có lý do mạnh để làm"];
+
+/* ---------- lưu trên máy người học ---------- */
+var KEY="tdc-ct-buoi4-v1", st={};
+try{ st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ st={}; }
+var tmr; function save(){ clearTimeout(tmr); tmr=setTimeout(function(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} },250); }
+function g(k,d){ return st[k]===undefined ? (d===undefined?"":d) : st[k]; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function gvBox(key,title){ if(typeof GV==="undefined"||!GV||!GV[key]) return ""; var x=GV[key]; return '<div class="gv"><div class="gh">Ghi chú cho người hướng dẫn · '+title+' · '+x.time+'</div><ul>'+x.items.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>'; }
+function partH(n,t,m,id){ return '<div class="part-h" id="'+id+'"><span class="pn">Phần '+n+'</span><h2>'+t+'</h2><span class="min">'+m+' phút</span></div>'; }
+function text(k,l,ph,hint){ return '<label class="fld"><span class="lbl">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<input type="text" data-k="'+k+'" value="'+esc(g(k))+'" placeholder="'+esc(ph||"")+'"></label>'; }
+function area(k,l,ph,hint){ return '<label class="fld"><span class="lbl">'+l+'</span>'+(hint?'<span class="hint">'+hint+'</span>':'')+'<textarea data-k="'+k+'" placeholder="'+esc(ph||"")+'">'+esc(g(k))+'</textarea></label>'; }
+function chips(k,opts){ var s=g(k,[]); return '<div class="chips" data-chips="'+k+'">'+opts.map(function(o){ var on=s.indexOf(o)>=0; return '<button type="button" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+esc(o)+'</button>'; }).join("")+'</div>'; }
+function range(k,l,def){ var v=g(k,def); return '<div class="fld"><span class="lbl">'+l+'</span><div class="range"><span>0</span><input type="range" min="0" max="10" step="1" data-k="'+k+'" value="'+v+'" aria-label="'+esc(l)+'"><span>10</span><output data-o="'+k+'">'+v+'</output></div></div>'; }
+
+/* ---------- cán cân căng thẳng (minh họa) ---------- */
+function simVal(){ var Dm=+g("sD",6), E=+g("sE",5), Su=+g("sS",5), V=+g("sV",5); var Rs=0.5*E+0.3*Su+0.2*V; return Math.max(0,Math.min(100,100*(Dm+1)/(Dm+1.4*Rs+2))); }
+function gaugeSVG(p){
+  var a=Math.PI*(1-p/100), x=130+100*Math.cos(a), y=130-100*Math.sin(a);
+  var col = p<35?"#2f7d55":p<50?"#b7791f":p<65?"#b45a1e":"#9b2c2c";
+  return '<svg viewBox="0 0 260 150" role="img" aria-label="Mức căng thẳng '+Math.round(p)+' trên 100"><path d="M30 130 A100 100 0 0 1 230 130" fill="none" stroke="#eef1f4" stroke-width="22" stroke-linecap="round"/>'
+    +'<path d="M30 130 A100 100 0 0 1 '+x.toFixed(1)+' '+y.toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="22" stroke-linecap="round"/>'
+    +'<text x="130" y="122" text-anchor="middle" font-size="34" font-weight="700" fill="'+col+'" font-family="system-ui,Segoe UI,Arial,sans-serif">'+Math.round(p)+'</text></svg>';
+}
+function updSim(){
+  var el=document.getElementById("gauge"); if(!el) return; var p=simVal();
+  var lv = p<35?"Trong tầm kiểm soát: dễ thấy như một thử thách":p<50?"Có áp lực nhưng xoay xở được":p<65?"Khá căng thẳng":"Dễ thấy như mối đe dọa, quá tải";
+  var tip=[], Dm=+g("sD",6), E=+g("sE",5), Su=+g("sS",5), V=+g("sV",5);
+  if(E<6) tip.push("tăng niềm tin bằng một thành công nhỏ (phần thực hành hôm nay)");
+  if(Su<5) tip.push("tìm người hỗ trợ: bạn học, thầy cô, người thân");
+  if(V<6) tip.push("tìm ý nghĩa của việc này với mình");
+  if(Dm>7) tip.push("chia nhỏ để yêu cầu bớt nặng (buổi 2)");
+  el.innerHTML=gaugeSVG(p)+'<div class="lv">'+lv+'</div><p>'+(tip.length?"Cách làm cán cân nghiêng lại: "+tip.join("; ")+".":"Khả năng xoay xở đang tương xứng với yêu cầu. Bạn hoàn toàn có thể làm được.")+'</p>';
+}
+function simSlider(k,l,min,max,def,unit,hint){ var v=g(k,def); return '<div class="sl"><label>'+l+' <output data-o="'+k+'">'+v+(unit||"")+'</output></label><input type="range" min="'+min+'" max="'+max+'" step="1" data-k="'+k+'" data-u="'+(unit||"")+'" value="'+v+'" aria-label="'+esc(l)+'"><small>'+hint+'</small></div>'; }
+
+/* ---------- tự động ---------- */
+function updRev(){ var el=document.getElementById("rev"); if(!el) return; var y=parseFloat(g("ry")), n=parseFloat(g("rn"));
+  if(y>=0 && (y+n)>0){ var p=Math.round(y/(y+(isNaN(n)?0:n))*100); el.innerHTML='Bạn đã làm theo kế hoạch <b>'+p+'%</b> số lần tín hiệu xuất hiện. '+(p>=50?'Rất tốt!':'Không sao. Hôm nay mình tìm thêm một nguồn lực khác: niềm tin vào chính mình.'); }
+  else el.innerHTML='<span style="color:var(--muted)">Điền số liệu từ bộ đếm ở buổi 3.</span>'; }
+function updValue(){ var el=document.getElementById("vsent"); if(!el) return; var s=String(g("subj")).trim(), u=String(g("vuse")).trim(), m=String(g("vme")).trim(), f=String(g("vfun")).trim();
+  if(!s||!(u||m||f)){ el.innerHTML='<span style="color:var(--muted)">Câu động lực của bạn sẽ hiện ở đây.</span>'; return; }
+  var t="Mình học "+s; var parts=[]; if(u) parts.push("vì nó giúp mình "+u); if(m) parts.push("vì mình muốn trở thành "+m); t+=" "+parts.join(", và ")+(parts.length?"":""); if(f) t+=(parts.length?". ":" vì ")+"Điều thú vị nhất là: "+f; el.innerHTML='<b>Câu động lực của tôi:</b> '+esc(t.replace(/\s+$/,""))+(t.slice(-1)==="."?"":"."); }
+function updWins(){ var el=document.getElementById("wform"); if(!el) return; var c={}; for(var i=0;i<3;i++) g("w"+i+"h",[]).forEach(function(x){ c[x]=(c[x]||0)+1; });
+  var top=Object.keys(c).sort(function(a,b){ return c[b]-c[a]; }).slice(0,3);
+  el.innerHTML = top.length ? '<b>Công thức thành công của tôi:</b> '+top.map(function(x){ return x.toLowerCase(); }).join(" + ")+'. Bạn đã từng làm được việc khó nhờ những điều này, và bạn có thể dùng lại chúng.' : '<span style="color:var(--muted)">Chọn điều đã giúp bạn ở mỗi lần thành công, trang sẽ tìm ra “công thức” của riêng bạn.</span>'; }
+function updTalk(){ var d=0,r=0; TALK.forEach(function(t,i){ var a=g("tk"+i); if(a){ d++; if(a===t.c) r++; } }); var el=document.getElementById("tkscore"); if(el) el.textContent = d===TALK.length ? "Bạn chọn đúng "+r+"/"+TALK.length+" cặp." : ""; }
+function updCmp(){ var el=document.getElementById("cmp"); if(!el) return; var a=g("conf"), b=g("conf2"); if(a===""||b===""){ el.innerHTML='<span style="color:var(--muted)">Sau khi làm xong việc nhỏ, kéo thanh trên để chấm lại mức tự tin.</span>'; return; }
+  var d=+b-(+a); el.innerHTML='Trước: <b>'+a+'</b> → Sau: <b>'+b+'</b> <span>'+(d>0?'Tăng '+d+' điểm. Đây là bằng chứng mới cho “kho thành tích” của bạn!':d===0?'Giữ nguyên. Thử thêm một bậc nhỏ nữa nhé.':'Giảm '+(-d)+' điểm. Không sao, hãy xem bậc tiếp theo có cần nhỏ hơn không.')+'</span>'; }
+function updCard(){ var el=document.getElementById("mcard"); if(!el) return; var L=[];
+  var v=document.getElementById("vsent"); var vs=v&&v.textContent.indexOf("Câu động lực của tôi:")===0 ? v.textContent.replace("Câu động lực của tôi:","").trim() : "";
+  if(vs) L.push(["Vì sao tôi học",vs]);
+  var w=document.getElementById("wform"); if(w&&w.textContent.indexOf("Công thức thành công của tôi:")===0) L.push(["Công thức thành công",w.textContent.split(":")[1].split(".")[0].trim()]);
+  if(String(g("plus1")).trim()) L.push(["Việc nhỏ +1 điểm",g("plus1")+(g("plus1when")?" · "+g("plus1when"):"")]);
+  if(String(g("talknew")).trim()) L.push(["Lời tự nhủ",g("talknew")]);
+  el.innerHTML='<div class="gt">Thẻ niềm tin của tôi</div>'+(L.length?L.map(function(x){ return '<div class="ln"><small>'+x[0]+'</small>'+esc(x[1])+'</div>'; }).join(""):'<p style="color:var(--muted);margin:6px 0 0">Thẻ sẽ tự hiện khi bạn làm phần thực hành.</p>'); }
+
+/* ---------- thở chậm: 6 vòng (khoảng 1 phút) ---------- */
+var brT=null;
+function brStop(msg){ if(brT){ clearTimeout(brT); brT=null; } var b=document.getElementById("bball"), t=document.getElementById("btext"); if(b){ b.style.transition="transform .6s ease"; b.style.transform="scale(.55)"; } if(t) t.textContent=msg||"Bấm “Bắt đầu” và thở theo vòng tròn"; }
+function brGo(){ brStop(); var n=0, b=document.getElementById("bball"), t=document.getElementById("btext");
+  (function cycle(){ if(n>=6){ brStop("Xong rồi. Mình bắt đầu buổi học nhé."); return; }
+    n++; b.style.transition="transform 4s ease-in-out"; b.style.transform="scale(1)"; t.textContent="Hít vào… (vòng "+n+"/6)";
+    brT=setTimeout(function(){ b.style.transition="transform 6s ease-in-out"; b.style.transform="scale(.55)"; t.textContent="Thở ra… thật chậm"; brT=setTimeout(cycle,6000); },4000); })(); }
+
+function render(){
+  var h='';
+  h+='<div class="hero"><span class="badge">Buổi 4 / 8 · Giai đoạn 2 · Tiếp thu và luyện tập kỹ năng · Học trực tiếp</span><h1>Niềm tin vào khả năng của bản thân</h1><div>Sau buổi này, bạn sẽ:</div><ul><li>Hiểu vì sao nghi ngờ khả năng của mình làm việc học trở nên căng thẳng hơn.</li><li>Tìm ra ý nghĩa của một nhiệm vụ học tập với chính mình, để nhìn nó như một thử thách thay vì mối đe dọa.</li><li>Nhận ra bằng chứng cho thấy bạn có khả năng, và tạo thêm một thành công nhỏ.</li></ul>'
+    +'<div class="timeline"><a href="#p1"><b>Phần 1</b>Nhìn lại · 5′</a><a href="#p2"><b>Phần 2</b>Nguồn lực bên trong · 15′</a><a href="#p3"><b>Phần 3</b>Thực hành · 20′</a><a href="#p4"><b>Phần 4</b>Tổng kết · 5′</a></div></div>';
+  if(typeof GV!=="undefined"&&GV) h+='<div class="gv"><div class="gh">Bản dành cho người hướng dẫn · Chuẩn bị trước buổi học</div><ul>'+GV.prep.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>';
+
+  /* Phần 1 */
+  h+=partH(1,"Nhìn lại kế hoạch “Nếu… thì…”",5,"p1")+gvBox("p1","Phần 1");
+  h+='<div class="card"><h3>Một phút thở chậm</h3><p style="margin:0 0 6px">Cả lớp cùng thở chậm 1 phút: hít vào 4 nhịp, thở ra 6 nhịp.</p><div class="breath"><div class="ball" id="bball"></div><div class="bt" id="btext">Bấm “Bắt đầu” và thở theo vòng tròn</div><div class="toolbar" style="justify-content:center"><button type="button" class="btn" data-br="go">Bắt đầu 1 phút</button><button type="button" class="btn ghost" data-br="stop">Dừng</button></div></div></div>';
+  h+='<div class="card"><p>Mở bộ đếm ở trang buổi 3 và điền lại vài con số.</p><div class="row2"><label class="fld"><span class="lbl">Số lần làm theo kế hoạch</span><input type="number" min="0" data-k="ry" value="'+esc(g("ry"))+'" placeholder="Ví dụ: 4"></label><label class="fld"><span class="lbl">Số lần chưa làm được</span><input type="number" min="0" data-k="rn" value="'+esc(g("rn"))+'" placeholder="Ví dụ: 2"></label></div><p class="calc" id="rev"></p>'
+    +'<label class="fld"><span class="lbl">Mức căng thẳng trung bình mấy ngày qua (0–10)</span><select data-k="rlv" style="max-width:220px">'+LEVEL.map(function(o){ var v=o.charAt(0)==="—"?"":o; return '<option value="'+v+'"'+(g("rlv")===v&&v!==""?" selected":"")+'>'+o+'</option>'; }).join("")+'</select></label>'
+    +text("rbest","Kế hoạch nào chạy tốt nhất? Những ngày có kế hoạch rõ, bạn thấy thế nào?","Ví dụ: “Nếu tắm xong 20h30…”, tín hiệu rõ nên mình đỡ lo hơn")+'</div>';
+
+  /* Phần 2 */
+  h+=partH(2,"Niềm tin: nguồn lực bên trong",15,"p2")+gvBox("p2","Phần 2");
+  h+='<div class="card"><h3>2.1. Cán cân căng thẳng</h3><p>Ở buổi 1, ta đã thấy căng thẳng xuất hiện khi <b>yêu cầu</b> của việc học lớn hơn <b>khả năng xoay xở</b>. Khả năng xoay xở không chỉ là thời gian hay kỹ năng, mà còn là <b>niềm tin mình làm được</b>, <b>ý nghĩa</b> của việc học với mình, và <b>sự hỗ trợ</b> xung quanh. Cùng một bài thi, người tin mình làm được thấy đó là <b>thử thách</b>; người nghi ngờ bản thân thấy đó là <b>mối đe dọa</b>. Hãy kéo thử các thanh dưới đây.</p><div class="sim"><div>'
+    +simSlider("sD","Yêu cầu của việc học (khối lượng, độ khó)",0,10,6,"","Yêu cầu càng lớn, cán cân càng nặng.")
+    +simSlider("sE","Niềm tin mình làm được",0,10,5,"","Nguồn lực mạnh nhất để cân lại.")
+    +simSlider("sS","Sự hỗ trợ (bạn học, thầy cô, người thân)",0,10,5,"","Có người cùng gánh, việc nhẹ đi.")
+    +simSlider("sV","Ý nghĩa của việc này với mình",0,10,5,"","Thấy ý nghĩa, áp lực dễ thành thử thách.")
+    +'</div><div class="gauge" id="gauge"></div></div><p style="margin:10px 0 0">Thử giữ nguyên thanh yêu cầu, rồi kéo niềm tin và sự hỗ trợ lên: kim hạ xuống. <b>Không thể làm yêu cầu nhỏ đi nhiều, nhưng có thể làm khả năng xoay xở lớn lên.</b></p><p class="hint" style="margin:6px 0 0">Đây là mô hình minh họa để dễ hình dung, không phải bài đo lường.</p></div>';
+  h+='<div class="card"><h3>2.2. Đòn bẩy thứ nhất: Tìm giá trị của việc học</h3><p>Một việc học có thể có giá trị theo nhiều cách. Không cần đủ cả bốn, chỉ cần tìm ra một là đã đủ khác biệt. Khi thấy việc học có ý nghĩa với mình, ta dễ nhìn áp lực như một thử thách đáng vượt qua.</p><div class="vals">'+VALS.map(function(v){ return '<div><b>'+v.h+'</b>'+v.p+'<small>Ví dụ: '+v.e+'</small></div>'; }).join("")+'</div></div>';
+  h+='<div class="card"><h3>2.3. Đòn bẩy thứ hai: Niềm tin vào khả năng của bản thân</h3><p>Niềm tin không đến từ việc tự nhủ “mình giỏi”. Nó đến từ 4 nguồn:</p><div class="src">'+SRC.map(function(s){ return '<div>'+(s.s?'<span class="star">★ Mạnh nhất</span>':'')+'<b>'+s.h+'</b>'+s.p+'</div>'; }).join("")+'</div></div>';
+  h+='<div class="card vs"><h3>2.4. Thử tài: Lời tự nhủ nào giúp bạn hơn?</h3>'
+    +TALK.map(function(t,i){ var a=g("tk"+i), fb=a?'<div class="fb '+(a===t.c?"ok":"no")+'">'+(a===t.c?"✓ Chính xác. ":"✗ Chưa đúng. ")+t.fb+'</div>':'';
+      return '<div class="q" data-tk="'+i+'" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px"><div class="opt2"><button type="button" class="pick'+(a==="a"?" sel":"")+'" data-p="a">“'+t.a+'”</button><button type="button" class="pick'+(a==="b"?" sel":"")+'" data-p="b">“'+t.b+'”</button></div><div class="fbw">'+fb+'</div></div>'; }).join("")
+    +'<p id="tkscore" style="font-weight:700;color:var(--pri)"></p></div>';
+  h+='<div class="card"><h3>2.5. Sức mạnh của thành công nhỏ</h3><p>Mỗi lần hoàn thành một việc nhỏ, bạn có thêm một bằng chứng rằng “mình làm được”. Niềm tin lớn lên từng bậc, giống như leo cầu thang: <b>bắt đầu từ bậc thấp nhất</b>, không cần nhảy lên ngay bậc cao.</p><div class="story"><p style="margin:0">Minh từng nghĩ mình “không có khiếu viết”. Minh bắt đầu bằng việc nhỏ nhất: mỗi tối viết 3 câu cho tiểu luận. Sau 4 tối, Minh có 1 trang. Minh nhận ra: “Hóa ra mình viết được, chỉ là trước giờ mình đòi viết một lần cho xong.” Từ đó, mỗi lần nghĩ đến bài tiểu luận, Minh không còn thấy nặng đầu như trước.</p></div></div>';
+
+  /* Phần 3 */
+  h+=partH(3,"Thực hành: Niềm tin của tôi",20,"p3")+gvBox("p3","Phần 3");
+  h+='<div class="card"><h3>Bước A. Chọn một việc học làm bạn lo lắng</h3>'+text("subj","Môn học hoặc nhiệm vụ làm tôi lo, nghi ngờ khả năng của mình","Ví dụ: môn Thống kê trong khoa học xã hội")+'</div>';
+  h+='<div class="card"><h3>Bước B. Tìm giá trị</h3>'+text("vuse","Việc này giúp gì cho mục tiêu của tôi trong 1–2 năm tới?","Ví dụ: làm được đề án tốt nghiệp, xin việc vị trí phân tích dữ liệu")+text("vme","Nó liên quan thế nào đến con người tôi muốn trở thành?","Ví dụ: một người làm việc có căn cứ")+text("vfun","Một điểm thú vị nhỏ nhất tôi có thể tìm thấy","Ví dụ: hiểu được các con số trong bài báo")+text("vcost","Điều làm việc này nặng nề, và cách giảm bớt","Ví dụ: bài dài → chia nhỏ, học cùng bạn")+'<p class="formula2" id="vsent"></p></div>';
+  h+='<div class="card"><h3>Bước C. Kho thành tích</h3><p class="hint" style="margin:0 0 10px">Nhớ lại 3 lần bạn đã hoàn thành một việc khó dù lúc đầu rất lo, không nhất thiết là việc học: thi đỗ đại học, học bằng lái, vừa học vừa làm thêm, tự lập ở thành phố…</p>';
+  for(var i=0;i<3;i++) h+='<fieldset class="item"><legend>Thành công '+(i+1)+'</legend>'+text("w"+i+"t","Việc khó tôi đã làm được","Ví dụ: tự học Excel để làm bài nhóm")+'<div class="fld"><span class="lbl">Điều gì đã giúp tôi?</span>'+chips("w"+i+"h",HELPERS)+'</div></fieldset>';
+  h+='<p class="formula2" id="wform"></p></div>';
+  h+='<div class="card"><h3>Bước D. Người giống tôi đã làm được</h3>'+text("model","Một người cùng hoàn cảnh đã vượt qua việc tương tự","Ví dụ: chị khóa trên cũng đi làm thêm mà vẫn làm xong đề án")+text("modelhow","Họ đã làm thế nào?","Ví dụ: mỗi tối viết 30 phút, cuối tuần tổng hợp")+'</div>';
+  h+='<div class="card"><h3>Bước E. Bậc thang tự tin</h3>'+range("conf","Mức tự tin hoàn thành việc này lúc này (0 = không chút nào, 10 = hoàn toàn tự tin)",5)
+    +'<div class="fld"><span class="lbl">Ba bậc từ dễ đến khó</span><span class="hint">Bậc 1 là việc dễ nhất, làm được trong 2–3 ngày tới.</span><div class="stairs">'
+    +[0,1,2].map(function(j){ return '<div class="stp" style="margin-left:'+(j*0)+'px"><div class="blk" style="padding-bottom:'+(8+j*18)+'px">Bậc '+(j+1)+'</div><input type="text" data-k="stair'+j+'" value="'+esc(g("stair"+j))+'" placeholder="'+["Ví dụ: làm 3 bài dễ nhất","Ví dụ: làm 3 bài mức trung bình","Ví dụ: làm 1 đề kiểm tra cũ"][j]+'" aria-label="Bậc '+(j+1)+'"></div>'; }).join("")
+    +'</div></div>'+text("plus1","Việc nhỏ giúp tôi tăng thêm 1 điểm tự tin","Ví dụ: làm bậc 1")+text("plus1when","Khi nào tôi làm?","Ví dụ: tối thứ Năm, sau khi ăn tối")+'</div>';
+  h+='<div class="card"><h3>Bước F. Viết lại lời tự nhủ</h3>'+text("talkold","Một câu tiêu cực tôi hay tự nói với mình về việc này","Ví dụ: mình dốt Thống kê lắm")+text("talknew","Viết lại theo cách thực tế và có bằng chứng","Ví dụ: Thống kê khó với mình, nhưng mình đã làm được 3 bài tuần trước")+'</div>';
+  h+='<div class="card pair"><h3 style="margin-bottom:4px">Chia sẻ theo cặp</h3><ol><li>Kể cho bạn bên cạnh một lần bạn đã vượt qua việc khó.</li><li>Người nghe chỉ ra: bạn mình đã dùng <b>điểm mạnh hoặc kỹ năng</b> gì để làm được?</li></ol><p style="margin:8px 0 0">Sau đó đổi vai.</p></div>';
+
+  /* Phần 4 */
+  h+=partH(4,"Tổng kết và bài tập về nhà",5,"p4")+gvBox("p4","Phần 4");
+  h+='<div class="card"><h3>Ba điều cần nhớ</h3><div class="keys"><div>Cùng một việc học, người tin mình làm được thấy đó là thử thách; người nghi ngờ bản thân thấy đó là mối đe dọa và căng thẳng hơn nhiều.</div><div>Tìm ra ít nhất một giá trị của việc học với chính mình: hứng thú, hữu ích, hoặc ý nghĩa.</div><div>Niềm tin lớn lên từ những thành công thật, kể cả rất nhỏ. Hãy bắt đầu từ bậc thấp nhất.</div></div>'+area("learn","Một điều tôi rút ra từ buổi hôm nay","Ví dụ: mình đã từng vượt qua nhiều việc khó hơn mình nghĩ, nên bài này chưa chắc đáng sợ như mình tưởng")+'</div>';
+  h+='<div class="card"><div class="mcard" id="mcard"></div><p class="hint" style="margin:8px 0 0">Chụp màn hình thẻ này để mở ra xem mỗi khi thấy lo hoặc nghi ngờ bản thân.</p></div>';
+  h+='<div class="card hw"><h3>Bài tập về nhà</h3><ul><li>Thực hiện “việc nhỏ +1 điểm” trước buổi 5.</li><li>Làm xong, quay lại đây chấm lại mức tự tin.</li><li>Tiếp tục ghi nhật ký học tập và mức căng thẳng mỗi tối; thở chậm 2 phút mỗi ngày.</li><li>Để ý: khi đọc lại Kho thành tích, mức lo lắng của bạn về việc học có thay đổi không?</li></ul>'
+    +range("conf2","Mức tự tin sau khi làm xong việc nhỏ",g("conf",5))+'<p class="calc cmp" id="cmp"></p>'
+    +'<div class="links">'+(CONFIG.NHAT_KY_URL?'<a class="btn" href="'+esc(CONFIG.NHAT_KY_URL)+'" target="_blank" rel="noopener">Mở nhật ký học tập ↗</a>':'<span class="off">(Người hướng dẫn chưa gắn liên kết nhật ký)</span>')
+    +(CONFIG.DANH_GIA_URL?'<a class="btn ghost" href="'+esc(CONFIG.DANH_GIA_URL)+'" target="_blank" rel="noopener">Phiếu đánh giá buổi 4 ↗</a>':'')
+    +(CONFIG.TRANG_CHU_URL?'<a class="btn ghost" href="'+esc(CONFIG.TRANG_CHU_URL)+'" target="'+esc(CONFIG.CACH_MO_LIEN_KET)+'">← Về trang chủ</a>':'')+'</div></div>';
+  h+='<div class="card"><h3>Lưu bài của bạn</h3><div class="toolbar"><button class="btn" data-act="copy">Sao chép bài của tôi</button><button class="btn ghost" data-act="clear">Xóa bài buổi này</button><span class="note" id="tnote">Bài của bạn được lưu tự động trên trình duyệt của máy này. Bạn có thể bấm “Sao chép bài của tôi” rồi dán vào Zalo, ghi chú hoặc email để giữ lại lâu dài.</span></div><div class="exportbox" hidden><textarea readonly aria-label="Nội dung bài làm"></textarea></div></div>';
+  h+='<footer>Buổi 4 / 8 · Chương trình huấn luyện khả năng ứng phó với căng thẳng, xây dựng theo mô hình của Meichenbaum (1985, 2007), dùng cho mục đích nghiên cứu.</footer>';
+  document.getElementById("app").innerHTML=h;
+  updRev(); updSim(); updValue(); updWins(); updTalk(); updCmp(); updCard();
+}
+
+/* ---------- sự kiện ---------- */
+function onEdit(e){ var el=e.target, k=el.getAttribute&&el.getAttribute("data-k"); if(!k) return;
+  st[k]= el.type==="checkbox" ? el.checked : (el.type==="range" ? +el.value : el.value); save();
+  if(el.type==="range"){ var o=document.querySelector('[data-o="'+k+'"]'); if(o) o.textContent=el.value+(el.getAttribute("data-u")||""); }
+  if(/^s[EVDS]$/.test(k)) updSim();
+  if(k==="ry"||k==="rn") updRev();
+  if(/^(subj|vuse|vme|vfun)$/.test(k)) updValue();
+  if(k==="conf"||k==="conf2") updCmp();
+  updCard(); }
+document.addEventListener("input",onEdit);
+document.addEventListener("change",onEdit);
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var br=t.closest("[data-br]"); if(br){ if(br.getAttribute("data-br")==="go") brGo(); else brStop(); return; }
+  var pk=t.closest("[data-p]"); if(pk&&pk.closest("[data-tk]")){ var q=pk.closest("[data-tk]"), i=+q.getAttribute("data-tk"), v=pk.getAttribute("data-p"); st["tk"+i]=v; save();
+    q.querySelectorAll("[data-p]").forEach(function(b){ b.classList.toggle("sel",b===pk); }); var ok=v===TALK[i].c;
+    q.querySelector(".fbw").innerHTML='<div class="fb '+(ok?"ok":"no")+'">'+(ok?"✓ Chính xác. ":"✗ Chưa đúng. ")+TALK[i].fb+'</div>'; updTalk(); return; }
+  var ch=t.closest(".chips button"); if(ch){ var cw=ch.parentNode, ck=cw.getAttribute("data-chips"), arr=g(ck,[]).slice(), cv=ch.textContent, ix=arr.indexOf(cv); if(ix>=0) arr.splice(ix,1); else arr.push(cv); st[ck]=arr; save(); ch.classList.toggle("on",ix<0); ch.setAttribute("aria-pressed",String(ix<0)); updWins(); updCard(); return; }
+  var ac=t.closest("[data-act]"); if(!ac) return; var act=ac.getAttribute("data-act");
+  if(act==="copy"){ var tx=exportText(); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(function(){ note("Đã sao chép. Bạn có thể dán vào Zalo, ghi chú hoặc email để giữ lại."); },function(){ showBox(tx,"Trình duyệt không cho sao chép tự động. Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }); else showBox(tx,"Hãy chọn toàn bộ chữ trong ô dưới đây rồi sao chép."); }
+  else if(act==="download"){ var t2=exportText(); try{ var b=new Blob(["﻿"+t2],{type:"text/plain;charset=utf-8"}), l=document.createElement("a"); l.href=URL.createObjectURL(b); l.download="Buoi-4-Niem-tin-vao-ban-than.txt"; document.body.appendChild(l); l.click(); setTimeout(function(){ URL.revokeObjectURL(l.href); l.remove(); },500); showBox(t2,"Nếu tệp không tự tải về, hãy sao chép nội dung trong ô dưới đây."); }catch(err){ showBox(t2,"Không tải được tệp. Hãy sao chép nội dung trong ô dưới đây."); } }
+  else if(act==="print"){ try{ window.print(); }catch(err){} }
+  else if(act==="clear"){ if(ac.getAttribute("data-armed")!=="1"){ ac.setAttribute("data-armed","1"); ac.textContent="Bấm lần nữa để xóa"; setTimeout(function(){ ac.removeAttribute("data-armed"); ac.textContent="Xóa bài buổi này"; },4000); return; } st={}; save(); brStop(); render(); }
+});
+function note(s){ document.getElementById("tnote").textContent=s; }
+function showBox(tx,msg){ var bx=document.querySelector(".exportbox"), ta=bx.querySelector("textarea"); ta.value=tx; bx.hidden=false; try{ ta.focus(); ta.select(); }catch(e){} note(msg); }
+
+function exportText(){
+  var L=["CHƯƠNG TRÌNH HUẤN LUYỆN KHẢ NĂNG ỨNG PHÓ VỚI CĂNG THẲNG","Buổi 4: Niềm tin vào khả năng của bản thân","Ngày lưu: "+new Date().toLocaleDateString("vi-VN"),""];
+  var y=parseFloat(g("ry")), n=parseFloat(g("rn")); L.push("NHÌN LẠI BUỔI 3"); L.push("• Làm theo kế hoạch: "+((y+(isNaN(n)?0:n))>0?y+"/"+(y+(isNaN(n)?0:n))+" lần":"…")); L.push("• Mức căng thẳng trung bình (0–10): "+(g("rlv")||"…")); L.push("• Kế hoạch chạy tốt nhất: "+(g("rbest")||"…")); L.push("");
+  L.push("VIỆC HỌC LÀM TÔI LO LẮNG: "+(g("subj")||"…"));
+  L.push("• Hữu ích cho: "+(g("vuse")||"…")); L.push("• Liên quan đến con người tôi muốn trở thành: "+(g("vme")||"…")); L.push("• Điểm thú vị: "+(g("vfun")||"…")); L.push("• Điều nặng nề và cách giảm: "+(g("vcost")||"…"));
+  var v=document.getElementById("vsent"); if(v&&v.textContent.indexOf("Câu động lực")===0) L.push("• "+v.textContent); L.push("");
+  L.push("KHO THÀNH TÍCH:"); for(var i=0;i<3;i++){ if(String(g("w"+i+"t")).trim()) L.push("  "+(i+1)+". "+g("w"+i+"t")+" — nhờ: "+(g("w"+i+"h",[]).join(", ")||"…")); }
+  var w=document.getElementById("wform"); if(w&&w.textContent.indexOf("Công thức")===0) L.push("• "+w.textContent.split(".")[0]+"."); L.push("");
+  L.push("NGƯỜI GIỐNG TÔI ĐÃ LÀM ĐƯỢC: "+(g("model")||"…")+" — cách làm: "+(g("modelhow")||"…")); L.push("");
+  L.push("BẬC THANG TỰ TIN (hiện tại "+g("conf",5)+"/10):"); for(var j=0;j<3;j++) if(String(g("stair"+j)).trim()) L.push("  Bậc "+(j+1)+": "+g("stair"+j));
+  L.push("• Việc nhỏ +1 điểm: "+(g("plus1")||"…")+(g("plus1when")?" · "+g("plus1when"):""));
+  if(g("conf2")!=="") L.push("• Tự tin sau khi làm: "+g("conf2")+"/10");
+  L.push(""); L.push("LỜI TỰ NHỦ: “"+(g("talkold")||"…")+"” → “"+(g("talknew")||"…")+"”");
+  L.push(""); L.push("Điều tôi rút ra: "+(g("learn")||"…"));
+  return L.join("\n");
+}
+window.addEventListener("pagehide",function(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} });
+render();
+
+</script>
+
+
+
+
+<script>
+/*NAV_NOP_START*/
+(function(){
+/* ============ CẤU HÌNH LIÊN KẾT VÀ NỘP BÀI – CHỈ CẦN SỬA PHẦN NÀY ============ */
+var NAV = {
+  TRANG_CHU: "./",
+  BUOI: [
+    "buoi-1.html",
+    "buoi-2.html",
+    "buoi-3.html",
+    "buoi-4.html",
+    "buoi-5.html",
+    "buoi-6.html",
+    "buoi-7.html",
+    "buoi-8.html"
+  ],
+  NOP_BAI_URL: "https://script.google.com/macros/s/AKfycbx_b2xEuECCW3kcvFviHIjyxI1foodsaVOG5ziRQC6rBFyFkkWP1xgotNVFN7Mvz7rQ/exec"   // dán địa chỉ Web App của Google Apps Script (xem tệp hướng dẫn thu thập dữ liệu)
+};
+/* ============================================================================ */
+var BUOI = 4;
+var TEN = ["Hiểu căng thẳng học tập của chính mình","Chia nhỏ nhiệm vụ và đặt mục tiêu vừa sức","Lập kế hoạch “Nếu… thì…” và tìm hỗ trợ","Niềm tin vào khả năng của bản thân","Quản lý thời gian và góc học","Nhìn lại suy nghĩ và làm dịu cơ thể","Luyện tập từ dễ đến khó","Chuẩn bị cho mùa thi và phòng tái diễn"];
+var NK = "tdc-nopbai-b"+BUOI, ns = {};
+try{ ns = JSON.parse(localStorage.getItem(NK)||"{}")||{}; }catch(e){ ns = {}; }
+function nsave(){ try{ localStorage.setItem(NK, JSON.stringify(ns)); }catch(e){} }
+function esc2(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---- điểm tự động cho các câu có đáp án ---- */
+function diemTuDong(){
+  try{
+    var G = function(k){ return (typeof g==="function") ? g(k) : ""; };
+    var d=0, m=0, ct=[];
+    if(BUOI===1 && typeof QUIZ!=="undefined"){ var a=0; QUIZ.forEach(function(q,i){ if(G("quiz"+i)===String(q.a)) a++; }); d+=a; m+=QUIZ.length; ct.push("Câu đố mức căng thẳng: "+a+"/"+QUIZ.length); }
+    if(BUOI===2 && typeof FIX!=="undefined"){ var b=0; FIX.forEach(function(f,i){ if(G("fix"+i)!=="" && +G("fix"+i)===f.a) b++; }); d+=b; m+=FIX.length; ct.push("Chọn cách viết mục tiêu: "+b+"/"+FIX.length); }
+    if(BUOI===3 && typeof VS!=="undefined"){ var c=0; VS.forEach(function(v,i){ if(G("vs"+i)===v.c) c++; }); d+=c; m+=VS.length; ct.push("Kế hoạch mạnh hơn: "+c+"/"+VS.length);
+      if(typeof SORT!=="undefined"){ var s=0; SORT.forEach(function(x,i){ if(G("so"+i)===x.a) s++; }); d+=s; m+=SORT.length; ct.push("Phân loại trở ngại: "+s+"/"+SORT.length); } }
+    if(BUOI===4 && typeof TALK!=="undefined"){ var t=0; TALK.forEach(function(x,i){ if(G("tk"+i)===x.c) t++; }); d+=t; m+=TALK.length; ct.push("Chọn lời tự nhủ: "+t+"/"+TALK.length); }
+    return m ? {diem:d, toi_da:m, chi_tiet:ct.join("; ")} : {diem:"", toi_da:"", chi_tiet:"Buổi này không có câu trắc nghiệm, người hướng dẫn chấm theo thang chấm"};
+  }catch(e){ return {diem:"", toi_da:"", chi_tiet:""}; }
+}
+function baiLam(){ try{ return exportText(BUOI); }catch(e){ return ""; } }
+function duLieu(){ try{ if(typeof st!=="undefined") return st; if(typeof state!=="undefined") return state["s"+BUOI]||{}; }catch(e){} return {}; }
+
+/* ---- chuyển trang (thử mở trong cùng tab, không được thì mở tab mới) ---- */
+function moTrang(url){
+  try{ window.top.location.href = url; return; }catch(e){}
+  try{ var w = window.open(url, "_blank", "noopener"); if(w) return; }catch(e){}
+  try{ window.location.href = url; }catch(e){}
+}
+
+
+/* ---- thanh điều hướng ---- */
+function navHTML(id){
+  var h = '<nav class="buoinav" id="'+id+'" aria-label="Chuyển trang">';
+  h += BUOI>1 ? '<a class="btn ghost" href="'+NAV.BUOI[BUOI-2]+'">← Buổi '+(BUOI-1)+'</a>' : '<span></span>';
+  h += '<a class="btn ghost" href="'+NAV.TRANG_CHU+'">⌂ Trang chủ</a>';
+  h += BUOI<8 ? '<a class="btn" href="'+NAV.BUOI[BUOI]+'">Buổi '+(BUOI+1)+' →</a>' : '<a class="btn" href="'+NAV.TRANG_CHU+'">Hoàn thành ✓</a>';
+  return h + '</nav>';
+}
+
+/* ---- khung nộp bài ---- */
+function nopHTML(){
+  var cfg = !!NAV.NOP_BAI_URL;
+  return '<div class="card nopbai" id="nopBai"><h3>Nộp bài cho người hướng dẫn</h3>'
+    + '<p>Sau khi làm xong phần thực hành, bạn bấm “Nộp bài” để gửi bài làm cho người hướng dẫn. Bài nộp chỉ ghi <b>mã số tham gia</b> của bạn, không ghi họ tên, và chỉ dùng cho mục đích nghiên cứu. Bạn có thể nộp lại nếu muốn sửa, bài nộp sau cùng sẽ được dùng.</p>'
+    + '<label class="fld"><span class="lbl">Mã số tham gia của bạn</span><span class="hint">Người hướng dẫn đã phát cho bạn ở buổi đầu, ví dụ: TN07</span><input type="text" id="nopMa" maxlength="12" value="'+esc2(ns.ma||"")+'" placeholder="Ví dụ: TN07" autocomplete="off" style="max-width:220px;text-transform:uppercase"></label>'
+    + '<label class="agreeNop"><input type="checkbox" id="nopDy"'+(ns.dy?" checked":"")+'> <span>Tôi đồng ý gửi bài làm buổi này (kèm mã số tham gia) cho người hướng dẫn để phục vụ nghiên cứu.</span></label>'
+    + '<div class="toolbar" style="margin-top:10px"><button type="button" class="btn" id="nopBtn"'+(cfg?"":" disabled")+'>Nộp bài buổi '+BUOI+'</button><span class="note" id="nopMsg">'+(cfg ? (ns.last ? "Bạn đã nộp lúc "+esc2(ns.last)+"." : "") : "Người hướng dẫn chưa gắn địa chỉ nộp bài.")+'</span></div></div>';
+}
+function injectStyle(){
+  if(document.getElementById("navNopCss")) return;
+  var s = document.createElement("style"); s.id = "navNopCss";
+  s.textContent = ".buoinav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 0 14px}.buoinav span:empty{flex:0 0 1px}.buoinav .btn{text-decoration:none;background:#2d3748!important;border:1px solid #2d3748!important;color:#fff!important;font-weight:700;letter-spacing:.2px}.buoinav .btn:hover{background:#1a202c!important;border-color:#1a202c!important}"
+    + ".nopbai{border:2px solid var(--pri)}.agreeNop{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;cursor:pointer}.agreeNop input{width:18px;height:18px;margin-top:3px;flex:0 0 auto}#nopMsg.ok{color:#1d5c3c;font-weight:600}#nopMsg.err{color:#9b2c2c;font-weight:600}"
+    + "@media (max-width:640px){.buoinav .btn{padding:7px 10px;font-size:.86rem}}"
+    + "@media print{.buoinav,.nopbai{display:none!important}}";
+  document.head.appendChild(s);
+}
+function inject(){
+  injectStyle();
+  var top = document.querySelector(".hero, header.top"), foot = document.querySelector("#app footer");
+  if(top && !document.getElementById("navTop")) top.insertAdjacentHTML("afterend", navHTML("navTop"));
+  if(foot && !document.getElementById("nopBai")) foot.insertAdjacentHTML("beforebegin", nopHTML() + navHTML("navBottom"));
+}
+document.addEventListener("input", function(e){ if(e.target.id==="nopMa"){ ns.ma = e.target.value.trim().toUpperCase(); nsave(); } });
+document.addEventListener("change", function(e){ if(e.target.id==="nopDy"){ ns.dy = e.target.checked; nsave(); } });
+document.addEventListener("click", function(e){
+  if(!(e.target.closest && e.target.closest("#nopBtn"))) return;
+  var msg = document.getElementById("nopMsg"), btn = document.getElementById("nopBtn");
+  var ma = (document.getElementById("nopMa").value||"").trim().toUpperCase();
+  msg.className = "note";
+  if(!/^[A-Z]{1,4}\d{1,4}$/.test(ma)){ msg.className="note err"; msg.textContent = "Mã số tham gia chưa đúng dạng (ví dụ: TN07). Bạn kiểm tra lại nhé."; return; }
+  if(!document.getElementById("nopDy").checked){ msg.className="note err"; msg.textContent = "Bạn cần đánh dấu đồng ý trước khi nộp bài."; return; }
+  var sc = diemTuDong();
+  var payload = { ma: ma, buoi: BUOI, ten_buoi: TEN[BUOI-1], diem: sc.diem, toi_da: sc.toi_da, chi_tiet: sc.chi_tiet, bai_lam: baiLam(), du_lieu: duLieu(), gui_luc: new Date().toISOString() };
+  btn.disabled = true; msg.textContent = "Đang gửi…";
+  fetch(NAV.NOP_BAI_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload) })
+    .then(function(){ ns.last = new Date().toLocaleString("vi-VN"); nsave(); msg.className="note ok"; msg.textContent = "Đã nộp bài lúc "+ns.last+"."+(sc.toi_da? " Phần trắc nghiệm: "+sc.diem+"/"+sc.toi_da+" câu đúng." : "")+" Cảm ơn bạn!"; })
+    .catch(function(){ msg.className="note err"; msg.textContent = "Chưa gửi được, có thể do mất mạng. Bạn thử lại sau ít phút, hoặc dùng nút “Sao chép bài của tôi” rồi gửi cho người hướng dẫn qua Zalo."; })
+    .then(function(){ btn.disabled = false; });
+});
+function start(){
+  inject();
+  var app = document.getElementById("app");
+  if(app && window.MutationObserver) new MutationObserver(function(){ if(!document.getElementById("navTop") || !document.getElementById("nopBai")) inject(); }).observe(app, {childList:true});
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+/*NAV_NOP_END*/
+</script>
+</body>
+</html>
